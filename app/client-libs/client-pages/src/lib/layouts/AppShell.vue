@@ -7,7 +7,7 @@ import { onMounted } from 'vue';
 import { RouterLink, RouterView } from 'vue-router';
 
 const auth = useAuthStore();
-const { nickname } = storeToRefs(auth);
+const { nickname, isAdmin } = storeToRefs(auth);
 const { pet, coins, speciesMeta, loadState } = usePetGame();
 
 const navItems = [
@@ -57,6 +57,15 @@ onMounted(() => {
         </nav>
 
         <div class="ml-auto flex items-center gap-2">
+          <RouterLink
+            v-if="isAdmin"
+            to="/admin"
+            aria-label="Админ-панель"
+            title="Админ-панель"
+            class="grid size-9 place-items-center rounded-full border border-ink/15 bg-paper/80 text-ink/70 transition hover:bg-paper hover:text-ink"
+          >
+            <AppIcon name="settings" :size="17" />
+          </RouterLink>
           <CoinPill
             :value="coins"
             size="sm"
