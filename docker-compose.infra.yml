@@ -9,7 +9,7 @@ services:
       POSTGRES_USER: ${HYRAX_DB_USER}
       POSTGRES_PASSWORD: ${HYRAX_DB_PASSWORD}
     ports:
-      - "${HYRAX_DB_PORT}:5433"
+      - "${HYRAX_DB_PORT}:5434"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${HYRAX_DB_USER} -d ${HYRAX_DB_NAME}"]
       interval: 5s
@@ -43,7 +43,7 @@ services:
       - --requirepass
       - ${HYRAX_REDIS_PASSWORD}
     ports:
-      - "${HYRAX_REDIS_PORT}:6379"
+      - "${HYRAX_REDIS_PORT}:6378"
     healthcheck:
       test: ["CMD-SHELL", "redis-cli -a \"$${HYRAX_REDIS_PASSWORD}\" ping | grep PONG"]
       interval: 5s
