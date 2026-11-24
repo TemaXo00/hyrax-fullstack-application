@@ -54,6 +54,38 @@ export function createAppRouter(history: RouterHistory): Router {
         ],
       },
       {
+        path: '/admin',
+        component: (): Promise<Component> =>
+          import('@org/client-pages').then((module) => module.AdminLayout),
+        meta: { requiresAuth: true, requiresAdmin: true },
+        children: [
+          {
+            path: '',
+            name: 'AdminDashboard',
+            component: (): Promise<Component> =>
+              import('@org/client-pages').then(
+                (module) => module.AdminDashboardPage,
+              ),
+          },
+          {
+            path: 'achievements',
+            name: 'AdminAchievements',
+            component: (): Promise<Component> =>
+              import('@org/client-pages').then(
+                (module) => module.AdminAchievementsPage,
+              ),
+          },
+          {
+            path: 'users',
+            name: 'AdminUsers',
+            component: (): Promise<Component> =>
+              import('@org/client-pages').then(
+                (module) => module.AdminUsersPage,
+              ),
+          },
+        ],
+      },
+      {
         path: '/login',
         name: 'Login',
         component: (): Promise<Component> =>
@@ -81,6 +113,10 @@ export function createAppRouter(history: RouterHistory): Router {
 
     if (to.meta.requiresAuth && !auth.isAuthenticated) {
       return { name: 'Login', query: { redirect: to.fullPath } };
+    }
+
+    if (to.meta.requiresAdmin && !auth.isAdmin) {
+      return { name: 'Game' };
     }
 
     if (to.meta.guestOnly && auth.isAuthenticated) {

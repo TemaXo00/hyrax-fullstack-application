@@ -9,6 +9,11 @@ export * from './lib/achievements.api';
 export * from './lib/daily-reward.api';
 export * from './lib/leaderboard.api';
 
+export * from './lib/admin-achievements.api';
+export * from './lib/admin-users.api';
+export * from './lib/admin-pets.api';
+export * from './lib/admin-stats.api';
+
 export * from './lib/stores/auth.store';
 export * from './lib/stores/pet.store';
 export * from './lib/stores/shop.store';
@@ -16,3 +21,7 @@ export * from './lib/stores/achievements.store';
 export * from './lib/stores/daily-reward.store';
 export * from './lib/stores/leaderboard.store';
 export * from './lib/stores/ui.store';
+
+export * from './lib/stores/admin-achievements.store';
+export * from './lib/stores/admin-users.store';
+export * from './lib/stores/admin-stats.store';
