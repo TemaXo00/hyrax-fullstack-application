@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
+import { rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,6 +25,7 @@ const databaseUrl =
   `postgresql://${DB_USER}:${DB_PASSWORD}@127.0.0.1:${DB_PORT}/${DB_NAME}?schema=public`;
 const redisUrl =
   process.env.HYRAX_REDIS_URL ?? `redis://127.0.0.1:${REDIS_PORT}`;
+const storageRoot = join(appDirectory, 'storage', 'e2e');
 
 const environment = {
   ...process.env,
@@ -45,6 +47,8 @@ const environment = {
     process.env.HYRAX_SERVER_WINDOW_MS_MINUTES ?? '15',
   HYRAX_SERVER_REQUEST_LIMIT:
     process.env.HYRAX_SERVER_REQUEST_LIMIT ?? '100000',
+  HYRAX_STORAGE_DRIVER: 'local',
+  HYRAX_STORAGE_LOCAL_ROOT: storageRoot,
   HYRAX_E2E_DB_PORT: DB_PORT,
   HYRAX_E2E_DB_NAME: DB_NAME,
   HYRAX_E2E_DB_USER: DB_USER,
@@ -125,6 +129,8 @@ function runE2eTests() {
 let exitCode = 0;
 
 try {
+  rmSync(storageRoot, { recursive: true, force: true });
+
   if (useDocker) {
     upInfrastructure();
   }
@@ -135,6 +141,8 @@ try {
   console.error(error instanceof Error ? error.message : error);
   exitCode = error instanceof Error ? (error.exitCode ?? 1) : 1;
 } finally {
+  rmSync(storageRoot, { recursive: true, force: true });
+
   try {
     downInfrastructure();
   } catch (error) {
