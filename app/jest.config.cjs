@@ -80,6 +80,10 @@ module.exports = {
       rootDir,
       'server-libs/shop-admin-feature/src/index.ts',
     ),
+    '^@org/file-feature$': join(
+      rootDir,
+      'server-libs/file-feature/src/index.ts',
+    ),
     '^(\\.{1,2}/.*)\\.js$': '$1',
   },
 };

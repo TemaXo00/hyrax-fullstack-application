@@ -9,6 +9,7 @@ import { AuthFeatureModule } from '@org/auth-feature';
 import { AuthSessionFeatureModule } from '@org/auth-session-feature';
 import { DailyRewardFeatureModule } from '@org/daily-reward-feature';
 import { DatabaseModule } from '@org/database';
+import { FileFeatureModule } from '@org/file-feature';
 import { LeaderboardFeatureModule } from '@org/leaderboard-feature';
 import { PetFeatureModule } from '@org/pet-feature';
 import { RedisModule } from '@org/redis';
@@ -56,6 +57,7 @@ import { THROTTLE_MESSAGES } from '@org/validation-messages';
     }),
     RedisModule,
     DatabaseModule,
+    FileFeatureModule,
     AuthCoreModule,
     AuthFeatureModule,
     AuthSessionFeatureModule,
