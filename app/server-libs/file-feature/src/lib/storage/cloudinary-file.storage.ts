@@ -1,15 +1,16 @@
 import { randomUUID } from 'node:crypto';
 
-import {
-  Injectable,
-  InternalServerErrorException,
-} from '@nestjs/common';
+import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { FILE_CONFIG } from '@org/validation-config';
 import { FILE_MESSAGES } from '@org/validation-messages';
 import { v2 as cloudinary } from 'cloudinary';
 
-import type { FileStorage, FileUploadInput, StoredFile } from './file-storage.types';
+import type {
+  FileStorage,
+  FileUploadInput,
+  StoredFile,
+} from './file-storage.types';
 import type { UploadApiOptions, UploadApiResponse } from 'cloudinary';
 import type { Readable } from 'node:stream';
 
@@ -38,7 +39,9 @@ export class CloudinaryFileStorageService implements FileStorage {
   }
 
   async createReadStream(_key: string): Promise<Readable> {
-    throw new InternalServerErrorException(FILE_MESSAGES.STORAGE_NOT_CONFIGURED);
+    throw new InternalServerErrorException(
+      FILE_MESSAGES.STORAGE_NOT_CONFIGURED,
+    );
   }
 
   private async uploadBuffer(

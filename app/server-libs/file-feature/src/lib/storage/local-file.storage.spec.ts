@@ -2,7 +2,10 @@ import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { InternalServerErrorException, NotFoundException } from '@nestjs/common';
+import {
+  InternalServerErrorException,
+  NotFoundException,
+} from '@nestjs/common';
 
 import { LocalFileStorageService } from './local-file.storage';
 
@@ -31,9 +34,7 @@ describe('LocalFileStorageService', () => {
       ),
     };
 
-    service = new LocalFileStorageService(
-      config as unknown as ConfigService,
-    );
+    service = new LocalFileStorageService(config as unknown as ConfigService);
   });
 
   afterEach(async () => {
