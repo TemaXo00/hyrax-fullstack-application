@@ -114,8 +114,10 @@ model Food {
   name        String  @db.VarChar(70)
   description String? @db.Text
 
-  price    Int
-  imageUrl String? @map("image_url")
+  price   Int
+  imageId String? @map("image_id")
+  image   File?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+
   isActive Boolean @default(false) @map("is_active")
 
   hungerRestore Int @map("hunger_restore")
@@ -126,6 +128,7 @@ model Food {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
+  @@index([imageId])
   @@index([moodBonus])
   @@index([hungerRestore])
   @@index([isActive])
@@ -159,8 +162,10 @@ model Cosmetic {
   name        String  @db.VarChar(70)
   description String? @db.Text
 
-  price    Int
-  imageUrl String? @map("image_url")
+  price   Int
+  imageId String? @map("image_id")
+  image   File?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+
   isActive Boolean @default(false) @map("is_active")
 
   slot   CosmeticSlots
@@ -172,6 +177,7 @@ model Cosmetic {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
+  @@index([imageId])
   @@index([price])
   @@index([isActive])
   @@index([slot])
@@ -203,7 +209,8 @@ model Upgrade {
 
   name        String  @db.VarChar(70)
   description String?
-  imageUrl    String? @map("image_url")
+  imageId     String? @map("image_id")
+  image       File?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
 
   effectType  EffectTypes @map("effect_type")
   effectValue Int         @map("effect_value")
@@ -218,6 +225,7 @@ model Upgrade {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
+  @@index([imageId])
   @@index([name])
   @@index([effectType])
   @@index([basePrice])
@@ -250,7 +258,8 @@ model Achievment {
 
   title       String  @db.VarChar(70)
   description String?
-  imageUrl    String? @map("image_url")
+  imageId     String? @map("image_id")
+  image       File?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
 
   conditionType  AchievmentConditions @map("condition_type")
   conditionValue Int                  @map("condition_value")
@@ -262,6 +271,7 @@ model Achievment {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
+  @@index([imageId])
   @@index([title])
   @@index([conditionType, conditionValue])
   @@map("achievments")
@@ -335,6 +345,34 @@ model AdminLog {
   @@index([action])
   @@index([createdAt])
   @@map("admin_logs")
+}
+
+model File {
+  id String @id @default(uuid(7))
+
+  storageKey   String        @unique @map("storage_key") @db.VarChar(512)
+  url          String?       @db.Text
+  provider     FileProviders @default(LOCAL)
+  mimeType     String        @map("mime_type") @db.VarChar(150)
+  size         Int
+  originalName String?       @map("original_name") @db.VarChar(255)
+
+  foods        Food[]
+  cosmetics    Cosmetic[]
+  upgrades     Upgrade[]
+  achievements Achievment[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([provider])
+  @@index([mimeType])
+  @@map("files")
+}
+
+enum FileProviders {
+  LOCAL
+  CLOUDINARY
 }
 
 enum Roles {
