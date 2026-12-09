@@ -57,6 +57,9 @@
       "path": "../../server-libs/nest-launcher/tsconfig.lib.json"
     },
     {
+      "path": "../../server-libs/file-feature/tsconfig.lib.json"
+    },
+    {
       "path": "../../server-libs/database/tsconfig.lib.json"
     },
     {
