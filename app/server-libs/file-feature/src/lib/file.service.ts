@@ -119,7 +119,7 @@ export class FileService {
       throw new BadRequestException(FILE_MESSAGES.EMPTY);
     }
 
-    if (input.size > FILE_CONFIG.MAX_FILE_SIZE_BYTES) {
+    if (input.size > this.getMaxFileSize()) {
       throw new BadRequestException(FILE_MESSAGES.INVALID_SIZE);
     }
 
@@ -130,6 +130,16 @@ export class FileService {
     }
 
     return mimeType;
+  }
+
+  private getMaxFileSize(): number {
+    const configured = Number(
+      this.config.get<string>('HYRAX_STORAGE_MAX_FILE_SIZE_BYTES'),
+    );
+
+    return Number.isFinite(configured) && configured > 0
+      ? configured
+      : FILE_CONFIG.MAX_FILE_SIZE_BYTES;
   }
 
   private getActiveProvider(): FileProvider {
