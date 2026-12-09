@@ -30,11 +30,11 @@ export class AchievementResponseDto implements AchievementEntity {
   description: string | null;
 
   @ApiProperty({
-    description: 'Ссылка на изображение',
+    description: 'Идентификатор файла изображения',
     nullable: true,
     required: false,
   })
-  imageUrl: string | null;
+  imageId: string | null;
 
   @ApiProperty({
     description: 'Тип условия получения',

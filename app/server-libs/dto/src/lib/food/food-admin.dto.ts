@@ -3,7 +3,7 @@ import { PartialType } from '@nestjs/swagger';
 import {
   FoodAdminDescription,
   FoodAdminHungerRestore,
-  FoodAdminImageUrl,
+  FoodAdminImageId,
   FoodAdminIsActive,
   FoodAdminMoodBonus,
   FoodAdminName,
@@ -22,8 +22,8 @@ export class CreateFoodAdminDto implements CreateFoodAdminInput {
   @FoodAdminPrice()
   price: number;
 
-  @FoodAdminImageUrl()
-  imageUrl?: string | null;
+  @FoodAdminImageId()
+  imageId?: string | null;
 
   @FoodAdminIsActive()
   isActive?: boolean;

@@ -5,6 +5,7 @@ import { FOOD_MESSAGES } from '@org/validation-messages';
 import { FoodAdminService } from './food-admin.service';
 
 import type { DatabaseService } from '@org/database';
+import type { FileService } from '@org/file-feature';
 import type { RedisService } from '@org/redis';
 
 const NOW = new Date('2026-11-08T12:00:00.000Z');
@@ -15,7 +16,7 @@ interface FoodRecord {
   name: string;
   description: string | null;
   price: number;
-  imageUrl: string | null;
+  imageId: string | null;
   isActive: boolean;
   hungerRestore: number;
   moodBonus: number;
@@ -29,7 +30,7 @@ function buildFood(overrides: Partial<FoodRecord> = {}): FoodRecord {
     name: 'Морковка',
     description: null,
     price: 10,
-    imageUrl: null,
+    imageId: null,
     isActive: false,
     hungerRestore: 15,
     moodBonus: 5,
@@ -53,6 +54,7 @@ function setup(): {
     foodInventory: { count: jest.Mock };
   };
   redis: { delByPrefix: jest.Mock };
+  fileService: { ensureExists: jest.Mock };
 } {
   const db = {
     food: {
@@ -70,12 +72,16 @@ function setup(): {
   const redis = {
     delByPrefix: jest.fn().mockResolvedValue(undefined),
   };
+  const fileService = {
+    ensureExists: jest.fn().mockResolvedValue(undefined),
+  };
   const service = new FoodAdminService(
     db as unknown as DatabaseService,
     redis as unknown as RedisService,
+    fileService as unknown as FileService,
   );
 
-  return { service, db, redis };
+  return { service, db, redis, fileService };
 }
 
 describe('FoodAdminService', () => {
@@ -136,7 +142,7 @@ describe('FoodAdminService', () => {
         name: food.name,
         description: undefined,
         price: food.price,
-        imageUrl: undefined,
+        imageId: undefined,
         hungerRestore: food.hungerRestore,
         moodBonus: food.moodBonus,
       },

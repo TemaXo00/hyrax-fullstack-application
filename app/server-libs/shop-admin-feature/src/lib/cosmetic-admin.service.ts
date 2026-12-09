@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { DatabaseService } from '@org/database';
+import { FileService } from '@org/file-feature';
 import { mapCosmetic } from '@org/pet-mappers';
 import { buildPaginationMeta, normalizePagination } from '@org/pet-utils';
 import { CACHE_KEYS, RedisService } from '@org/redis';
@@ -24,6 +25,7 @@ export class CosmeticAdminService implements CosmeticAdminServiceContract {
   constructor(
     private readonly db: DatabaseService,
     private readonly redis: RedisService,
+    private readonly fileService: FileService,
   ) {}
 
   async getCosmetics(
@@ -57,12 +59,14 @@ export class CosmeticAdminService implements CosmeticAdminServiceContract {
   async createCosmetic(
     input: CreateCosmeticAdminInput,
   ): Promise<CosmeticEntity> {
+    await this.fileService.ensureExists(input.imageId);
+
     const cosmetic = await this.db.cosmetic.create({
       data: {
         name: input.name,
         description: input.description,
         price: input.price,
-        imageUrl: input.imageUrl,
+        imageId: input.imageId,
         ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
         slot: input.slot,
         rarity: input.rarity,
@@ -77,6 +81,11 @@ export class CosmeticAdminService implements CosmeticAdminServiceContract {
     input: UpdateCosmeticAdminInput,
   ): Promise<CosmeticEntity> {
     await this.findCosmetic(cosmeticId);
+
+    if (input.imageId !== undefined) {
+      await this.fileService.ensureExists(input.imageId);
+    }
+
     const data: Prisma.CosmeticUncheckedUpdateInput = {};
 
     if (input.name !== undefined) {
@@ -91,8 +100,8 @@ export class CosmeticAdminService implements CosmeticAdminServiceContract {
       data.price = input.price;
     }
 
-    if (input.imageUrl !== undefined) {
-      data.imageUrl = input.imageUrl;
+    if (input.imageId !== undefined) {
+      data.imageId = input.imageId;
     }
 
     if (input.isActive !== undefined) {

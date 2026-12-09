@@ -5,7 +5,7 @@ export interface FoodEntity {
   name: string;
   description: string | null;
   price: number;
-  imageUrl: string | null;
+  imageId: string | null;
   isActive: boolean;
   hungerRestore: number;
   moodBonus: number;

@@ -18,6 +18,7 @@
     "@nestjs/common": "^11.0.0",
     "@org/database": "0.0.1",
     "@org/dto": "0.0.1",
+    "@org/file-feature": "0.0.1",
     "@org/http-decorators": "0.0.1",
     "@org/pet-mappers": "0.0.1",
     "@org/pet-utils": "0.0.1",

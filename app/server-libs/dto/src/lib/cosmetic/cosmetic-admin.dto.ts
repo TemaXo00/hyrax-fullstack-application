@@ -2,7 +2,7 @@ import { PartialType } from '@nestjs/swagger';
 
 import {
   CosmeticAdminDescription,
-  CosmeticAdminImageUrl,
+  CosmeticAdminImageId,
   CosmeticAdminIsActive,
   CosmeticAdminName,
   CosmeticAdminPrice,
@@ -27,8 +27,8 @@ export class CreateCosmeticAdminDto implements CreateCosmeticAdminInput {
   @CosmeticAdminPrice()
   price: number;
 
-  @CosmeticAdminImageUrl()
-  imageUrl?: string | null;
+  @CosmeticAdminImageId()
+  imageId?: string | null;
 
   @CosmeticAdminIsActive()
   isActive?: boolean;

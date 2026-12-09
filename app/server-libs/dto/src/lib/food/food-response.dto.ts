@@ -28,12 +28,12 @@ export class FoodResponseDto implements FoodEntity {
   price: number;
 
   @ApiProperty({
-    description: 'Ссылка на изображение',
-    example: 'https://cdn.hyrax.local/food/carrot.png',
+    description: 'Идентификатор файла изображения',
+    example: '0194f3f7-6a0a-7c4e-9f1e-7f22f1f5c001',
     nullable: true,
     required: false,
   })
-  imageUrl: string | null;
+  imageId: string | null;
 
   @ApiProperty({ description: 'Доступна ли еда в магазине', example: true })
   isActive: boolean;

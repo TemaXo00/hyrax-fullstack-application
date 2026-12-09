@@ -37,7 +37,7 @@ export interface AchievementEntity {
   code: string;
   title: string;
   description: string | null;
-  imageUrl: string | null;
+  imageId: string | null;
   conditionType: AchievementCondition;
   conditionTypeLabel: string;
   conditionValue: number;
@@ -77,7 +77,7 @@ export interface CreateAchievementAdminInput {
   code: string;
   title: string;
   description?: string | null;
-  imageUrl?: string | null;
+  imageId?: string | null;
   conditionType: AchievementCondition;
   conditionValue: number;
   rewardCoins?: number;
@@ -87,7 +87,7 @@ export interface UpdateAchievementAdminInput {
   code?: string;
   title?: string;
   description?: string | null;
-  imageUrl?: string | null;
+  imageId?: string | null;
   conditionType?: AchievementCondition;
   conditionValue?: number;
   rewardCoins?: number;

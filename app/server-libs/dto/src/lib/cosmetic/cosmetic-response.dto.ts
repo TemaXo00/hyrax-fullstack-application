@@ -29,12 +29,12 @@ export class CosmeticResponseDto implements CosmeticEntity {
   price: number;
 
   @ApiProperty({
-    description: 'Ссылка на изображение',
-    example: 'https://cdn.hyrax.local/cosmetics/hat.png',
+    description: 'Идентификатор файла изображения',
+    example: '0194f3f7-6a0a-7c4e-9f1e-7f22f1f5d001',
     nullable: true,
     required: false,
   })
-  imageUrl: string | null;
+  imageId: string | null;
 
   @ApiProperty({
     description: 'Доступна ли косметика в магазине',

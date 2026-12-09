@@ -23,9 +23,9 @@ export const ACHIEVEMENT_MESSAGES = {
     TYPE: 'Описание достижения должно быть строкой',
     MAX: `Описание достижения должно содержать не более ${ACHIEVEMENT_CONFIG.DESCRIPTION_MAX_LENGTH} символов`,
   },
-  IMAGE_URL_VALIDATION: {
-    TYPE: 'Ссылка на изображение должна быть строкой',
-    MAX: `Ссылка на изображение должна содержать не более ${ACHIEVEMENT_CONFIG.IMAGE_URL_MAX_LENGTH} символов`,
+  IMAGE_ID_VALIDATION: {
+    TYPE: 'Идентификатор изображения должен быть строкой',
+    MAX: `Идентификатор изображения должен содержать не более ${ACHIEVEMENT_CONFIG.IMAGE_ID_MAX_LENGTH} символов`,
   },
   CONDITION_TYPE_VALIDATION: {
     INVALID: `Недопустимый тип условия. Доступные варианты: ${ACHIEVEMENT_CONDITION_OPTIONS}`,

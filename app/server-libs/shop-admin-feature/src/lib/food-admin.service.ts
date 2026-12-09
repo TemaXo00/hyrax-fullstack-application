@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { DatabaseService } from '@org/database';
+import { FileService } from '@org/file-feature';
 import { mapFood } from '@org/pet-mappers';
 import { buildPaginationMeta, normalizePagination } from '@org/pet-utils';
 import { CACHE_KEYS, RedisService } from '@org/redis';
@@ -24,6 +25,7 @@ export class FoodAdminService implements FoodAdminServiceContract {
   constructor(
     private readonly db: DatabaseService,
     private readonly redis: RedisService,
+    private readonly fileService: FileService,
   ) {}
 
   async getFoods(pagination: PaginationInput): Promise<PaginatedFoodsOutput> {
@@ -53,12 +55,14 @@ export class FoodAdminService implements FoodAdminServiceContract {
   }
 
   async createFood(input: CreateFoodAdminInput): Promise<FoodEntity> {
+    await this.fileService.ensureExists(input.imageId);
+
     const food = await this.db.food.create({
       data: {
         name: input.name,
         description: input.description,
         price: input.price,
-        imageUrl: input.imageUrl,
+        imageId: input.imageId,
         ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
         hungerRestore: input.hungerRestore,
         moodBonus: input.moodBonus,
@@ -73,6 +77,11 @@ export class FoodAdminService implements FoodAdminServiceContract {
     input: UpdateFoodAdminInput,
   ): Promise<FoodEntity> {
     await this.findFood(foodId);
+
+    if (input.imageId !== undefined) {
+      await this.fileService.ensureExists(input.imageId);
+    }
+
     const data: Prisma.FoodUncheckedUpdateInput = {};
 
     if (input.name !== undefined) {
@@ -87,8 +96,8 @@ export class FoodAdminService implements FoodAdminServiceContract {
       data.price = input.price;
     }
 
-    if (input.imageUrl !== undefined) {
-      data.imageUrl = input.imageUrl;
+    if (input.imageId !== undefined) {
+      data.imageId = input.imageId;
     }
 
     if (input.isActive !== undefined) {
