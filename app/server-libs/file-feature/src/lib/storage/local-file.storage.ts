@@ -12,7 +12,11 @@ import { ConfigService } from '@nestjs/config';
 import { FILE_CONFIG } from '@org/validation-config';
 import { FILE_MESSAGES } from '@org/validation-messages';
 
-import type { FileStorage, FileUploadInput, StoredFile } from './file-storage.types';
+import type {
+  FileStorage,
+  FileUploadInput,
+  StoredFile,
+} from './file-storage.types';
 import type { Readable } from 'node:stream';
 
 const MIME_EXTENSIONS: Record<string, string> = {

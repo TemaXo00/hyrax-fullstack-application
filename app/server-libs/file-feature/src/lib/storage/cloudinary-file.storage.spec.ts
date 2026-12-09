@@ -143,8 +143,8 @@ describe('CloudinaryFileStorageService', () => {
   it('does not support reading content directly', async () => {
     const { service } = setup();
 
-    await expect(service.createReadStream('hyrax-assets/file')).rejects.toBeInstanceOf(
-      InternalServerErrorException,
-    );
+    await expect(
+      service.createReadStream('hyrax-assets/file'),
+    ).rejects.toBeInstanceOf(InternalServerErrorException);
   });
 });
