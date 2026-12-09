@@ -31,6 +31,9 @@
       "path": "../database/tsconfig.lib.json"
     },
     {
+      "path": "../file-feature/tsconfig.lib.json"
+    },
+    {
       "path": "../redis/tsconfig.lib.json"
     },
     {

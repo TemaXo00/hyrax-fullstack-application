@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { DatabaseService } from '@org/database';
+import { FileService } from '@org/file-feature';
 import { mapAchievement } from '@org/pet-mappers';
 import { buildPaginationMeta, normalizePagination } from '@org/pet-utils';
 import { CACHE_KEYS, RedisService } from '@org/redis';
@@ -24,6 +25,7 @@ export class AchievementAdminService implements AchievementAdminServiceContract 
   constructor(
     private readonly db: DatabaseService,
     private readonly redis: RedisService,
+    private readonly fileService: FileService,
   ) {}
 
   async getAchievements(
@@ -71,13 +73,14 @@ export class AchievementAdminService implements AchievementAdminServiceContract 
     input: CreateAchievementAdminInput,
   ): Promise<AchievementEntity> {
     await this.ensureCodeIsFree(input.code);
+    await this.fileService.ensureExists(input.imageId);
 
     const achievement = await this.db.achievment.create({
       data: {
         code: input.code,
         title: input.title,
         description: input.description,
-        imageUrl: input.imageUrl,
+        imageId: input.imageId,
         conditionType: input.conditionType,
         conditionValue: input.conditionValue,
         ...(input.rewardCoins !== undefined
@@ -97,6 +100,10 @@ export class AchievementAdminService implements AchievementAdminServiceContract 
   ): Promise<AchievementEntity> {
     const achievement = await this.findAchievement(achievementId);
 
+    if (input.imageId !== undefined) {
+      await this.fileService.ensureExists(input.imageId);
+    }
+
     if (input.code !== undefined && input.code !== achievement.code) {
       await this.ensureCodeIsFree(input.code);
     }
@@ -115,8 +122,8 @@ export class AchievementAdminService implements AchievementAdminServiceContract 
       data.description = input.description;
     }
 
-    if (input.imageUrl !== undefined) {
-      data.imageUrl = input.imageUrl;
+    if (input.imageId !== undefined) {
+      data.imageId = input.imageId;
     }
 
     if (input.conditionType !== undefined) {

@@ -10,7 +10,7 @@ export interface CreateCosmeticAdminInput {
   name: string;
   description?: string | null;
   price: number;
-  imageUrl?: string | null;
+  imageId?: string | null;
   isActive?: boolean;
   slot: CosmeticSlot;
   rarity: CosmeticRarity;
@@ -20,7 +20,7 @@ export interface UpdateCosmeticAdminInput {
   name?: string;
   description?: string | null;
   price?: number;
-  imageUrl?: string | null;
+  imageId?: string | null;
   isActive?: boolean;
   slot?: CosmeticSlot;
   rarity?: CosmeticRarity;

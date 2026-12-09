@@ -5,7 +5,7 @@ export interface CreateFoodAdminInput {
   name: string;
   description?: string | null;
   price: number;
-  imageUrl?: string | null;
+  imageId?: string | null;
   isActive?: boolean;
   hungerRestore: number;
   moodBonus: number;
@@ -15,7 +15,7 @@ export interface UpdateFoodAdminInput {
   name?: string;
   description?: string | null;
   price?: number;
-  imageUrl?: string | null;
+  imageId?: string | null;
   isActive?: boolean;
   hungerRestore?: number;
   moodBonus?: number;

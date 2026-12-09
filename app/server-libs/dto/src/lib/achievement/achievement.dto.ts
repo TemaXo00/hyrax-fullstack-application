@@ -6,7 +6,7 @@ import {
   AchievementConditionTypeFilter,
   AchievementConditionValue,
   AchievementDescription,
-  AchievementImageUrl,
+  AchievementImageId,
   AchievementRewardCoins,
   AchievementTitle,
 } from '../decorators/achievement/achievement.decorators';
@@ -37,8 +37,8 @@ export class CreateAchievementAdminDto implements CreateAchievementAdminInput {
   @AchievementDescription()
   description?: string | null;
 
-  @AchievementImageUrl()
-  imageUrl?: string | null;
+  @AchievementImageId()
+  imageId?: string | null;
 
   @AchievementConditionType()
   conditionType: AchievementCondition;

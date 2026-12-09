@@ -72,20 +72,20 @@ export function CosmeticAdminPrice(): PropertyDecorator {
   );
 }
 
-export function CosmeticAdminImageUrl(): PropertyDecorator {
+export function CosmeticAdminImageId(): PropertyDecorator {
   return applyDecorators(
     ApiProperty({
-      description: 'Ссылка на изображение',
-      example: 'https://cdn.hyrax.local/cosmetics/hat.png',
+      description: 'Идентификатор файла изображения',
+      example: '0194f3f7-6a0a-7c4e-9f1e-7f22f1f5d001',
       type: 'string',
       required: false,
       nullable: true,
-      maxLength: ADMIN_CONFIG.CATALOG.IMAGE_URL_MAX_LENGTH,
+      maxLength: ADMIN_CONFIG.CATALOG.IMAGE_ID_MAX_LENGTH,
     }),
     IsOptional(),
-    IsString({ message: COSMETIC_MESSAGES.IMAGE_URL_VALIDATION.TYPE }),
-    MaxLength(ADMIN_CONFIG.CATALOG.IMAGE_URL_MAX_LENGTH, {
-      message: COSMETIC_MESSAGES.IMAGE_URL_VALIDATION.MAX,
+    IsString({ message: COSMETIC_MESSAGES.IMAGE_ID_VALIDATION.TYPE }),
+    MaxLength(ADMIN_CONFIG.CATALOG.IMAGE_ID_MAX_LENGTH, {
+      message: COSMETIC_MESSAGES.IMAGE_ID_VALIDATION.MAX,
     }),
   );
 }

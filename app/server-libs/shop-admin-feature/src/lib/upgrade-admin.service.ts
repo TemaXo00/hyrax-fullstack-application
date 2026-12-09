@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { DatabaseService } from '@org/database';
+import { FileService } from '@org/file-feature';
 import { mapUpgrade } from '@org/pet-mappers';
 import { buildPaginationMeta, normalizePagination } from '@org/pet-utils';
 import { CACHE_KEYS, RedisService } from '@org/redis';
@@ -24,6 +25,7 @@ export class UpgradeAdminService implements UpgradeAdminServiceContract {
   constructor(
     private readonly db: DatabaseService,
     private readonly redis: RedisService,
+    private readonly fileService: FileService,
   ) {}
 
   async getUpgrades(
@@ -55,11 +57,13 @@ export class UpgradeAdminService implements UpgradeAdminServiceContract {
   }
 
   async createUpgrade(input: CreateUpgradeAdminInput): Promise<UpgradeEntity> {
+    await this.fileService.ensureExists(input.imageId);
+
     const upgrade = await this.db.upgrade.create({
       data: {
         name: input.name,
         description: input.description,
-        imageUrl: input.imageUrl,
+        imageId: input.imageId,
         effectType: input.effectType,
         effectValue: input.effectValue,
         basePrice: input.basePrice,
@@ -76,6 +80,11 @@ export class UpgradeAdminService implements UpgradeAdminServiceContract {
     input: UpdateUpgradeAdminInput,
   ): Promise<UpgradeEntity> {
     await this.findUpgrade(upgradeId);
+
+    if (input.imageId !== undefined) {
+      await this.fileService.ensureExists(input.imageId);
+    }
+
     const data: Prisma.UpgradeUncheckedUpdateInput = {};
 
     if (input.name !== undefined) {
@@ -86,8 +95,8 @@ export class UpgradeAdminService implements UpgradeAdminServiceContract {
       data.description = input.description;
     }
 
-    if (input.imageUrl !== undefined) {
-      data.imageUrl = input.imageUrl;
+    if (input.imageId !== undefined) {
+      data.imageId = input.imageId;
     }
 
     if (input.effectType !== undefined) {

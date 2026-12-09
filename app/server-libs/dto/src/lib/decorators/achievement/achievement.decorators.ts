@@ -71,20 +71,20 @@ export function AchievementDescription(): PropertyDecorator {
   );
 }
 
-export function AchievementImageUrl(): PropertyDecorator {
+export function AchievementImageId(): PropertyDecorator {
   return applyDecorators(
     ApiProperty({
-      description: 'Ссылка на изображение',
-      example: 'https://cdn.hyrax.local/achievements/first-click.png',
+      description: 'Идентификатор файла изображения',
+      example: '0194f3f7-6a0a-7c4e-9f1e-7f22f1f5f001',
       type: 'string',
       required: false,
       nullable: true,
-      maxLength: ACHIEVEMENT_CONFIG.IMAGE_URL_MAX_LENGTH,
+      maxLength: ACHIEVEMENT_CONFIG.IMAGE_ID_MAX_LENGTH,
     }),
     IsOptional(),
-    IsString({ message: ACHIEVEMENT_MESSAGES.IMAGE_URL_VALIDATION.TYPE }),
-    MaxLength(ACHIEVEMENT_CONFIG.IMAGE_URL_MAX_LENGTH, {
-      message: ACHIEVEMENT_MESSAGES.IMAGE_URL_VALIDATION.MAX,
+    IsString({ message: ACHIEVEMENT_MESSAGES.IMAGE_ID_VALIDATION.TYPE }),
+    MaxLength(ACHIEVEMENT_CONFIG.IMAGE_ID_MAX_LENGTH, {
+      message: ACHIEVEMENT_MESSAGES.IMAGE_ID_VALIDATION.MAX,
     }),
   );
 }

@@ -56,7 +56,7 @@ export interface FoodRecord {
   name: string;
   description: string | null;
   price: number;
-  imageUrl: string | null;
+  imageId: string | null;
   isActive: boolean;
   hungerRestore: number;
   moodBonus: number;
@@ -77,7 +77,7 @@ export interface CosmeticRecord {
   name: string;
   description: string | null;
   price: number;
-  imageUrl: string | null;
+  imageId: string | null;
   isActive: boolean;
   slot: CosmeticSlot;
   rarity: CosmeticRarity;
@@ -97,7 +97,7 @@ export interface UpgradeRecord {
   id: string;
   name: string;
   description: string | null;
-  imageUrl: string | null;
+  imageId: string | null;
   effectType: UpgradeEffectType;
   effectValue: number;
   basePrice: number;
@@ -120,7 +120,7 @@ export interface AchievementRecord {
   code: string;
   title: string;
   description: string | null;
-  imageUrl: string | null;
+  imageId: string | null;
   conditionType: AchievementEntity['conditionType'];
   conditionValue: number;
   rewardCoins: number;
@@ -189,7 +189,7 @@ export function mapFood(food: FoodRecord): FoodEntity {
     name: food.name,
     description: food.description,
     price: food.price,
-    imageUrl: food.imageUrl,
+    imageId: food.imageId,
     isActive: food.isActive,
     hungerRestore: food.hungerRestore,
     moodBonus: food.moodBonus,
@@ -216,7 +216,7 @@ export function mapCosmetic(cosmetic: CosmeticRecord): CosmeticEntity {
     name: cosmetic.name,
     description: cosmetic.description,
     price: cosmetic.price,
-    imageUrl: cosmetic.imageUrl,
+    imageId: cosmetic.imageId,
     isActive: cosmetic.isActive,
     slot: cosmetic.slot,
     slotLabel: getCosmeticSlotLabel(cosmetic.slot),
@@ -244,7 +244,7 @@ export function mapUpgrade(upgrade: UpgradeRecord): UpgradeEntity {
     id: upgrade.id,
     name: upgrade.name,
     description: upgrade.description,
-    imageUrl: upgrade.imageUrl,
+    imageId: upgrade.imageId,
     effectType: upgrade.effectType,
     effectTypeLabel: getUpgradeEffectLabel(upgrade.effectType),
     effectValue: upgrade.effectValue,
@@ -274,7 +274,7 @@ export function mapAchievement(
     code: achievement.code,
     title: achievement.title,
     description: achievement.description,
-    imageUrl: achievement.imageUrl,
+    imageId: achievement.imageId,
     conditionType: achievement.conditionType,
     conditionTypeLabel: getAchievementConditionLabel(achievement.conditionType),
     conditionValue: achievement.conditionValue,
