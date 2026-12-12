@@ -13,6 +13,8 @@ export * from './lib/admin-achievements.api';
 export * from './lib/admin-users.api';
 export * from './lib/admin-pets.api';
 export * from './lib/admin-stats.api';
+export * from './lib/admin-shop.api';
+export * from './lib/admin-daily-rewards.api';
 
 export * from './lib/stores/auth.store';
 export * from './lib/stores/pet.store';
@@ -25,3 +27,8 @@ export * from './lib/stores/ui.store';
 export * from './lib/stores/admin-achievements.store';
 export * from './lib/stores/admin-users.store';
 export * from './lib/stores/admin-stats.store';
+export * from './lib/stores/admin-food.store';
+export * from './lib/stores/admin-cosmetic.store';
+export * from './lib/stores/admin-upgrade.store';
+export * from './lib/stores/admin-pets.store';
+export * from './lib/stores/admin-daily-rewards.store';
