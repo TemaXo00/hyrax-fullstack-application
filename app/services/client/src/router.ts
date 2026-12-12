@@ -76,6 +76,30 @@ export function createAppRouter(history: RouterHistory): Router {
               ),
           },
           {
+            path: 'shop',
+            name: 'AdminShop',
+            component: (): Promise<Component> =>
+              import('@org/client-pages').then(
+                (module) => module.AdminShopPage,
+              ),
+          },
+          {
+            path: 'daily-rewards',
+            name: 'AdminDailyRewards',
+            component: (): Promise<Component> =>
+              import('@org/client-pages').then(
+                (module) => module.AdminDailyRewardsPage,
+              ),
+          },
+          {
+            path: 'pets',
+            name: 'AdminPets',
+            component: (): Promise<Component> =>
+              import('@org/client-pages').then(
+                (module) => module.AdminPetsPage,
+              ),
+          },
+          {
             path: 'users',
             name: 'AdminUsers',
             component: (): Promise<Component> =>

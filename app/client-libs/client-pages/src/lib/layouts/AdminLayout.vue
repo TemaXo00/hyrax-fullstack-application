@@ -10,6 +10,9 @@ const { nickname } = storeToRefs(auth);
 const tabs = [
   { to: '/admin', label: 'Статистика', icon: 'chart' as const },
   { to: '/admin/achievements', label: 'Достижения', icon: 'trophy' as const },
+  { to: '/admin/shop', label: 'Магазин', icon: 'bag' as const },
+  { to: '/admin/daily-rewards', label: 'Награды', icon: 'star' as const },
+  { to: '/admin/pets', label: 'Питомцы', icon: 'paw' as const },
   { to: '/admin/users', label: 'Пользователи', icon: 'user' as const },
 ];
 </script>
