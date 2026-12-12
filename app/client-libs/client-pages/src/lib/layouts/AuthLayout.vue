@@ -5,6 +5,8 @@ defineProps<{
   title: string;
   subtitle: string;
 }>();
+
+const petImage = '/pets/hyrax.png';
 </script>
 
 <template>
@@ -43,7 +45,7 @@ defineProps<{
           class="relative flex min-h-[320px] items-end justify-center px-6 pb-8"
         >
           <img
-            src="/pets/hyrax.png"
+            :src="petImage"
             alt="Даман"
             class="h-56 w-auto object-contain drop-shadow-[0_14px_16px_rgba(92,68,42,0.18)]"
           />
