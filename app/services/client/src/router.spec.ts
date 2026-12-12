@@ -49,6 +49,20 @@ describe('createAppRouter', () => {
     );
   });
 
+  it('registers the admin routes and lazy pages', () => {
+    const router = createAppRouter(createMemoryHistory());
+    const routes = new Map(
+      router.getRoutes().map((route) => [route.name, route.path]),
+    );
+
+    expect(routes.get('AdminDashboard')).toBe('/admin');
+    expect(routes.get('AdminAchievements')).toBe('/admin/achievements');
+    expect(routes.get('AdminShop')).toBe('/admin/shop');
+    expect(routes.get('AdminDailyRewards')).toBe('/admin/daily-rewards');
+    expect(routes.get('AdminPets')).toBe('/admin/pets');
+    expect(routes.get('AdminUsers')).toBe('/admin/users');
+  });
+
   it('redirects guests from protected pages to login', async () => {
     const { router } = await prepare(false);
 
