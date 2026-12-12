@@ -3,6 +3,7 @@ import { RouterLinkStub, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import AdminLayout from './AdminLayout.vue';
 import AppShell from './AppShell.vue';
 import AuthLayout from './AuthLayout.vue';
 import ToastHost from '../components/ToastHost.vue';
@@ -124,6 +125,45 @@ describe('AppShell', () => {
     mountShell();
 
     expect(game().loadState).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('AdminLayout', () => {
+  it('renders the admin navigation tabs', () => {
+    useAuthStore().user = { nickname: 'Alina' } as never;
+
+    const wrapper = mount(AdminLayout, {
+      global: {
+        plugins: [pinia],
+        stubs: { RouterLink: RouterLinkStub, RouterView: true },
+      },
+    });
+
+    const targets = wrapper
+      .findAllComponents(RouterLinkStub)
+      .map((link) => link.props('to'));
+
+    expect(targets).toEqual(
+      expect.arrayContaining([
+        '/admin',
+        '/admin/achievements',
+        '/admin/shop',
+        '/admin/daily-rewards',
+        '/admin/pets',
+        '/admin/users',
+      ]),
+    );
+
+    for (const label of [
+      'Статистика',
+      'Достижения',
+      'Магазин',
+      'Награды',
+      'Питомцы',
+      'Пользователи',
+    ]) {
+      expect(wrapper.text()).toContain(label);
+    }
   });
 });
 
