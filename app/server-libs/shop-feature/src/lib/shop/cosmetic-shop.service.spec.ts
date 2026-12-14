@@ -19,7 +19,7 @@ interface CosmeticRecord {
   name: string;
   description: string | null;
   price: number;
-  imageUrl: string | null;
+  imageId: string | null;
   isActive: boolean;
   slot: string;
   rarity: string;
@@ -35,7 +35,7 @@ function buildCosmetic(
     name: 'Кепка',
     description: 'Простая кепка',
     price: 100,
-    imageUrl: null,
+    imageId: null,
     isActive: true,
     slot: 'HAT',
     rarity: 'COMMON',

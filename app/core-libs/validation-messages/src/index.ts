@@ -10,3 +10,4 @@ export * from './lib/shared.messages.js';
 export * from './lib/shop.messages.js';
 export * from './lib/throttle.messages.js';
 export * from './lib/upgrade.messages.js';
+export * from './lib/file.messages.js';

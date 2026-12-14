@@ -19,7 +19,7 @@ interface UpgradeRecord {
   id: string;
   name: string;
   description: string | null;
-  imageUrl: string | null;
+  imageId: string | null;
   effectType: string;
   effectValue: number;
   basePrice: number;
@@ -34,7 +34,7 @@ function buildUpgrade(overrides: Partial<UpgradeRecord> = {}): UpgradeRecord {
     id: 'upgrade-1',
     name: 'Крепкая лапа',
     description: 'Увеличивает силу клика',
-    imageUrl: null,
+    imageId: null,
     effectType: 'CLICK_POWER',
     effectValue: 1,
     basePrice: 100,

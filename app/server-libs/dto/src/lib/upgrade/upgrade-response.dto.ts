@@ -28,12 +28,12 @@ export class UpgradeResponseDto implements UpgradeEntity {
   description: string | null;
 
   @ApiProperty({
-    description: 'Ссылка на изображение',
-    example: 'https://cdn.hyrax.local/upgrades/paw.png',
+    description: 'Идентификатор файла изображения',
+    example: '0194f3f7-6a0a-7c4e-9f1e-7f22f1f5e001',
     nullable: true,
     required: false,
   })
-  imageUrl: string | null;
+  imageId: string | null;
 
   @ApiProperty({
     description: 'Тип эффекта',

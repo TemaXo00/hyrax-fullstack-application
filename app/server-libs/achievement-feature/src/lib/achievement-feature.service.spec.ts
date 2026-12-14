@@ -6,6 +6,7 @@ import { AchievementAdminService } from './achievement-admin.service';
 import { AchievementFeatureService } from './achievement-feature.service';
 
 import type { DatabaseService } from '@org/database';
+import type { FileService } from '@org/file-feature';
 import type { RedisService } from '@org/redis';
 
 const NOW = new Date('2026-11-18T12:00:00.000Z');
@@ -18,7 +19,7 @@ function buildAchievement(
     code: 'FIRST_CLICKS',
     title: 'Первые клики',
     description: 'Сделайте десять кликов',
-    imageUrl: null,
+    imageId: null,
     conditionType: 'TOTAL_CLICKS',
     conditionValue: 10,
     rewardCoins: 50,
@@ -47,6 +48,7 @@ function buildUser(
 interface AchievementSetup {
   service: AchievementFeatureService;
   adminService: AchievementAdminService;
+  fileService: { ensureExists: jest.Mock };
   db: {
     achievment: {
       count: jest.Mock;
@@ -113,12 +115,16 @@ function setup(): AchievementSetup {
     db as unknown as DatabaseService,
     redis as unknown as RedisService,
   );
+  const fileService = {
+    ensureExists: jest.fn().mockResolvedValue(undefined),
+  };
   const adminService = new AchievementAdminService(
     db as unknown as DatabaseService,
     redis as unknown as RedisService,
+    fileService as unknown as FileService,
   );
 
-  return { service, adminService, db, tx, redis };
+  return { service, adminService, db, tx, redis, fileService };
 }
 
 describe('AchievementFeatureService', () => {

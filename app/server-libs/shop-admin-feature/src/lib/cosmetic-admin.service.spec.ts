@@ -5,6 +5,7 @@ import { COSMETIC_MESSAGES } from '@org/validation-messages';
 import { CosmeticAdminService } from './cosmetic-admin.service';
 
 import type { DatabaseService } from '@org/database';
+import type { FileService } from '@org/file-feature';
 import type { RedisService } from '@org/redis';
 
 const NOW = new Date('2026-11-08T12:00:00.000Z');
@@ -15,7 +16,7 @@ interface CosmeticRecord {
   name: string;
   description: string | null;
   price: number;
-  imageUrl: string | null;
+  imageId: string | null;
   isActive: boolean;
   slot: 'HAT' | 'BACKGROUND' | 'ACCESSORY';
   rarity: 'COMMON' | 'RARE' | 'EPIC';
@@ -31,7 +32,7 @@ function buildCosmetic(
     name: 'Цилиндр',
     description: null,
     price: 250,
-    imageUrl: null,
+    imageId: null,
     isActive: true,
     slot: 'HAT',
     rarity: 'RARE',
@@ -56,6 +57,7 @@ function setup(): {
     dailyRewardConfig: { count: jest.Mock };
   };
   redis: { delByPrefix: jest.Mock };
+  fileService: { ensureExists: jest.Mock };
 } {
   const db = {
     cosmetic: {
@@ -76,12 +78,16 @@ function setup(): {
   const redis = {
     delByPrefix: jest.fn().mockResolvedValue(undefined),
   };
+  const fileService = {
+    ensureExists: jest.fn().mockResolvedValue(undefined),
+  };
   const service = new CosmeticAdminService(
     db as unknown as DatabaseService,
     redis as unknown as RedisService,
+    fileService as unknown as FileService,
   );
 
-  return { service, db, redis };
+  return { service, db, redis, fileService };
 }
 
 describe('CosmeticAdminService', () => {
@@ -126,7 +132,7 @@ describe('CosmeticAdminService', () => {
         name: cosmetic.name,
         description: undefined,
         price: cosmetic.price,
-        imageUrl: undefined,
+        imageId: undefined,
         slot: cosmetic.slot,
         rarity: cosmetic.rarity,
       },

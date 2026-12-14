@@ -26,3 +26,5 @@ export * from './lib/leaderboard/leaderboard.types.js';
 export * from './lib/leaderboard/leaderboard.contracts.js';
 export * from './lib/leaderboard/leaderboard.routes.js';
 export * from './lib/shop/shop-admin.routes.js';
+export * from './lib/file/file.types.js';
+export * from './lib/file/file.routes.js';

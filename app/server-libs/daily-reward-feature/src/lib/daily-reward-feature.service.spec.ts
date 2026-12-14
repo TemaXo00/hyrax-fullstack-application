@@ -18,7 +18,7 @@ function buildCosmetic(): Record<string, unknown> {
     name: 'Кепка',
     description: 'Простая кепка',
     price: 100,
-    imageUrl: null,
+    imageId: null,
     isActive: true,
     slot: 'HAT',
     rarity: 'COMMON',

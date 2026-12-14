@@ -12,7 +12,7 @@ export interface PaginatedUpgradesAdminOutput {
 export interface CreateUpgradeAdminInput {
   name: string;
   description?: string | null;
-  imageUrl?: string | null;
+  imageId?: string | null;
   effectType: UpgradeEffectType;
   effectValue: number;
   basePrice: number;
@@ -23,7 +23,7 @@ export interface CreateUpgradeAdminInput {
 export interface UpdateUpgradeAdminInput {
   name?: string;
   description?: string | null;
-  imageUrl?: string | null;
+  imageId?: string | null;
   effectType?: UpgradeEffectType;
   effectValue?: number;
   basePrice?: number;

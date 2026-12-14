@@ -5,7 +5,7 @@ import {
   UpgradeAdminDescription,
   UpgradeAdminEffectType,
   UpgradeAdminEffectValue,
-  UpgradeAdminImageUrl,
+  UpgradeAdminImageId,
   UpgradeAdminMaxLevel,
   UpgradeAdminName,
   UpgradeAdminPriceMultiplier,
@@ -24,8 +24,8 @@ export class CreateUpgradeAdminDto implements CreateUpgradeAdminInput {
   @UpgradeAdminDescription()
   description?: string | null;
 
-  @UpgradeAdminImageUrl()
-  imageUrl?: string | null;
+  @UpgradeAdminImageId()
+  imageId?: string | null;
 
   @UpgradeAdminEffectType()
   effectType: UpgradeEffectType;

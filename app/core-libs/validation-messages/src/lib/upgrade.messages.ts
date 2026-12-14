@@ -17,9 +17,9 @@ export const UPGRADE_MESSAGES = {
     TYPE: 'Описание улучшения должно быть строкой',
     MAX: `Описание улучшения должно содержать не более ${ADMIN_CONFIG.CATALOG.DESCRIPTION_MAX_LENGTH} символов`,
   },
-  IMAGE_URL_VALIDATION: {
-    TYPE: 'Ссылка на изображение должна быть строкой',
-    MAX: `Ссылка на изображение должна содержать не более ${ADMIN_CONFIG.CATALOG.IMAGE_URL_MAX_LENGTH} символов`,
+  IMAGE_ID_VALIDATION: {
+    TYPE: 'Идентификатор изображения должен быть строкой',
+    MAX: `Идентификатор изображения должен содержать не более ${ADMIN_CONFIG.CATALOG.IMAGE_ID_MAX_LENGTH} символов`,
   },
   EFFECT_TYPE_VALIDATION: {
     NOT_EMPTY: 'Тип эффекта не должен быть пустым',

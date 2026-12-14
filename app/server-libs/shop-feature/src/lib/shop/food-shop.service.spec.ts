@@ -19,7 +19,7 @@ interface FoodRecord {
   name: string;
   description: string | null;
   price: number;
-  imageUrl: string | null;
+  imageId: string | null;
   isActive: boolean;
   hungerRestore: number;
   moodBonus: number;
@@ -33,7 +33,7 @@ function buildFood(overrides: Partial<FoodRecord> = {}): FoodRecord {
     name: 'Яблоко',
     description: 'Сочное яблоко',
     price: 25,
-    imageUrl: null,
+    imageId: null,
     isActive: true,
     hungerRestore: 30,
     moodBonus: 5,

@@ -25,9 +25,9 @@ export const FOOD_MESSAGES = {
     MIN: `Минимальная цена — ${ADMIN_CONFIG.CATALOG.PRICE_MIN}`,
     MAX: `Максимальная цена — ${ADMIN_CONFIG.CATALOG.PRICE_MAX}`,
   },
-  IMAGE_URL_VALIDATION: {
-    TYPE: 'Ссылка на изображение должна быть строкой',
-    MAX: `Ссылка на изображение должна содержать не более ${ADMIN_CONFIG.CATALOG.IMAGE_URL_MAX_LENGTH} символов`,
+  IMAGE_ID_VALIDATION: {
+    TYPE: 'Идентификатор изображения должен быть строкой',
+    MAX: `Идентификатор изображения должен содержать не более ${ADMIN_CONFIG.CATALOG.IMAGE_ID_MAX_LENGTH} символов`,
   },
   IS_ACTIVE_VALIDATION: {
     TYPE: 'Флаг доступности должен быть логическим значением',

@@ -20,7 +20,7 @@ export interface UpgradeEntity {
   id: string;
   name: string;
   description: string | null;
-  imageUrl: string | null;
+  imageId: string | null;
   effectType: UpgradeEffectType;
   effectTypeLabel: string;
   effectValue: number;

@@ -9,6 +9,7 @@ import {
 import type { DatabaseService, Prisma } from '@org/database';
 
 const APP_TABLES = [
+  'files',
   'admin_logs',
   'user_achievments',
   'achievments',

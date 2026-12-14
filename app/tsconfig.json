@@ -92,6 +92,9 @@
     },
     {
       "path": "./server-libs/shop-admin-feature"
+    },
+    {
+      "path": "./server-libs/file-feature"
     }
   ],
   "compilerOptions": {}

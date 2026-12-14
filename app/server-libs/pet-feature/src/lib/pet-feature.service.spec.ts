@@ -451,7 +451,7 @@ describe('PetFeatureService', () => {
         name: 'Яблоко',
         description: null,
         price: 25,
-        imageUrl: null,
+        imageId: null,
         isActive: true,
         hungerRestore: 30,
         moodBonus: 5,

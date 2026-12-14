@@ -5,6 +5,7 @@ import { UPGRADE_MESSAGES } from '@org/validation-messages';
 import { UpgradeAdminService } from './upgrade-admin.service';
 
 import type { DatabaseService } from '@org/database';
+import type { FileService } from '@org/file-feature';
 import type { RedisService } from '@org/redis';
 
 const NOW = new Date('2026-11-08T12:00:00.000Z');
@@ -14,7 +15,7 @@ interface UpgradeRecord {
   id: string;
   name: string;
   description: string | null;
-  imageUrl: string | null;
+  imageId: string | null;
   effectType: 'CLICK_POWER' | 'AUTO_INCOME';
   effectValue: number;
   basePrice: number;
@@ -29,7 +30,7 @@ function buildUpgrade(overrides: Partial<UpgradeRecord> = {}): UpgradeRecord {
     id: UPGRADE_ID,
     name: 'Крепкая лапа',
     description: null,
-    imageUrl: null,
+    imageId: null,
     effectType: 'CLICK_POWER',
     effectValue: 1,
     basePrice: 100,
@@ -55,6 +56,7 @@ function setup(): {
     userUpgrade: { count: jest.Mock };
   };
   redis: { delByPrefix: jest.Mock };
+  fileService: { ensureExists: jest.Mock };
 } {
   const db = {
     upgrade: {
@@ -72,12 +74,16 @@ function setup(): {
   const redis = {
     delByPrefix: jest.fn().mockResolvedValue(undefined),
   };
+  const fileService = {
+    ensureExists: jest.fn().mockResolvedValue(undefined),
+  };
   const service = new UpgradeAdminService(
     db as unknown as DatabaseService,
     redis as unknown as RedisService,
+    fileService as unknown as FileService,
   );
 
-  return { service, db, redis };
+  return { service, db, redis, fileService };
 }
 
 describe('UpgradeAdminService', () => {
@@ -125,7 +131,7 @@ describe('UpgradeAdminService', () => {
       data: {
         name: upgrade.name,
         description: undefined,
-        imageUrl: undefined,
+        imageId: undefined,
         effectType: upgrade.effectType,
         effectValue: upgrade.effectValue,
         basePrice: upgrade.basePrice,
