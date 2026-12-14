@@ -12,6 +12,7 @@ import {
 } from '@org/client-ui';
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
+import { RouterLink } from 'vue-router';
 
 const auth = useAuthStore();
 const { user } = storeToRefs(auth);
@@ -174,6 +175,13 @@ const nickname = computed(() => user.value?.nickname ?? 'Игрок');
             </div>
           </div>
         </AppCard>
+
+        <RouterLink to="/feedback" class="block">
+          <AppButton variant="soft" block>
+            <AppIcon name="message" :size="16" />
+            Обратная связь
+          </AppButton>
+        </RouterLink>
 
         <AppButton variant="danger" block @click="logout">
           <AppIcon name="close" :size="16" />

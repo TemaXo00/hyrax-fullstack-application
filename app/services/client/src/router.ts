@@ -51,6 +51,12 @@ export function createAppRouter(history: RouterHistory): Router {
             component: (): Promise<Component> =>
               import('@org/client-pages').then((module) => module.ProfilePage),
           },
+          {
+            path: 'feedback',
+            name: 'Feedback',
+            component: (): Promise<Component> =>
+              import('@org/client-pages').then((module) => module.FeedbackPage),
+          },
         ],
       },
       {
@@ -105,6 +111,14 @@ export function createAppRouter(history: RouterHistory): Router {
             component: (): Promise<Component> =>
               import('@org/client-pages').then(
                 (module) => module.AdminUsersPage,
+              ),
+          },
+          {
+            path: 'feedback',
+            name: 'AdminFeedback',
+            component: (): Promise<Component> =>
+              import('@org/client-pages').then(
+                (module) => module.AdminFeedbackPage,
               ),
           },
         ],

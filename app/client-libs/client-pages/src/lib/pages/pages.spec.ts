@@ -1,5 +1,5 @@
 import { useAuthStore, LEADERBOARD_METRICS } from '@org/api-client';
-import { mount } from '@vue/test-utils';
+import { RouterLinkStub, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { defineComponent, h } from 'vue';
@@ -667,7 +667,10 @@ describe('ProfilePage', () => {
     game().foodInventory.value = [{ id: 'f-1' }, { id: 'f-2' }];
 
     const wrapper = mount(ProfilePage, {
-      global: { plugins: [pinia], stubs: { SpeciesSwitch: SpeciesSwitchStub } },
+      global: {
+        plugins: [pinia],
+        stubs: { SpeciesSwitch: SpeciesSwitchStub, RouterLink: RouterLinkStub },
+      },
     });
 
     expect(wrapper.text()).toContain('Alina');
@@ -682,7 +685,10 @@ describe('ProfilePage', () => {
 
   it('uses fallbacks without a user and switches species', async () => {
     const wrapper = mount(ProfilePage, {
-      global: { plugins: [pinia], stubs: { SpeciesSwitch: SpeciesSwitchStub } },
+      global: {
+        plugins: [pinia],
+        stubs: { SpeciesSwitch: SpeciesSwitchStub, RouterLink: RouterLinkStub },
+      },
     });
 
     expect(wrapper.text()).toContain('Игрок');
@@ -696,7 +702,10 @@ describe('ProfilePage', () => {
 
   it('logs out', async () => {
     const wrapper = mount(ProfilePage, {
-      global: { plugins: [pinia], stubs: { SpeciesSwitch: SpeciesSwitchStub } },
+      global: {
+        plugins: [pinia],
+        stubs: { SpeciesSwitch: SpeciesSwitchStub, RouterLink: RouterLinkStub },
+      },
     });
 
     const logout = wrapper
