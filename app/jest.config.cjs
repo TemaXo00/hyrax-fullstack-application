@@ -84,6 +84,10 @@ module.exports = {
       rootDir,
       'server-libs/file-feature/src/index.ts',
     ),
+    '^@org/feedback-feature$': join(
+      rootDir,
+      'server-libs/feedback-feature/src/index.ts',
+    ),
     '^(\\.{1,2}/.*)\\.js$': '$1',
   },
 };

@@ -75,6 +75,7 @@
     "@org/shop-feature": "0.0.1",
     "@org/shop-admin-feature": "0.0.1",
     "@org/file-feature": "0.0.1",
+    "@org/feedback-feature": "0.0.1",
     "@org/validation-config": "0.0.1",
     "@org/validation-messages": "0.0.1"
   },
