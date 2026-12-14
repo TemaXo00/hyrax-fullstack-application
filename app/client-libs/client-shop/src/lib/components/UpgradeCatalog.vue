@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { usePetGame, useShopCatalog } from '@org/client-composables';
+import { UPGRADE_FALLBACK_IMAGE, resolveImageUrl } from '@org/client-core';
 import { EmptyState, Pager } from '@org/client-ui';
 
 import ShopItem from './ShopItem.vue';
@@ -48,6 +49,7 @@ async function changePage(page: number): Promise<void> {
         :title="upgrade.name"
         :description="upgrade.description"
         :glyph="upgrade.effectType === 'CLICK_POWER' ? '✦' : '◷'"
+        :image="resolveImageUrl(upgrade.imageId, UPGRADE_FALLBACK_IMAGE)"
         :price="upgrade.isMaxLevel ? null : upgrade.nextLevelPrice"
         :badge="`${upgrade.ownedLevel}/${upgrade.maxLevel}`"
         tone="lilac"

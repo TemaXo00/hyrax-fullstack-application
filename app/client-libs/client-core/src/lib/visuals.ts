@@ -1,5 +1,34 @@
 import type { CosmeticSlot } from '@org/types';
 
+const FILE_CONTENT_BASE = '/api/files';
+
+/**
+ * Ссылка на содержимое загруженного файла. Если файла нет, возвращается
+ * локальная картинка-заглушка, чтобы интерфейс не оставался пустым.
+ */
+export function resolveImageUrl(
+  imageId: string | null | undefined,
+  fallback: string,
+): string {
+  return imageId ? `${FILE_CONTENT_BASE}/${imageId}/content` : fallback;
+}
+
+export function getCosmeticFallback(slot: CosmeticSlot): string {
+  if (slot === 'BACKGROUND') {
+    return '/cosmetics/background.png';
+  }
+
+  if (slot === 'ACCESSORY') {
+    return '/cosmetics/accessory.png';
+  }
+
+  return '/cosmetics/hat.png';
+}
+
+export const FOOD_FALLBACK_IMAGE = '/items/food.png';
+export const UPGRADE_FALLBACK_IMAGE = '/items/upgrade.png';
+export const ACHIEVEMENT_FALLBACK_IMAGE = '/items/achievement.png';
+
 export interface RoomTheme {
   sky: string;
   floor: string;

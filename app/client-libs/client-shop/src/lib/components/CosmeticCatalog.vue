@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { usePetGame, useShopCatalog } from '@org/client-composables';
-import { getCosmeticGlyph, getRoomTheme } from '@org/client-core';
+import {
+  getCosmeticFallback,
+  getCosmeticGlyph,
+  getRoomTheme,
+  resolveImageUrl,
+} from '@org/client-core';
 import { EmptyState, Pager } from '@org/client-ui';
 import { computed, ref } from 'vue';
 
@@ -134,6 +139,7 @@ async function changePage(page: number): Promise<void> {
         :title="item.name"
         :description="item.description"
         :glyph="getCosmeticGlyph(item.name, item.slot)"
+        :image="resolveImageUrl(item.imageId, getCosmeticFallback(item.slot))"
         :price="ownedMap.has(item.id) ? null : item.price"
         :badge="
           ownedMap.get(item.id)?.equipped
