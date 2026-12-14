@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import {
+  getFileContentUrl,
   useAdminCosmeticStore,
   useAdminFoodStore,
   useAdminUpgradeStore,
 } from '@org/api-client';
+import { useImageUpload } from '@org/client-composables';
 import { formatDateTime, formatNumber } from '@org/client-core';
 import {
   AppButton,
@@ -11,6 +13,7 @@ import {
   AppIcon,
   CoinPill,
   EmptyState,
+  ImagePicker,
   ModalDialog,
   PageTitle,
   Pager,
@@ -26,6 +29,9 @@ import {
 } from '@org/types';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, reactive, ref } from 'vue';
+import { z } from 'zod';
+
+import { useZodForm } from '../validation/useZodForm';
 
 import type { AdminCosmetic, AdminFood, AdminUpgrade } from '@org/api-client';
 import type {
@@ -45,7 +51,7 @@ type CatalogTab = 'FOOD' | 'COSMETIC' | 'UPGRADE';
 interface ShopForm {
   name: string;
   description: string;
-  imageUrl: string;
+  imageId: string | null;
   price: number;
   isActive: boolean;
   hungerRestore: number;
@@ -63,6 +69,7 @@ interface ShopRow {
   id: string;
   name: string;
   description: string | null;
+  imageId: string | null;
   price: number;
   isActive: boolean;
   createdAt: string;
@@ -104,8 +111,14 @@ const searchInput = ref('');
 
 const formOpen = ref(false);
 const editingId = ref<string | null>(null);
-const formError = ref<string | null>(null);
 const deleteTarget = ref<ShopRow | null>(null);
+
+const {
+  uploading: imageUploading,
+  error: imageError,
+  upload: uploadImage,
+  reset: resetImageUpload,
+} = useImageUpload();
 
 const tabOptions: Array<{ value: CatalogTab; label: string }> = [
   { value: 'FOOD', label: 'Еда' },
@@ -134,6 +147,7 @@ const rows = computed<ShopRow[]>(() => {
       id: item.id,
       name: item.name,
       description: item.description,
+      imageId: item.imageId,
       price: item.price,
       isActive: item.isActive,
       createdAt: item.createdAt,
@@ -147,6 +161,7 @@ const rows = computed<ShopRow[]>(() => {
       id: item.id,
       name: item.name,
       description: item.description,
+      imageId: item.imageId,
       price: item.basePrice,
       isActive: true,
       createdAt: item.createdAt,
@@ -163,6 +178,7 @@ const rows = computed<ShopRow[]>(() => {
     id: item.id,
     name: item.name,
     description: item.description,
+    imageId: item.imageId,
     price: item.price,
     isActive: item.isActive,
     createdAt: item.createdAt,
@@ -254,7 +270,7 @@ function emptyForm(): ShopForm {
   return {
     name: '',
     description: '',
-    imageUrl: '',
+    imageId: null,
     price: 0,
     isActive: true,
     hungerRestore: 0,
@@ -270,6 +286,66 @@ function emptyForm(): ShopForm {
 }
 
 const form = reactive<ShopForm>(emptyForm());
+
+const nonNegativeInt = (message: string) =>
+  z.coerce.number().int('Введите целое число.').min(0, message);
+
+const schema = computed(() => {
+  const common = {
+    name: z
+      .string()
+      .trim()
+      .min(1, 'Укажите название позиции.')
+      .max(70, 'Название должно быть не длиннее 70 символов.'),
+    description: z
+      .string()
+      .trim()
+      .max(2000, 'Описание не должно быть длиннее 2000 символов.'),
+  };
+
+  if (tab.value === 'UPGRADE') {
+    return z.object({
+      ...common,
+      basePrice: nonNegativeInt('Базовая цена должна быть неотрицательной.'),
+      effectValue: nonNegativeInt(
+        'Значение эффекта должно быть неотрицательным.',
+      ),
+      priceMultiplier: z.coerce
+        .number()
+        .min(1, 'Множитель цены должен быть не меньше 1.')
+        .max(100, 'Множитель цены слишком большой.'),
+      maxLevel: z.coerce
+        .number()
+        .int('Введите целое число.')
+        .min(1, 'Максимальный уровень должен быть не меньше 1.')
+        .max(1000, 'Максимальный уровень должен быть не больше 1000.'),
+    });
+  }
+
+  if (tab.value === 'FOOD') {
+    return z.object({
+      ...common,
+      price: nonNegativeInt('Цена должна быть неотрицательной.'),
+      hungerRestore: z.coerce
+        .number()
+        .int('Введите целое число.')
+        .min(0, 'Восстановление голода должно быть от 0 до 100.')
+        .max(100, 'Восстановление голода должно быть от 0 до 100.'),
+      moodBonus: z.coerce
+        .number()
+        .int('Введите целое число.')
+        .min(0, 'Бонус настроения должен быть от 0 до 100.')
+        .max(100, 'Бонус настроения должен быть от 0 до 100.'),
+    });
+  }
+
+  return z.object({
+    ...common,
+    price: nonNegativeInt('Цена должна быть неотрицательной.'),
+  });
+});
+
+const { visibleErrors, touch, validate, reset } = useZodForm(form, schema);
 
 function loadActive(): void {
   if (tab.value === 'COSMETIC') {
@@ -327,7 +403,8 @@ function changePage(next: number): void {
 function openCreate(): void {
   editingId.value = null;
   Object.assign(form, emptyForm());
-  formError.value = null;
+  reset();
+  resetImageUpload();
   formOpen.value = true;
 }
 
@@ -340,7 +417,7 @@ function openEdit(row: ShopRow): void {
 
     form.name = item.name;
     form.description = item.description ?? '';
-    form.imageUrl = item.imageUrl ?? '';
+    form.imageId = item.imageId;
     form.price = item.price;
     form.isActive = item.isActive;
     form.slot = item.slot;
@@ -350,7 +427,7 @@ function openEdit(row: ShopRow): void {
 
     form.name = item.name;
     form.description = item.description ?? '';
-    form.imageUrl = item.imageUrl ?? '';
+    form.imageId = item.imageId;
     form.effectType = item.effectType;
     form.effectValue = item.effectValue;
     form.basePrice = item.basePrice;
@@ -361,14 +438,15 @@ function openEdit(row: ShopRow): void {
 
     form.name = item.name;
     form.description = item.description ?? '';
-    form.imageUrl = item.imageUrl ?? '';
+    form.imageId = item.imageId;
     form.price = item.price;
     form.isActive = item.isActive;
     form.hungerRestore = item.hungerRestore;
     form.moodBonus = item.moodBonus;
   }
 
-  formError.value = null;
+  reset();
+  resetImageUpload();
   formOpen.value = true;
 }
 
@@ -385,75 +463,12 @@ function changeEffect(event: Event): void {
     .value as UpgradeEffectType;
 }
 
-function validateForm(): string | null {
-  if (!form.name.trim()) {
-    return 'Укажите название позиции.';
-  }
-
-  if (
-    tab.value === 'UPGRADE' &&
-    (!Number.isInteger(form.basePrice) || form.basePrice < 0)
-  ) {
-    return 'Базовая цена должна быть целым неотрицательным числом.';
-  }
-
-  if (
-    tab.value !== 'UPGRADE' &&
-    (!Number.isInteger(form.price) || form.price < 0)
-  ) {
-    return 'Цена должна быть целым неотрицательным числом.';
-  }
-
-  if (
-    tab.value === 'FOOD' &&
-    (!Number.isInteger(form.hungerRestore) ||
-      form.hungerRestore < 0 ||
-      form.hungerRestore > 100)
-  ) {
-    return 'Восстановление голода должно быть от 0 до 100.';
-  }
-
-  if (
-    tab.value === 'FOOD' &&
-    (!Number.isInteger(form.moodBonus) ||
-      form.moodBonus < 0 ||
-      form.moodBonus > 100)
-  ) {
-    return 'Бонус настроения должен быть от 0 до 100.';
-  }
-
-  if (
-    tab.value === 'UPGRADE' &&
-    (!Number.isInteger(form.effectValue) || form.effectValue < 0)
-  ) {
-    return 'Значение эффекта должно быть целым неотрицательным числом.';
-  }
-
-  if (
-    tab.value === 'UPGRADE' &&
-    (!Number.isFinite(form.priceMultiplier) || form.priceMultiplier < 1)
-  ) {
-    return 'Множитель цены должен быть не меньше 1.';
-  }
-
-  if (
-    tab.value === 'UPGRADE' &&
-    (!Number.isInteger(form.maxLevel) ||
-      form.maxLevel < 1 ||
-      form.maxLevel > 1000)
-  ) {
-    return 'Максимальный уровень должен быть от 1 до 1000.';
-  }
-
-  return null;
-}
-
 function buildPayload(): ShopPayload {
   if (tab.value === 'COSMETIC') {
     return {
       name: form.name.trim(),
       description: form.description.trim() || null,
-      imageUrl: form.imageUrl.trim() || null,
+      imageId: form.imageId,
       price: form.price,
       isActive: form.isActive,
       slot: form.slot,
@@ -465,7 +480,7 @@ function buildPayload(): ShopPayload {
     return {
       name: form.name.trim(),
       description: form.description.trim() || null,
-      imageUrl: form.imageUrl.trim() || null,
+      imageId: form.imageId,
       effectType: form.effectType,
       effectValue: form.effectValue,
       basePrice: form.basePrice,
@@ -477,12 +492,20 @@ function buildPayload(): ShopPayload {
   return {
     name: form.name.trim(),
     description: form.description.trim() || null,
-    imageUrl: form.imageUrl.trim() || null,
+    imageId: form.imageId,
     price: form.price,
     isActive: form.isActive,
     hungerRestore: form.hungerRestore,
     moodBonus: form.moodBonus,
   };
+}
+
+async function onImageSelect(file: File): Promise<void> {
+  const fileId = await uploadImage(file);
+
+  if (fileId) {
+    form.imageId = fileId;
+  }
 }
 
 async function persist(payload: ShopPayload): Promise<boolean> {
@@ -510,9 +533,7 @@ async function persist(payload: ShopPayload): Promise<boolean> {
 }
 
 async function submit(): Promise<void> {
-  formError.value = validateForm();
-
-  if (formError.value) {
+  if (!validate()) {
     return;
   }
 
@@ -602,7 +623,14 @@ onMounted(loadActive);
     <div v-else class="grid gap-3 lg:grid-cols-2">
       <AppCard v-for="row in rows" :key="row.id" class="flex flex-col gap-3">
         <div class="flex items-start gap-3">
+          <img
+            v-if="row.imageId"
+            :src="getFileContentUrl(row.imageId)"
+            :alt="row.name"
+            class="size-10 shrink-0 rounded-full border border-ink/10 bg-paper object-cover"
+          />
           <span
+            v-else
             class="grid size-10 shrink-0 place-items-center rounded-full bg-butter/60 text-ink/80"
           >
             <AppIcon name="bag" :size="18" />
@@ -674,8 +702,21 @@ onMounted(loadActive);
             v-model="form.name"
             type="text"
             placeholder="Название позиции"
-            class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
+            class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
+            :class="
+              visibleErrors.name
+                ? 'border-clay focus:border-clay'
+                : 'border-ink/20'
+            "
+            @input="touch('name')"
+            @blur="touch('name')"
           />
+          <span
+            v-if="visibleErrors.name"
+            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+          >
+            {{ visibleErrors.name }}
+          </span>
         </label>
 
         <label class="block">
@@ -686,21 +727,31 @@ onMounted(loadActive);
             v-model="form.description"
             rows="2"
             placeholder="Необязательно"
-            class="w-full resize-none rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
+            class="w-full resize-none rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
+            :class="
+              visibleErrors.description
+                ? 'border-clay focus:border-clay'
+                : 'border-ink/20'
+            "
+            @input="touch('description')"
+            @blur="touch('description')"
           />
+          <span
+            v-if="visibleErrors.description"
+            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+          >
+            {{ visibleErrors.description }}
+          </span>
         </label>
 
-        <label class="block">
-          <span class="mb-1 block text-xs font-semibold text-ink/80">
-            Ссылка на изображение
-          </span>
-          <input
-            v-model="form.imageUrl"
-            type="url"
-            placeholder="https://..."
-            class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
-          />
-        </label>
+        <ImagePicker
+          :model-value="form.imageId"
+          :uploading="imageUploading"
+          :error="imageError"
+          @update:model-value="form.imageId = $event"
+          @select="onImageSelect"
+          @remove="form.imageId = null"
+        />
 
         <label v-if="tab !== 'UPGRADE'" class="block">
           <span class="mb-1 block text-xs font-semibold text-ink/80">
@@ -710,8 +761,21 @@ onMounted(loadActive);
             v-model.number="form.price"
             type="number"
             min="0"
-            class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+            class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+            :class="
+              visibleErrors.price
+                ? 'border-clay focus:border-clay'
+                : 'border-ink/20'
+            "
+            @input="touch('price')"
+            @blur="touch('price')"
           />
+          <span
+            v-if="visibleErrors.price"
+            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+          >
+            {{ visibleErrors.price }}
+          </span>
         </label>
 
         <div v-if="tab === 'FOOD'" class="grid gap-3 sm:grid-cols-2">
@@ -724,8 +788,21 @@ onMounted(loadActive);
               type="number"
               min="0"
               max="100"
-              class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+              class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+              :class="
+                visibleErrors.hungerRestore
+                  ? 'border-clay focus:border-clay'
+                  : 'border-ink/20'
+              "
+              @input="touch('hungerRestore')"
+              @blur="touch('hungerRestore')"
             />
+            <span
+              v-if="visibleErrors.hungerRestore"
+              class="mt-1 block text-[11px] font-medium text-[#a34234]"
+            >
+              {{ visibleErrors.hungerRestore }}
+            </span>
           </label>
 
           <label class="block">
@@ -737,8 +814,21 @@ onMounted(loadActive);
               type="number"
               min="0"
               max="100"
-              class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+              class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+              :class="
+                visibleErrors.moodBonus
+                  ? 'border-clay focus:border-clay'
+                  : 'border-ink/20'
+              "
+              @input="touch('moodBonus')"
+              @blur="touch('moodBonus')"
             />
+            <span
+              v-if="visibleErrors.moodBonus"
+              class="mt-1 block text-[11px] font-medium text-[#a34234]"
+            >
+              {{ visibleErrors.moodBonus }}
+            </span>
           </label>
         </div>
 
@@ -811,8 +901,21 @@ onMounted(loadActive);
                 v-model.number="form.effectValue"
                 type="number"
                 min="0"
-                class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+                class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+                :class="
+                  visibleErrors.effectValue
+                    ? 'border-clay focus:border-clay'
+                    : 'border-ink/20'
+                "
+                @input="touch('effectValue')"
+                @blur="touch('effectValue')"
               />
+              <span
+                v-if="visibleErrors.effectValue"
+                class="mt-1 block text-[11px] font-medium text-[#a34234]"
+              >
+                {{ visibleErrors.effectValue }}
+              </span>
             </label>
 
             <label class="block">
@@ -823,8 +926,21 @@ onMounted(loadActive);
                 v-model.number="form.basePrice"
                 type="number"
                 min="0"
-                class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+                class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+                :class="
+                  visibleErrors.basePrice
+                    ? 'border-clay focus:border-clay'
+                    : 'border-ink/20'
+                "
+                @input="touch('basePrice')"
+                @blur="touch('basePrice')"
               />
+              <span
+                v-if="visibleErrors.basePrice"
+                class="mt-1 block text-[11px] font-medium text-[#a34234]"
+              >
+                {{ visibleErrors.basePrice }}
+              </span>
             </label>
 
             <label class="block">
@@ -836,8 +952,21 @@ onMounted(loadActive);
                 type="number"
                 min="1"
                 step="0.1"
-                class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+                class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+                :class="
+                  visibleErrors.priceMultiplier
+                    ? 'border-clay focus:border-clay'
+                    : 'border-ink/20'
+                "
+                @input="touch('priceMultiplier')"
+                @blur="touch('priceMultiplier')"
               />
+              <span
+                v-if="visibleErrors.priceMultiplier"
+                class="mt-1 block text-[11px] font-medium text-[#a34234]"
+              >
+                {{ visibleErrors.priceMultiplier }}
+              </span>
             </label>
 
             <label class="block">
@@ -849,8 +978,21 @@ onMounted(loadActive);
                 type="number"
                 min="1"
                 max="1000"
-                class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+                class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+                :class="
+                  visibleErrors.maxLevel
+                    ? 'border-clay focus:border-clay'
+                    : 'border-ink/20'
+                "
+                @input="touch('maxLevel')"
+                @blur="touch('maxLevel')"
               />
+              <span
+                v-if="visibleErrors.maxLevel"
+                class="mt-1 block text-[11px] font-medium text-[#a34234]"
+              >
+                {{ visibleErrors.maxLevel }}
+              </span>
             </label>
           </div>
         </div>
@@ -862,13 +1004,6 @@ onMounted(loadActive);
           <input v-model="form.isActive" type="checkbox" />
           Показывать в магазине
         </label>
-
-        <p
-          v-if="formError"
-          class="rounded-2xl border border-clay/40 bg-[#f9e4df] px-3 py-2 text-xs font-medium text-[#7a3d31]"
-        >
-          {{ formError }}
-        </p>
 
         <div class="flex gap-2 pt-1">
           <AppButton type="submit" :loading="activeSaving" block>
