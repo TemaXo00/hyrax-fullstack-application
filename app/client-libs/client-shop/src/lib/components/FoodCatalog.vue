@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { useShopCatalog, usePetGame } from '@org/client-composables';
-import { getFoodGlyph } from '@org/client-core';
+import {
+  FOOD_FALLBACK_IMAGE,
+  getFoodGlyph,
+  resolveImageUrl,
+} from '@org/client-core';
 import { EmptyState, Pager } from '@org/client-ui';
 import { computed } from 'vue';
 
@@ -55,6 +59,7 @@ async function changePage(page: number): Promise<void> {
         :title="food.name"
         :description="food.description"
         :glyph="getFoodGlyph(food.name)"
+        :image="resolveImageUrl(food.imageId, FOOD_FALLBACK_IMAGE)"
         :price="food.price"
         :badge="
           inventoryMap.get(food.id)

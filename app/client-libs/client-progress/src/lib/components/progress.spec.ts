@@ -80,36 +80,28 @@ describe('AchievementItem', () => {
     expect(loading.find('.animate-spin').exists()).toBe(true);
   });
 
-  it('picks an icon for every condition type', () => {
-    const feeds = mount(AchievementItem, {
+  it('renders a fallback image when an achievement has no file', () => {
+    const wrapper = mount(AchievementItem, {
       props: {
-        achievement: achievement({ conditionType: 'TOTAL_FEEDS' }),
-        loading: false,
-      },
-    });
-    const level = mount(AchievementItem, {
-      props: {
-        achievement: achievement({ conditionType: 'LEVEL' }),
-        loading: false,
-      },
-    });
-    const streak = mount(AchievementItem, {
-      props: {
-        achievement: achievement({ conditionType: 'STREAK' }),
-        loading: false,
-      },
-    });
-    const coins = mount(AchievementItem, {
-      props: {
-        achievement: achievement({ conditionType: 'TOTAL_COINS_EARNED' }),
+        achievement: achievement({ imageId: null }),
         loading: false,
       },
     });
 
-    expect(feeds.findAll('path').length).toBeGreaterThan(1);
-    expect(level.find('svg').exists()).toBe(true);
-    expect(streak.find('svg').exists()).toBe(true);
-    expect(coins.find('svg').exists()).toBe(true);
+    expect(wrapper.get('img').attributes('src')).toBe('/items/achievement.png');
+  });
+
+  it('renders the uploaded image for an achievement', () => {
+    const wrapper = mount(AchievementItem, {
+      props: {
+        achievement: achievement({ imageId: 'file-42' }),
+        loading: false,
+      },
+    });
+
+    expect(wrapper.get('img').attributes('src')).toBe(
+      '/api/files/file-42/content',
+    );
   });
 });
 

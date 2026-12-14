@@ -14,6 +14,7 @@ withDefaults(
     loading?: boolean;
     preview?: string;
     glyphStyle?: string;
+    image?: string | null;
   }>(),
   { price: null, tone: 'paper', disabled: false, loading: false },
 );
@@ -26,7 +27,14 @@ defineEmits<{ action: [] }>();
     class="flex h-full flex-col rounded-[24px] border border-ink/15 bg-paper/90 p-4 shadow-[0_6px_16px_rgba(88,70,45,0.06)]"
   >
     <div class="flex items-start gap-3">
+      <img
+        v-if="image"
+        :src="image"
+        :alt="title"
+        class="size-12 shrink-0 rounded-2xl border border-ink/10 bg-cream object-contain"
+      />
       <span
+        v-else
         class="grid size-12 shrink-0 place-items-center rounded-2xl border border-ink/10 text-2xl"
         :class="
           tone === 'moss'

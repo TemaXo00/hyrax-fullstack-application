@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { formatNumber } from '@org/client-core';
+import {
+  ACHIEVEMENT_FALLBACK_IMAGE,
+  formatNumber,
+  resolveImageUrl,
+} from '@org/client-core';
 import { AppButton, AppIcon, ProgressBar } from '@org/client-ui';
 import { computed } from 'vue';
 
@@ -11,20 +15,6 @@ const props = defineProps<{
 }>();
 
 defineEmits<{ claim: [] }>();
-
-const icon = computed(() => {
-  switch (props.achievement.conditionType) {
-    case 'TOTAL_FEEDS':
-      return 'bowl';
-    case 'LEVEL':
-    case 'STREAK':
-      return 'star';
-    case 'TOTAL_COINS_EARNED':
-      return 'coin';
-    default:
-      return 'paw';
-  }
-});
 
 const percent = computed(() =>
   Math.min(
@@ -45,11 +35,11 @@ const percent = computed(() =>
         : 'border-ink/15 bg-paper/85',
     ]"
   >
-    <span
-      class="grid size-11 shrink-0 place-items-center rounded-2xl bg-cream text-ink/70"
-    >
-      <AppIcon :name="icon" :size="20" />
-    </span>
+    <img
+      :src="resolveImageUrl(achievement.imageId, ACHIEVEMENT_FALLBACK_IMAGE)"
+      :alt="achievement.title"
+      class="size-11 shrink-0 rounded-2xl border border-ink/10 bg-cream object-contain"
+    />
 
     <div class="min-w-0 flex-1">
       <div class="flex items-start justify-between gap-2">

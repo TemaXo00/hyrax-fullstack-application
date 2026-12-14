@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { usePetGame, useNow } from '@org/client-composables';
-import { getCosmeticGlyph, getRoomTheme } from '@org/client-core';
+import {
+  getCosmeticFallback,
+  getCosmeticGlyph,
+  getRoomTheme,
+  resolveImageUrl,
+} from '@org/client-core';
 import { AppIcon } from '@org/client-ui';
 import { computed, onUnmounted, ref } from 'vue';
 
@@ -36,6 +41,30 @@ const equippedItems = computed(() =>
     (item): item is NonNullable<typeof item> => Boolean(item),
   ),
 );
+
+const backgroundImage = computed(() => {
+  const background = equippedBackground.value;
+
+  return background
+    ? resolveImageUrl(background.imageId, getCosmeticFallback(background.slot))
+    : null;
+});
+
+const hatImage = computed(() => {
+  const hat = equippedHat.value;
+
+  return hat
+    ? resolveImageUrl(hat.imageId, getCosmeticFallback(hat.slot))
+    : null;
+});
+
+const accessoryImage = computed(() => {
+  const accessory = equippedAccessory.value;
+
+  return accessory
+    ? resolveImageUrl(accessory.imageId, getCosmeticFallback(accessory.slot))
+    : null;
+});
 
 function onPetClick(event: MouseEvent): void {
   if (clickLimitLeft(now.value) <= 0) {
@@ -85,7 +114,15 @@ onUnmounted(() => {
     class="relative overflow-hidden rounded-[32px] border border-ink/20 shadow-[0_16px_36px_rgba(88,70,45,0.12)]"
     :style="{ background: theme.sky, color: theme.ink }"
   >
+    <img
+      v-if="backgroundImage"
+      :src="backgroundImage"
+      alt=""
+      class="absolute inset-0 size-full object-cover"
+    />
+    <div v-if="backgroundImage" class="absolute inset-0 bg-black/10" />
     <div
+      v-else
       class="absolute inset-x-0 bottom-0 h-[34%]"
       :style="{ background: theme.floor }"
     />
@@ -145,11 +182,25 @@ onUnmounted(() => {
         <div
           class="absolute bottom-2 h-4 w-[42%] max-w-56 rounded-[50%] bg-black/10 blur-sm"
         />
-        <PetSprite
-          :image="speciesMeta.image"
-          :alt="speciesMeta.label"
-          :pouncing="pouncing"
-        />
+        <span class="relative flex w-full items-end justify-center">
+          <PetSprite
+            :image="speciesMeta.image"
+            :alt="speciesMeta.label"
+            :pouncing="pouncing"
+          />
+          <img
+            v-if="hatImage"
+            :src="hatImage"
+            alt=""
+            class="pointer-events-none absolute left-1/2 top-[2%] w-[23%] max-w-[120px] -translate-x-1/2 select-none object-contain drop-shadow-[0_6px_8px_rgba(40,30,20,0.2)]"
+          />
+          <img
+            v-if="accessoryImage"
+            :src="accessoryImage"
+            alt=""
+            class="pointer-events-none absolute left-1/2 top-[41%] w-[19%] max-w-[104px] -translate-x-1/2 select-none object-contain drop-shadow-[0_4px_6px_rgba(40,30,20,0.18)]"
+          />
+        </span>
       </button>
 
       <p
