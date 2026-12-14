@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useAuthStore } from '@org/api-client';
-import { AppIcon } from '@org/client-ui';
+import { AppIcon, ThemeToggle } from '@org/client-ui';
 import { storeToRefs } from 'pinia';
 import { RouterLink, RouterView } from 'vue-router';
 
@@ -14,6 +14,7 @@ const tabs = [
   { to: '/admin/daily-rewards', label: 'Награды', icon: 'star' as const },
   { to: '/admin/pets', label: 'Питомцы', icon: 'paw' as const },
   { to: '/admin/users', label: 'Пользователи', icon: 'user' as const },
+  { to: '/admin/feedback', label: 'Обращения', icon: 'message' as const },
 ];
 </script>
 
@@ -49,6 +50,7 @@ const tabs = [
             >
               {{ nickname }}
             </span>
+            <ThemeToggle />
             <RouterLink
               to="/"
               class="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-paper/80 px-3 py-1.5 text-xs font-semibold text-ink/75 transition hover:bg-paper hover:text-ink"

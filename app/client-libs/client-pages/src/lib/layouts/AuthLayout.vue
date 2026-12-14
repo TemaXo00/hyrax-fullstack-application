@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AppIcon } from '@org/client-ui';
+import { AppIcon, ThemeToggle } from '@org/client-ui';
 
 defineProps<{
   title: string;
@@ -59,6 +59,9 @@ const petImage = '/pets/hyrax.png';
     </div>
 
     <div class="w-full">
+      <div class="mb-3 flex justify-end">
+        <ThemeToggle />
+      </div>
       <div class="mb-6 flex items-center gap-2 lg:hidden">
         <span
           class="grid size-9 place-items-center rounded-full border border-ink/20 bg-paper text-ink"

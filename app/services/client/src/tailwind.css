@@ -2,6 +2,8 @@
 @source "../../../client-libs";
 @source "./**/*.{vue,ts}";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-cream: #f3ead9;
   --color-paper: #fbf7ef;
@@ -17,6 +19,20 @@
   --font-sans:
     'Nunito', 'Avenir Next', ui-rounded, 'Segoe UI', system-ui, -apple-system,
     sans-serif;
+}
+
+.dark {
+  --color-cream: #17171c;
+  --color-paper: #202027;
+  --color-sand: #2f2e37;
+  --color-ink: #f4eee2;
+  --color-muted: #a8a094;
+  --color-moss: #93b37a;
+  --color-moss-dark: #b9d69e;
+  --color-clay: #d69b89;
+  --color-butter: #e8bf5a;
+  --color-lilac: #9f95c9;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -38,6 +54,13 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  .dark body {
+    background-image: radial-gradient(
+      rgba(244, 238, 226, 0.045) 1px,
+      transparent 1px
+    );
   }
 
   button,
