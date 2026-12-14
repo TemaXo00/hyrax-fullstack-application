@@ -32,9 +32,7 @@ export async function getAdminUsers(
 }
 
 export async function getAdminUser(userId: string): Promise<AdminUser> {
-  return await request<AdminUser>(
-    `/${AUTH_ADMIN_ROUTES.BASE}/${userId}`,
-  );
+  return await request<AdminUser>(`/${AUTH_ADMIN_ROUTES.BASE}/${userId}`);
 }
 
 export async function getAdminUserSessions(
@@ -77,13 +75,10 @@ export async function changeAdminUserRole(
   userId: string,
   input: UpdateUserRoleInput,
 ): Promise<AdminUser> {
-  return await request<AdminUser>(
-    `/${AUTH_ADMIN_ROUTES.BASE}/${userId}/role`,
-    {
-      method: 'PATCH',
-      body: input,
-    },
-  );
+  return await request<AdminUser>(`/${AUTH_ADMIN_ROUTES.BASE}/${userId}/role`, {
+    method: 'PATCH',
+    body: input,
+  });
 }
 
 export async function getAdminLogs(

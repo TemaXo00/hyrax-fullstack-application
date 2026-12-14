@@ -70,12 +70,7 @@ onMounted(reload);
       subtitle="Сводка по пользователям, достижениям и питомцам."
     >
       <template #aside>
-        <AppButton
-          variant="soft"
-          size="sm"
-          :loading="loading"
-          @click="reload"
-        >
+        <AppButton variant="soft" size="sm" :loading="loading" @click="reload">
           Обновить
         </AppButton>
       </template>
@@ -94,7 +89,9 @@ onMounted(reload);
           <AppIcon :name="card.icon" :size="21" />
         </span>
         <div class="min-w-0">
-          <p class="text-[11px] font-semibold uppercase tracking-wide text-muted">
+          <p
+            class="text-[11px] font-semibold uppercase tracking-wide text-muted"
+          >
             {{ card.label }}
           </p>
           <p class="text-2xl font-extrabold tabular-nums text-ink">

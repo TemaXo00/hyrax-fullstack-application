@@ -19,11 +19,7 @@ import type {
   AdminUser,
   AdminUserSession,
 } from '../admin-users.api';
-import type {
-  PaginationMeta,
-  UserPaginationInput,
-  UserRole,
-} from '@org/types';
+import type { PaginationMeta, UserPaginationInput, UserRole } from '@org/types';
 
 const PAGE_LIMIT = 10;
 
