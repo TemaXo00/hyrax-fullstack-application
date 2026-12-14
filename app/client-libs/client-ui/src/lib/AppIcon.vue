@@ -22,7 +22,10 @@ withDefaults(
       | 'settings'
       | 'close'
       | 'heart'
-      | 'plus';
+      | 'plus'
+      | 'sun'
+      | 'moon'
+      | 'message';
     size?: number;
     strokeWidth?: number;
   }>(),
@@ -149,6 +152,25 @@ withDefaults(
     <template v-else-if="name === 'plus'">
       <path d="M12 5v14" />
       <path d="M5 12h14" />
+    </template>
+    <template v-else-if="name === 'sun'">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2" />
+      <path d="M12 19.5v2" />
+      <path d="M4.6 4.6 6 6" />
+      <path d="m18 18 1.4 1.4" />
+      <path d="M2.5 12h2" />
+      <path d="M19.5 12h2" />
+      <path d="M4.6 19.4 6 18" />
+      <path d="m18 6 1.4-1.4" />
+    </template>
+    <template v-else-if="name === 'moon'">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
+    </template>
+    <template v-else-if="name === 'message'">
+      <path d="M4.5 5.5h15v10h-8l-4 3v-3h-3v-10Z" />
+      <path d="M8 9.5h8" />
+      <path d="M8 12.5h5" />
     </template>
   </svg>
 </template>

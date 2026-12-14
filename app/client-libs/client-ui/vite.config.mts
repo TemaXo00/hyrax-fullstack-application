@@ -36,7 +36,13 @@ export default defineConfig(() => ({
       formats: ['es' as const],
     },
     rolldownOptions: {
-      external: ['@org/client-core', 'vue'],
+      external: [
+        '@org/api-client',
+        '@org/client-core',
+        '@org/types',
+        '@org/validation-config',
+        'vue',
+      ],
     },
   },
 }));
