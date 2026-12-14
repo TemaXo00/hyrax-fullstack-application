@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { useAdminAchievementsStore } from '@org/api-client';
+import { getFileContentUrl, useAdminAchievementsStore } from '@org/api-client';
+import { useImageUpload } from '@org/client-composables';
 import { formatDateTime, formatNumber } from '@org/client-core';
 import {
   AppButton,
@@ -7,6 +8,7 @@ import {
   AppIcon,
   CoinPill,
   EmptyState,
+  ImagePicker,
   ModalDialog,
   PageTitle,
   Pager,
@@ -18,6 +20,9 @@ import {
 } from '@org/types';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, reactive, ref } from 'vue';
+import { z } from 'zod';
+
+import { useZodForm } from '../validation/useZodForm';
 
 import type { AdminAchievement } from '@org/api-client';
 import type {
@@ -31,7 +36,7 @@ interface AchievementForm {
   code: string;
   title: string;
   description: string;
-  imageUrl: string;
+  imageId: string | null;
   conditionType: AchievementCondition;
   conditionValue: number;
   rewardCoins: number;
@@ -45,8 +50,14 @@ const searchInput = ref('');
 
 const formOpen = ref(false);
 const editingId = ref<string | null>(null);
-const formError = ref<string | null>(null);
 const deleteTarget = ref<AdminAchievement | null>(null);
+
+const {
+  uploading: imageUploading,
+  error: imageError,
+  upload: uploadImage,
+  reset: resetImageUpload,
+} = useImageUpload();
 
 const filterOptions: Array<{ value: Filter; label: string }> = [
   { value: 'ALL', label: 'Все' },
@@ -66,7 +77,7 @@ function emptyForm(): AchievementForm {
     code: '',
     title: '',
     description: '',
-    imageUrl: '',
+    imageId: null,
     conditionType: 'TOTAL_CLICKS',
     conditionValue: 1,
     rewardCoins: 0,
@@ -75,6 +86,35 @@ function emptyForm(): AchievementForm {
 
 const form = reactive<AchievementForm>(emptyForm());
 
+const schema = z.object({
+  code: z
+    .string()
+    .trim()
+    .min(3, 'Код должен быть не короче 3 символов.')
+    .max(70, 'Код должен быть не длиннее 70 символов.'),
+  title: z
+    .string()
+    .trim()
+    .min(1, 'Укажите название достижения.')
+    .max(70, 'Название должно быть не длиннее 70 символов.'),
+  description: z
+    .string()
+    .trim()
+    .max(2000, 'Описание не должно быть длиннее 2000 символов.'),
+  conditionValue: z.coerce
+    .number()
+    .int('Введите целое число.')
+    .min(1, 'Порог условия должен быть не меньше 1.')
+    .max(1_000_000_000, 'Порог условия слишком большой.'),
+  rewardCoins: z.coerce
+    .number()
+    .int('Введите целое число.')
+    .min(0, 'Награда не может быть отрицательной.')
+    .max(2_000_000_000, 'Награда слишком большая.'),
+});
+
+const { visibleErrors, touch, validate, reset } = useZodForm(form, schema);
+
 const modalTitle = computed(() =>
   editingId.value ? 'Редактирование достижения' : 'Новое достижение',
 );
@@ -82,7 +122,8 @@ const modalTitle = computed(() =>
 function openCreate(): void {
   editingId.value = null;
   Object.assign(form, emptyForm());
-  formError.value = null;
+  reset();
+  resetImageUpload();
   formOpen.value = true;
 }
 
@@ -91,12 +132,21 @@ function openEdit(achievement: AdminAchievement): void {
   form.code = achievement.code;
   form.title = achievement.title;
   form.description = achievement.description ?? '';
-  form.imageUrl = achievement.imageUrl ?? '';
+  form.imageId = achievement.imageId;
   form.conditionType = achievement.conditionType;
   form.conditionValue = achievement.conditionValue;
   form.rewardCoins = achievement.rewardCoins;
-  formError.value = null;
+  reset();
+  resetImageUpload();
   formOpen.value = true;
+}
+
+async function onImageSelect(file: File): Promise<void> {
+  const fileId = await uploadImage(file);
+
+  if (fileId) {
+    form.imageId = fileId;
+  }
 }
 
 function applyFilter(value: Filter): void {
@@ -113,30 +163,8 @@ function changeCondition(event: Event): void {
   form.conditionType = value as AchievementCondition;
 }
 
-function validateForm(): string | null {
-  if (form.code.trim().length < 3) {
-    return 'Код должен быть не короче 3 символов.';
-  }
-
-  if (!form.title.trim()) {
-    return 'Укажите название достижения.';
-  }
-
-  if (!Number.isFinite(form.conditionValue) || form.conditionValue < 1) {
-    return 'Порог условия должен быть не меньше 1.';
-  }
-
-  if (!Number.isFinite(form.rewardCoins) || form.rewardCoins < 0) {
-    return 'Награда не может быть отрицательной.';
-  }
-
-  return null;
-}
-
 async function submit(): Promise<void> {
-  formError.value = validateForm();
-
-  if (formError.value) {
+  if (!validate()) {
     return;
   }
 
@@ -144,7 +172,7 @@ async function submit(): Promise<void> {
     code: form.code.trim(),
     title: form.title.trim(),
     description: form.description.trim() || null,
-    imageUrl: form.imageUrl.trim() || null,
+    imageId: form.imageId,
     conditionType: form.conditionType,
     conditionValue: form.conditionValue,
     rewardCoins: form.rewardCoins,
@@ -234,7 +262,14 @@ onMounted(() => {
         class="flex flex-col gap-3"
       >
         <div class="flex items-start gap-3">
+          <img
+            v-if="achievement.imageId"
+            :src="getFileContentUrl(achievement.imageId)"
+            :alt="achievement.title"
+            class="size-10 shrink-0 rounded-full border border-ink/10 bg-paper object-cover"
+          />
           <span
+            v-else
             class="grid size-10 shrink-0 place-items-center rounded-full bg-butter/60 text-ink/80"
           >
             <AppIcon name="trophy" :size="18" />
@@ -277,11 +312,7 @@ onMounted(() => {
             Создано: {{ formatDateTime(achievement.createdAt) }}
           </span>
           <div class="flex gap-1.5">
-            <AppButton
-              variant="soft"
-              size="sm"
-              @click="openEdit(achievement)"
-            >
+            <AppButton variant="soft" size="sm" @click="openEdit(achievement)">
               Изменить
             </AppButton>
             <AppButton
@@ -317,8 +348,21 @@ onMounted(() => {
             v-model="form.code"
             type="text"
             placeholder="FIRST_CLICK"
-            class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
+            class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
+            :class="
+              visibleErrors.code
+                ? 'border-clay focus:border-clay'
+                : 'border-ink/20'
+            "
+            @input="touch('code')"
+            @blur="touch('code')"
           />
+          <span
+            v-if="visibleErrors.code"
+            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+          >
+            {{ visibleErrors.code }}
+          </span>
         </label>
 
         <label class="block">
@@ -329,8 +373,21 @@ onMounted(() => {
             v-model="form.title"
             type="text"
             placeholder="Первый клик"
-            class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
+            class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
+            :class="
+              visibleErrors.title
+                ? 'border-clay focus:border-clay'
+                : 'border-ink/20'
+            "
+            @input="touch('title')"
+            @blur="touch('title')"
           />
+          <span
+            v-if="visibleErrors.title"
+            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+          >
+            {{ visibleErrors.title }}
+          </span>
         </label>
 
         <label class="block">
@@ -341,21 +398,31 @@ onMounted(() => {
             v-model="form.description"
             rows="2"
             placeholder="Необязательно"
-            class="w-full resize-none rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
+            class="w-full resize-none rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
+            :class="
+              visibleErrors.description
+                ? 'border-clay focus:border-clay'
+                : 'border-ink/20'
+            "
+            @input="touch('description')"
+            @blur="touch('description')"
           />
+          <span
+            v-if="visibleErrors.description"
+            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+          >
+            {{ visibleErrors.description }}
+          </span>
         </label>
 
-        <label class="block">
-          <span class="mb-1 block text-xs font-semibold text-ink/80">
-            Ссылка на изображение
-          </span>
-          <input
-            v-model="form.imageUrl"
-            type="url"
-            placeholder="https://..."
-            class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-moss"
-          />
-        </label>
+        <ImagePicker
+          :model-value="form.imageId"
+          :uploading="imageUploading"
+          :error="imageError"
+          @update:model-value="form.imageId = $event"
+          @select="onImageSelect"
+          @remove="form.imageId = null"
+        />
 
         <div class="grid gap-3 sm:grid-cols-2">
           <label class="block">
@@ -385,8 +452,21 @@ onMounted(() => {
               v-model.number="form.conditionValue"
               type="number"
               min="1"
-              class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+              class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+              :class="
+                visibleErrors.conditionValue
+                  ? 'border-clay focus:border-clay'
+                  : 'border-ink/20'
+              "
+              @input="touch('conditionValue')"
+              @blur="touch('conditionValue')"
             />
+            <span
+              v-if="visibleErrors.conditionValue"
+              class="mt-1 block text-[11px] font-medium text-[#a34234]"
+            >
+              {{ visibleErrors.conditionValue }}
+            </span>
           </label>
         </div>
 
@@ -398,16 +478,22 @@ onMounted(() => {
             v-model.number="form.rewardCoins"
             type="number"
             min="0"
-            class="w-full rounded-2xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+            class="w-full rounded-2xl border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-moss"
+            :class="
+              visibleErrors.rewardCoins
+                ? 'border-clay focus:border-clay'
+                : 'border-ink/20'
+            "
+            @input="touch('rewardCoins')"
+            @blur="touch('rewardCoins')"
           />
+          <span
+            v-if="visibleErrors.rewardCoins"
+            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+          >
+            {{ visibleErrors.rewardCoins }}
+          </span>
         </label>
-
-        <p
-          v-if="formError"
-          class="rounded-2xl border border-clay/40 bg-[#f9e4df] px-3 py-2 text-xs font-medium text-[#7a3d31]"
-        >
-          {{ formError }}
-        </p>
 
         <div class="flex gap-2 pt-1">
           <AppButton type="submit" :loading="saving" block>
@@ -436,8 +522,8 @@ onMounted(() => {
       @close="deleteTarget = null"
     >
       <p class="text-xs leading-relaxed text-muted">
-        Удаление недоступно, если достижение уже получено игроками. В этом случае
-        сервер вернёт ошибку.
+        Удаление недоступно, если достижение уже получено игроками. В этом
+        случае сервер вернёт ошибку.
       </p>
       <div class="mt-4 flex gap-2">
         <AppButton
