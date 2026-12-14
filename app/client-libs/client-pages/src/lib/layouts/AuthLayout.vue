@@ -38,9 +38,9 @@ const petImage = '/pets/hyrax.png';
       </p>
 
       <div
-        class="relative mt-8 max-w-md overflow-hidden rounded-[32px] border border-ink/15 bg-[#efdfc6] shadow-[0_18px_40px_rgba(88,70,45,0.14)]"
+        class="relative mt-8 max-w-md overflow-hidden rounded-[32px] border border-ink/15 bg-sand/70 shadow-[0_18px_40px_rgba(88,70,45,0.14)]"
       >
-        <div class="absolute inset-x-0 bottom-0 h-24 bg-[#d9bd96]" />
+        <div class="absolute inset-x-0 bottom-0 h-24 bg-sand" />
         <div
           class="relative flex min-h-[320px] items-end justify-center px-6 pb-8"
         >

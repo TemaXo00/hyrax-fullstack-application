@@ -75,7 +75,7 @@ function inputClass(hasError: string | undefined): string {
         />
         <span
           v-if="errors.nickname"
-          class="mt-1 block text-[11px] font-medium text-[#a34234]"
+          class="mt-1 block text-[11px] font-medium text-danger-ink"
         >
           {{ errors.nickname }}
         </span>
@@ -94,7 +94,7 @@ function inputClass(hasError: string | undefined): string {
         />
         <span
           v-if="errors.password"
-          class="mt-1 block text-[11px] font-medium text-[#a34234]"
+          class="mt-1 block text-[11px] font-medium text-danger-ink"
         >
           {{ errors.password }}
         </span>
@@ -102,7 +102,7 @@ function inputClass(hasError: string | undefined): string {
 
       <p
         v-if="auth.error"
-        class="rounded-2xl border border-clay/30 bg-[#f9e4df] px-3.5 py-2.5 text-xs font-medium text-[#7a3d31]"
+        class="rounded-2xl border border-clay/30 bg-danger px-3.5 py-2.5 text-xs font-medium text-danger-ink"
       >
         {{ auth.error }}
       </p>

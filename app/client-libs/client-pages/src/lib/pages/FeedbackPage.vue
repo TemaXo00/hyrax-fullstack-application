@@ -116,7 +116,7 @@ function writeAgain(): void {
           </div>
           <p
             v-if="visibleErrors.category"
-            class="mt-1.5 text-[11px] font-medium text-[#a34234]"
+            class="mt-1.5 text-[11px] font-medium text-danger-ink"
           >
             {{ visibleErrors.category }}
           </p>
@@ -139,7 +139,7 @@ function writeAgain(): void {
           <span class="mt-1 flex items-center justify-between gap-2">
             <span
               v-if="visibleErrors.message"
-              class="text-[11px] font-medium text-[#a34234]"
+              class="text-[11px] font-medium text-danger-ink"
             >
               {{ visibleErrors.message }}
             </span>
@@ -154,7 +154,7 @@ function writeAgain(): void {
 
         <p
           v-if="serverError"
-          class="rounded-2xl border border-clay/40 bg-[#f9e4df] px-3 py-2 text-xs font-medium text-[#7a3d31]"
+          class="rounded-2xl border border-clay/40 bg-danger px-3 py-2 text-xs font-medium text-danger-ink"
         >
           {{ serverError }}
         </p>

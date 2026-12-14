@@ -183,9 +183,9 @@ describe('ToastHost', () => {
 
     expect(buttons).toHaveLength(3);
     expect(buttons[0]?.text()).toContain('Всё хорошо');
-    expect(buttons[0]?.classes()).toContain('bg-[#e9f0e0]');
+    expect(buttons[0]?.classes()).toContain('bg-success');
     expect(buttons[1]?.text()).toContain('Что-то сломалось');
-    expect(buttons[1]?.classes()).toContain('bg-[#f9e4df]');
+    expect(buttons[1]?.classes()).toContain('bg-danger');
     expect(buttons[2]?.classes()).toContain('bg-paper');
 
     await buttons[2]?.trigger('click');

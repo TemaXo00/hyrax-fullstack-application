@@ -19,9 +19,9 @@ const { alerts } = storeToRefs(ui);
         :class="[
           'pointer-events-auto flex max-w-sm items-start gap-2.5 rounded-2xl border px-4 py-3 text-left text-sm font-medium shadow-lg',
           alert.tone === 'error'
-            ? 'border-clay/40 bg-[#f9e4df] text-[#7a3d31]'
+            ? 'border-clay/40 bg-danger text-danger-ink'
             : alert.tone === 'success'
-              ? 'border-moss/40 bg-[#e9f0e0] text-[#405a32]'
+              ? 'border-moss/40 bg-success text-success-ink'
               : 'border-ink/15 bg-paper text-ink',
         ]"
         @click="ui.dismiss(alert.id)"

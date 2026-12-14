@@ -250,8 +250,8 @@ onMounted(() => {
                 :class="[
                   'rounded-full px-2 py-0.5 text-[10px] font-bold',
                   user.isBlocked
-                    ? 'bg-clay/20 text-[#7a3d31]'
-                    : 'bg-moss/20 text-[#405a32]',
+                    ? 'bg-clay/20 text-danger-ink'
+                    : 'bg-moss/20 text-success-ink',
                 ]"
               >
                 {{ user.isBlocked ? 'Заблокирован' : 'Активен' }}
@@ -271,7 +271,7 @@ onMounted(() => {
 
             <p
               v-if="user.isBlocked"
-              class="mt-1 text-[11px] font-medium text-[#7a3d31]"
+              class="mt-1 text-[11px] font-medium text-danger-ink"
             >
               Причина: {{ user.blockReason ?? '—' }} · до
               {{ formatDateTime(user.blockedUntil) }}
@@ -355,7 +355,7 @@ onMounted(() => {
 
         <p
           v-if="blockError"
-          class="rounded-2xl border border-clay/40 bg-[#f9e4df] px-3 py-2 text-xs font-medium text-[#7a3d31]"
+          class="rounded-2xl border border-clay/40 bg-danger px-3 py-2 text-xs font-medium text-danger-ink"
         >
           {{ blockError }}
         </p>
@@ -452,7 +452,7 @@ onMounted(() => {
             </p>
             <span
               v-if="session.isCurrent"
-              class="rounded-full bg-moss/20 px-2 py-0.5 text-[10px] font-bold text-[#405a32]"
+              class="rounded-full bg-moss/20 px-2 py-0.5 text-[10px] font-bold text-success-ink"
             >
               Текущая
             </span>

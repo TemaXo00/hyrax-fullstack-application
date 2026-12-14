@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Уютный дом">
+  <defs>
+    <linearGradient id="roof" x1="46" y1="74" x2="210" y2="154" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d98b76"/>
+      <stop offset="1" stop-color="#a65c4e"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="66" y1="132" x2="190" y2="222" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f1ddba"/>
+      <stop offset="1" stop-color="#d6bb91"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="230" rx="74" ry="11" fill="#3d3a33" opacity=".1"/>
+  <path d="M34 138 128 60l94 78c2 6-2 12-10 12H44c-8 0-12-6-10-12Z" fill="url(#roof)" stroke="#7a3f36" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M62 144h132v76c0 6-4 10-10 10H72c-6 0-10-4-10-10v-76Z" fill="url(#wall)" stroke="#8f6f4a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M104 230v-46c0-14 10-24 24-24s24 10 24 24v46" fill="#7f9b68" stroke="#526d42" stroke-width="3"/>
+  <circle cx="144" cy="208" r="3.5" fill="#f4c95d"/>
+  <rect x="76" y="158" width="26" height="26" rx="6" fill="#b9dce0" stroke="#8f6f4a" stroke-width="3"/>
+  <path d="M89 159v24M77 170h24" stroke="#8f6f4a" stroke-width="2.5" opacity=".6"/>
+  <path d="M128 98c-6-8 4-16 10-8 6-8 16 0 10 8l-10 10-10-10Z" fill="#f4c95d"/>
+  <rect x="158" y="164" width="20" height="44" rx="8" fill="#a65c4e" opacity=".1"/>
+</svg>

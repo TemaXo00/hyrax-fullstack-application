@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { usePetGame, useShopCatalog } from '@org/client-composables';
 import {
-  getCosmeticFallback,
   getCosmeticGlyph,
+  getCosmeticImage,
   getRoomTheme,
   resolveImageUrl,
 } from '@org/client-core';
@@ -139,7 +139,9 @@ async function changePage(page: number): Promise<void> {
         :title="item.name"
         :description="item.description"
         :glyph="getCosmeticGlyph(item.name, item.slot)"
-        :image="resolveImageUrl(item.imageId, getCosmeticFallback(item.slot))"
+        :image="
+          resolveImageUrl(item.imageId, getCosmeticImage(item.name, item.slot))
+        "
         :price="ownedMap.has(item.id) ? null : item.price"
         :badge="
           ownedMap.get(item.id)?.equipped

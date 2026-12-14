@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Сытный обед">
+  <defs>
+    <linearGradient id="achBowl" x1="62" y1="132" x2="190" y2="222" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f1d9b5"/>
+      <stop offset="1" stop-color="#cdaa7d"/>
+    </linearGradient>
+    <linearGradient id="achBowlFood" x1="90" y1="102" x2="166" y2="152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b58a58"/>
+      <stop offset="1" stop-color="#7c5732"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="92" fill="#c98b79" opacity=".12"/>
+  <path d="M54 138c20 12 128 12 148 0l-14 60c-22 16-98 16-120 0l-14-60Z" fill="url(#achBowl)" stroke="#9a7751" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M68 138c10-34 32-52 60-52s50 18 60 52c-32 14-88 14-120 0Z" fill="url(#achBowlFood)" stroke="#664626" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#a87d4c" stroke="#664626" stroke-width="2">
+    <circle cx="104" cy="122" r="8"/>
+    <circle cx="128" cy="114" r="9"/>
+    <circle cx="152" cy="124" r="7"/>
+    <circle cx="118" cy="138" r="7"/>
+    <circle cx="142" cy="138" r="8"/>
+  </g>
+  <path d="M202 82c-9-12 5-24 14-12 9-12 23 0 14 12l-14 15-14-15Z" fill="#d98b76" stroke="#a65c4e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M190 174c-8-10 4-20 12-10 8-10 20 0 12 10l-12 13-12-13Z" fill="#d98b76" opacity=".5"/>
+  <path d="M76 164c28 8 76 8 104 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+</svg>

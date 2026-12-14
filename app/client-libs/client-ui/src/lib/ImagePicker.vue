@@ -157,7 +157,7 @@ function remove(): void {
             </button>
             <button
               type="button"
-              class="rounded-full border border-clay/40 bg-[#f9e4df] px-3 py-1 text-[11px] font-semibold text-[#7a3d31] transition hover:brightness-95"
+              class="rounded-full border border-clay/40 bg-danger px-3 py-1 text-[11px] font-semibold text-danger-ink transition hover:brightness-95"
               :disabled="uploading || disabled"
               @click="remove"
             >
@@ -200,7 +200,7 @@ function remove(): void {
       </button>
     </div>
 
-    <p v-if="error" class="text-[11px] font-medium text-[#a34234]">
+    <p v-if="error" class="text-[11px] font-medium text-danger-ink">
       {{ error }}
     </p>
   </div>

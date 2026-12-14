@@ -235,7 +235,7 @@ onMounted(reload);
 
         <p
           v-if="formError"
-          class="rounded-2xl border border-clay/40 bg-[#f9e4df] px-3 py-2 text-xs font-medium text-[#7a3d31]"
+          class="rounded-2xl border border-clay/40 bg-danger px-3 py-2 text-xs font-medium text-danger-ink"
         >
           {{ formError }}
         </p>

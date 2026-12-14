@@ -56,7 +56,7 @@ function submit(): void {
           :class="[
             'flex w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition',
             item.food.id === activeId
-              ? 'border-moss bg-[#eef2e6]'
+              ? 'border-moss bg-success'
               : 'border-ink/10 bg-cream/70 hover:bg-cream',
           ]"
           @click="selectedId = item.food.id"

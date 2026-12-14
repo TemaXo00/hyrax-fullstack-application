@@ -322,7 +322,7 @@ onMounted(() => {
           </span>
           <span
             v-if="pet.owner.isBlocked"
-            class="rounded-full border border-clay/40 bg-[#f9e4df] px-2.5 py-1 text-[#7a3d31]"
+            class="rounded-full border border-clay/40 bg-danger px-2.5 py-1 text-danger-ink"
           >
             Владелец заблокирован
           </span>
@@ -421,7 +421,7 @@ onMounted(() => {
 
         <p
           v-if="petError"
-          class="rounded-2xl border border-clay/40 bg-[#f9e4df] px-3 py-2 text-xs font-medium text-[#7a3d31]"
+          class="rounded-2xl border border-clay/40 bg-danger px-3 py-2 text-xs font-medium text-danger-ink"
         >
           {{ petError }}
         </p>
@@ -537,7 +537,7 @@ onMounted(() => {
 
         <p
           v-if="statError"
-          class="rounded-2xl border border-clay/40 bg-[#f9e4df] px-3 py-2 text-xs font-medium text-[#7a3d31]"
+          class="rounded-2xl border border-clay/40 bg-danger px-3 py-2 text-xs font-medium text-danger-ink"
         >
           {{ statError }}
         </p>

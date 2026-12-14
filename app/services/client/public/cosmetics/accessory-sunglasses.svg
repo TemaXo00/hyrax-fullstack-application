@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Солнечные очки">
+  <defs>
+    <linearGradient id="lens" x1="52" y1="104" x2="120" y2="170" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4f5a66"/>
+      <stop offset="1" stop-color="#1f242a"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="46" y1="96" x2="208" y2="176" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3d37c"/>
+      <stop offset="1" stop-color="#bd8e35"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="210" rx="72" ry="11" fill="#3d3a33" opacity=".1"/>
+  <path d="M122 130h12" fill="none" stroke="url(#frame)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M24 112c12-8 38-8 50 0M182 112c12-8 38-8 50 0" fill="none" stroke="url(#frame)" stroke-width="10" stroke-linecap="round"/>
+  <rect x="42" y="100" width="76" height="58" rx="24" fill="url(#lens)" stroke="url(#frame)" stroke-width="8"/>
+  <rect x="138" y="100" width="76" height="58" rx="24" fill="url(#lens)" stroke="url(#frame)" stroke-width="8"/>
+  <path d="M58 118c8-10 20-12 30-8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+  <path d="M154 118c8-10 20-12 30-8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+  <circle cx="208" cy="142" r="6" fill="#e8bf5a"/>
+</svg>

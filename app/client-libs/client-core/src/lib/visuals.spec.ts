@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  FOOD_FALLBACK_IMAGE,
   formatDuration,
+  getAchievementImage,
   getCosmeticGlyph,
+  getCosmeticImage,
   getFoodGlyph,
+  getFoodImage,
   getRoomTheme,
+  getUpgradeImage,
   pluralize,
 } from './visuals';
 
@@ -33,6 +38,19 @@ describe('glyph helpers', () => {
     expect(getCosmeticGlyph('Что-то', 'HAT')).toBe('🎩');
     expect(getCosmeticGlyph('Что-то', 'BACKGROUND')).toBe('🖼️');
     expect(getCosmeticGlyph('Что-то', 'ACCESSORY')).toBe('✨');
+  });
+});
+
+describe('image helpers', () => {
+  it('maps shop item names to artwork', () => {
+    expect(getFoodImage('Морковка')).toBe('/items/food-carrot.svg');
+    expect(getFoodImage('Что-то')).toBe(FOOD_FALLBACK_IMAGE);
+    expect(getCosmeticImage('Космический фон', 'BACKGROUND')).toBe(
+      '/cosmetics/background-space.svg',
+    );
+    expect(getCosmeticImage('Неизвестно', 'HAT')).toBe('/cosmetics/hat.png');
+    expect(getUpgradeImage('Автокормушка')).toBe('/items/upgrade-feeder.svg');
+    expect(getAchievementImage('Богач')).toBe('/items/achievement-rich.svg');
   });
 });
 

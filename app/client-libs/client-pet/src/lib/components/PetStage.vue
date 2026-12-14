@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { usePetGame, useNow } from '@org/client-composables';
 import {
-  getCosmeticFallback,
   getCosmeticGlyph,
+  getCosmeticImage,
   getRoomTheme,
   resolveImageUrl,
 } from '@org/client-core';
@@ -46,7 +46,10 @@ const backgroundImage = computed(() => {
   const background = equippedBackground.value;
 
   return background
-    ? resolveImageUrl(background.imageId, getCosmeticFallback(background.slot))
+    ? resolveImageUrl(
+        background.imageId,
+        getCosmeticImage(background.name, background.slot),
+      )
     : null;
 });
 
@@ -54,7 +57,7 @@ const hatImage = computed(() => {
   const hat = equippedHat.value;
 
   return hat
-    ? resolveImageUrl(hat.imageId, getCosmeticFallback(hat.slot))
+    ? resolveImageUrl(hat.imageId, getCosmeticImage(hat.name, hat.slot))
     : null;
 });
 
@@ -62,7 +65,10 @@ const accessoryImage = computed(() => {
   const accessory = equippedAccessory.value;
 
   return accessory
-    ? resolveImageUrl(accessory.imageId, getCosmeticFallback(accessory.slot))
+    ? resolveImageUrl(
+        accessory.imageId,
+        getCosmeticImage(accessory.name, accessory.slot),
+      )
     : null;
 });
 

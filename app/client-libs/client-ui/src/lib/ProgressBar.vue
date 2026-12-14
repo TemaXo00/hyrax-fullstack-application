@@ -21,7 +21,7 @@ const toneClass = computed(() => {
     case 'butter':
       return 'bg-butter';
     case 'lilac':
-      return 'bg-[#a99ed0]';
+      return 'bg-lilac-strong';
     default:
       return 'bg-moss';
   }

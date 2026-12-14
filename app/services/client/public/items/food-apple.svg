@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Яблоко">
+  <defs>
+    <linearGradient id="apple" x1="72" y1="82" x2="184" y2="206" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ef7d72"/>
+      <stop offset="1" stop-color="#c6433f"/>
+    </linearGradient>
+    <linearGradient id="appleLeaf" x1="146" y1="52" x2="186" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a6c781"/>
+      <stop offset="1" stop-color="#648c4c"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="226" rx="62" ry="12" fill="#3d3a33" opacity=".1"/>
+  <path d="M128 82c-14-16-46-14-62 10-21 32-9 90 24 112 16 11 28 1 38 1s22 10 38-1c33-22 45-80 24-112-16-24-48-26-62-10Z" fill="url(#apple)" stroke="#96322f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M128 82c0-17 6-29 18-38" fill="none" stroke="#6b4a32" stroke-width="7" stroke-linecap="round"/>
+  <path d="M142 62c15-16 35-16 45-10-6 14-19 25-37 25-4 0-7-5-8-15Z" fill="url(#appleLeaf)" stroke="#4f713c" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="97" cy="118" rx="17" ry="28" fill="#fff" opacity=".22" transform="rotate(-22 97 118)"/>
+  <circle cx="109" cy="158" r="4.5" fill="#4b2a2a"/>
+  <circle cx="147" cy="158" r="4.5" fill="#4b2a2a"/>
+  <path d="M113 174c5 5 12 5 17 0" fill="none" stroke="#4b2a2a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="91" cy="152" r="7" fill="#e3605a" opacity=".55"/>
+</svg>

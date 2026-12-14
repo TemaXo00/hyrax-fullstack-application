@@ -31,14 +31,14 @@ defineEmits<{ action: [] }>();
         v-if="image"
         :src="image"
         :alt="title"
-        class="size-12 shrink-0 rounded-2xl border border-ink/10 bg-cream object-contain"
+        class="size-14 shrink-0 rounded-2xl border border-ink/10 bg-cream object-contain p-1"
       />
       <span
         v-else
-        class="grid size-12 shrink-0 place-items-center rounded-2xl border border-ink/10 text-2xl"
+        class="grid size-14 shrink-0 place-items-center rounded-2xl border border-ink/10 text-2xl"
         :class="
           tone === 'moss'
-            ? 'bg-[#e9efe0]'
+            ? 'bg-moss/15'
             : tone === 'lilac'
               ? 'bg-lilac/60'
               : 'bg-cream'

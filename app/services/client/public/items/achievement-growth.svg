@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Взросление">
+  <defs>
+    <linearGradient id="sprout" x1="98" y1="100" x2="164" y2="208" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a6c781"/>
+      <stop offset="1" stop-color="#5f8447"/>
+    </linearGradient>
+    <linearGradient id="growthArrow" x1="128" y1="42" x2="128" y2="152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4d778"/>
+      <stop offset="1" stop-color="#d2a13c"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="92" fill="#93b37a" opacity=".12"/>
+  <path d="M128 208c-8-48-4-88 4-118" fill="none" stroke="#5f8447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M130 128c-22-6-38-24-38-48 26 0 44 16 44 42l-6 6Z" fill="url(#sprout)" stroke="#42613a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M134 112c20-4 34-20 34-42-24 0-40 14-40 38l6 4Z" fill="#8fb66e" stroke="#42613a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M80 208c28-12 68-12 96 0" fill="none" stroke="#8f6f4a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M128 42 92 88h24v44h24V88h24L128 42Z" fill="url(#growthArrow)" stroke="#a97922" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m204 86 4 10 11 1-8 7 3 11-10-5-9 5 2-11-8-7 11-1 4-10Z" fill="#f4c95d"/>
+  <circle cx="50" cy="86" r="5" fill="#f4c95d" opacity=".75"/>
+</svg>

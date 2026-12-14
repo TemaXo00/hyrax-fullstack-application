@@ -266,8 +266,8 @@ describe('LeaderboardList', () => {
 
     const rows = wrapper.findAll('.border-b');
 
-    expect(rows[0]?.classes()).toContain('bg-[#f1f4ea]');
-    expect(rows[1]?.classes()).not.toContain('bg-[#f1f4ea]');
+    expect(rows[0]?.classes()).toContain('bg-moss/10');
+    expect(rows[1]?.classes()).not.toContain('bg-moss/10');
   });
 
   it('marks unranked users', () => {

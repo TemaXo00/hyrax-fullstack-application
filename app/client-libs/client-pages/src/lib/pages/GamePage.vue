@@ -144,7 +144,7 @@ async function submitRename(name: string): Promise<void> {
           <AppCard tone="cream">
             <div class="flex items-center gap-2 text-xs font-bold text-ink">
               <span
-                class="grid size-8 place-items-center rounded-full bg-[#e9efe0]"
+                class="grid size-8 place-items-center rounded-full bg-moss/15"
               >
                 <AppIcon name="heart" :size="15" />
               </span>

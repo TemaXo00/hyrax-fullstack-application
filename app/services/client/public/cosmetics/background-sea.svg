@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Морской фон">
+  <defs>
+    <linearGradient id="seaSky" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dff1f2"/>
+      <stop offset=".5" stop-color="#b9dfe3"/>
+      <stop offset="1" stop-color="#8cc8cf"/>
+    </linearGradient>
+    <linearGradient id="seaWater" x1="0" y1="270" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#75bcc6"/>
+      <stop offset="1" stop-color="#3f879c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#seaSky)"/>
+  <circle cx="376" cy="112" r="58" fill="#ffe6a0"/>
+  <circle cx="376" cy="112" r="86" fill="#ffe6a0" opacity=".2"/>
+  <g fill="#fff" opacity=".62">
+    <ellipse cx="120" cy="132" rx="52" ry="14"/>
+    <ellipse cx="162" cy="120" rx="30" ry="10"/>
+    <ellipse cx="300" cy="196" rx="44" ry="12"/>
+  </g>
+  <g fill="none" stroke="#5a7f88" stroke-width="6" stroke-linecap="round" opacity=".7">
+    <path d="M110 196c8-8 16-8 24 0"/>
+    <path d="M142 182c8-8 16-8 24 0"/>
+  </g>
+  <path d="M0 286c72 20 128 18 192 0 70-20 120-20 190 0 48 14 92 14 130 2v224H0V286Z" fill="url(#seaWater)"/>
+  <g fill="none" stroke="#d8f0f1" stroke-width="8" stroke-linecap="round" opacity=".7">
+    <path d="M40 336c18-12 36-12 54 0s36 12 54 0"/>
+    <path d="M250 310c18-12 36-12 54 0s36 12 54 0"/>
+    <path d="M96 392c18-12 36-12 54 0s36 12 54 0"/>
+    <path d="M330 386c18-12 36-12 54 0s36 12 54 0"/>
+    <path d="M190 454c18-12 36-12 54 0s36 12 54 0"/>
+  </g>
+  <path d="M0 428c84-20 152-14 220 8 82 26 152 24 292-18v94H0v-84Z" fill="#2f6e84" opacity=".55"/>
+</svg>

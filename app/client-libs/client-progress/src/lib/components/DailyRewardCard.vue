@@ -43,7 +43,7 @@ const days = computed(() =>
         :class="[
           'flex flex-col items-center gap-0.5 rounded-xl border px-0.5 py-1.5',
           day.dayNumber === state?.dayNumber && state?.canClaim
-            ? 'border-moss bg-[#e9efe0]'
+            ? 'border-moss bg-moss/15'
             : day.dayNumber <= (state?.currentStreak ?? 0)
               ? 'border-ink/10 bg-cream/70'
               : 'border-transparent bg-cream/40',

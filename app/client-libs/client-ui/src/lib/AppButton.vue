@@ -31,9 +31,9 @@ const variantClass = computed(() => {
     case 'ghost':
       return 'border-transparent bg-transparent text-ink hover:bg-ink/5';
     case 'danger':
-      return 'border-clay bg-clay text-white hover:brightness-95';
+      return 'border-clay bg-clay text-cream hover:brightness-95';
     default:
-      return 'border-moss-dark/60 bg-moss text-white hover:bg-moss-dark';
+      return 'border-moss-dark/60 bg-moss text-cream hover:bg-moss-dark';
   }
 });
 

@@ -84,7 +84,7 @@ const statusTone = computed<Record<FeedbackStatus, string>>(() => ({
   NEW: 'bg-butter/60 text-ink/80',
   IN_PROGRESS: 'bg-lilac/60 text-ink/80',
   RESOLVED: 'bg-moss/20 text-moss-dark',
-  REJECTED: 'bg-clay/25 text-[#7a3d31]',
+  REJECTED: 'bg-clay/25 text-danger-ink',
 }));
 
 function applySearch(): void {
@@ -327,7 +327,7 @@ onMounted(() => {
           />
           <span
             v-if="visibleErrors.adminComment"
-            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+            class="mt-1 block text-[11px] font-medium text-danger-ink"
           >
             {{ visibleErrors.adminComment }}
           </span>

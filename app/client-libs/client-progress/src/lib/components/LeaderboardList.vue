@@ -22,11 +22,11 @@ function rankTone(rank: number): string {
   }
 
   if (rank === 2) {
-    return 'bg-[#d9d6cf] text-ink';
+    return 'bg-ink/10 text-ink';
   }
 
   if (rank === 3) {
-    return 'bg-[#e2c1a5] text-ink';
+    return 'bg-bronze text-ink';
   }
 
   return 'bg-cream text-muted';
@@ -37,10 +37,10 @@ function rankTone(rank: number): string {
   <div>
     <div
       v-if="myPosition"
-      class="mb-4 flex items-center gap-3 rounded-[22px] border border-moss/35 bg-[#eef2e6] px-4 py-3"
+      class="mb-4 flex items-center gap-3 rounded-[22px] border border-moss/35 bg-success px-4 py-3"
     >
       <span
-        class="grid size-9 place-items-center rounded-full bg-moss text-sm font-bold text-white"
+        class="grid size-9 place-items-center rounded-full bg-moss text-sm font-bold text-cream"
       >
         {{ myPosition.isRanked ? `#${myPosition.rank}` : '—' }}
       </span>
@@ -79,7 +79,7 @@ function rankTone(rank: number): string {
           :key="entry.userId"
           :class="[
             'flex items-center gap-3 border-b border-ink/10 px-4 py-3 last:border-b-0',
-            entry.nickname === currentNickname ? 'bg-[#f1f4ea]' : '',
+            entry.nickname === currentNickname ? 'bg-moss/10' : '',
           ]"
         >
           <span

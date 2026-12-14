@@ -93,7 +93,7 @@ const nickname = computed(() => user.value?.nickname ?? 'Игрок');
                   Уровень {{ level }}
                 </span>
                 <span
-                  class="rounded-full bg-[#e9efe0] px-2.5 py-1 text-[10px] font-bold text-moss-dark"
+                  class="rounded-full bg-moss/15 px-2.5 py-1 text-[10px] font-bold text-moss-dark"
                 >
                   {{ speciesMeta.label }}
                 </span>

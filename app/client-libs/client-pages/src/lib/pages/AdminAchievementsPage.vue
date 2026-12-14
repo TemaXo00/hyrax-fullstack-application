@@ -359,7 +359,7 @@ onMounted(() => {
           />
           <span
             v-if="visibleErrors.code"
-            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+            class="mt-1 block text-[11px] font-medium text-danger-ink"
           >
             {{ visibleErrors.code }}
           </span>
@@ -384,7 +384,7 @@ onMounted(() => {
           />
           <span
             v-if="visibleErrors.title"
-            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+            class="mt-1 block text-[11px] font-medium text-danger-ink"
           >
             {{ visibleErrors.title }}
           </span>
@@ -409,7 +409,7 @@ onMounted(() => {
           />
           <span
             v-if="visibleErrors.description"
-            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+            class="mt-1 block text-[11px] font-medium text-danger-ink"
           >
             {{ visibleErrors.description }}
           </span>
@@ -463,7 +463,7 @@ onMounted(() => {
             />
             <span
               v-if="visibleErrors.conditionValue"
-              class="mt-1 block text-[11px] font-medium text-[#a34234]"
+              class="mt-1 block text-[11px] font-medium text-danger-ink"
             >
               {{ visibleErrors.conditionValue }}
             </span>
@@ -489,7 +489,7 @@ onMounted(() => {
           />
           <span
             v-if="visibleErrors.rewardCoins"
-            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+            class="mt-1 block text-[11px] font-medium text-danger-ink"
           >
             {{ visibleErrors.rewardCoins }}
           </span>

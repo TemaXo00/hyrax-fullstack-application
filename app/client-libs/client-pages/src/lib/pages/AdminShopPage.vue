@@ -713,7 +713,7 @@ onMounted(loadActive);
           />
           <span
             v-if="visibleErrors.name"
-            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+            class="mt-1 block text-[11px] font-medium text-danger-ink"
           >
             {{ visibleErrors.name }}
           </span>
@@ -738,7 +738,7 @@ onMounted(loadActive);
           />
           <span
             v-if="visibleErrors.description"
-            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+            class="mt-1 block text-[11px] font-medium text-danger-ink"
           >
             {{ visibleErrors.description }}
           </span>
@@ -772,7 +772,7 @@ onMounted(loadActive);
           />
           <span
             v-if="visibleErrors.price"
-            class="mt-1 block text-[11px] font-medium text-[#a34234]"
+            class="mt-1 block text-[11px] font-medium text-danger-ink"
           >
             {{ visibleErrors.price }}
           </span>
@@ -799,7 +799,7 @@ onMounted(loadActive);
             />
             <span
               v-if="visibleErrors.hungerRestore"
-              class="mt-1 block text-[11px] font-medium text-[#a34234]"
+              class="mt-1 block text-[11px] font-medium text-danger-ink"
             >
               {{ visibleErrors.hungerRestore }}
             </span>
@@ -825,7 +825,7 @@ onMounted(loadActive);
             />
             <span
               v-if="visibleErrors.moodBonus"
-              class="mt-1 block text-[11px] font-medium text-[#a34234]"
+              class="mt-1 block text-[11px] font-medium text-danger-ink"
             >
               {{ visibleErrors.moodBonus }}
             </span>
@@ -912,7 +912,7 @@ onMounted(loadActive);
               />
               <span
                 v-if="visibleErrors.effectValue"
-                class="mt-1 block text-[11px] font-medium text-[#a34234]"
+                class="mt-1 block text-[11px] font-medium text-danger-ink"
               >
                 {{ visibleErrors.effectValue }}
               </span>
@@ -937,7 +937,7 @@ onMounted(loadActive);
               />
               <span
                 v-if="visibleErrors.basePrice"
-                class="mt-1 block text-[11px] font-medium text-[#a34234]"
+                class="mt-1 block text-[11px] font-medium text-danger-ink"
               >
                 {{ visibleErrors.basePrice }}
               </span>
@@ -963,7 +963,7 @@ onMounted(loadActive);
               />
               <span
                 v-if="visibleErrors.priceMultiplier"
-                class="mt-1 block text-[11px] font-medium text-[#a34234]"
+                class="mt-1 block text-[11px] font-medium text-danger-ink"
               >
                 {{ visibleErrors.priceMultiplier }}
               </span>
@@ -989,7 +989,7 @@ onMounted(loadActive);
               />
               <span
                 v-if="visibleErrors.maxLevel"
-                class="mt-1 block text-[11px] font-medium text-[#a34234]"
+                class="mt-1 block text-[11px] font-medium text-danger-ink"
               >
                 {{ visibleErrors.maxLevel }}
               </span>

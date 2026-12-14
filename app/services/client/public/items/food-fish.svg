@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Рыбка">
+  <defs>
+    <linearGradient id="fish" x1="58" y1="102" x2="150" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a9d8de"/>
+      <stop offset="1" stop-color="#5e9fae"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="120" y1="86" x2="166" y2="124" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7cbfcc"/>
+      <stop offset="1" stop-color="#4b8b9b"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="222" rx="60" ry="11" fill="#3d3a33" opacity=".1"/>
+  <circle cx="54" cy="92" r="7" fill="#b8dce2" opacity=".7"/>
+  <circle cx="40" cy="116" r="4" fill="#b8dce2" opacity=".55"/>
+  <path d="M166 130 216 96l-10 34 10 34-50-34Z" fill="url(#fin)" stroke="#3f7785" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M114 104c16-14 42-8 48 10-2 26-18 42-50 42-30 0-50-16-50-36 10-14 30-22 52-16Z" fill="url(#fish)" stroke="#3f7785" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M116 104c8 12 8 26 0 38" fill="none" stroke="#3f7785" stroke-width="3" opacity=".5"/>
+  <path d="M108 140c8-10 24-10 34 0-8 10-24 10-34 0Z" fill="url(#fin)" stroke="#3f7785" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="85" cy="124" r="5" fill="#2f4047"/>
+  <circle cx="83" cy="122" r="1.6" fill="#fff"/>
+  <path d="M68 140c4 3 9 3 13 0" fill="none" stroke="#2f4047" stroke-width="3" stroke-linecap="round"/>
+  <path d="M92 130c10 2 18 2 26-2M94 138c9 3 17 3 25 0" fill="none" stroke="#e7f6f8" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+</svg>

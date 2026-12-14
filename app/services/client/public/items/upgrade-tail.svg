@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Энергичный хвост">
+  <defs>
+    <linearGradient id="tail" x1="58" y1="68" x2="206" y2="206" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e8bd94"/>
+      <stop offset="1" stop-color="#b87b52"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="228" rx="64" ry="10" fill="#3d3a33" opacity=".1"/>
+  <path d="M74 190c-34-24-32-70 0-92 28-20 62-8 58 20-4 24-34 30-44 14-10-16 8-30 24-22" fill="none" stroke="url(#tail)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 190c-34-24-32-70 0-92 28-20 62-8 58 20-4 24-34 30-44 14-10-16 8-30 24-22" fill="none" stroke="#8f5c3d" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+  <path d="M174 100c14-8 30-4 38 8M182 130c16-2 30 6 34 20M166 162c14 2 24 12 26 26" fill="none" stroke="#e8bf5a" stroke-width="7" stroke-linecap="round"/>
+  <path d="m196 54 5 11 12 1-9 8 3 12-11-6-10 6 2-12-8-8 12-1 5-11Z" fill="#f4c95d"/>
+</svg>

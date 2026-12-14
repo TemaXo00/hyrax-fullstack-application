@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {
-  ACHIEVEMENT_FALLBACK_IMAGE,
   formatNumber,
+  getAchievementImage,
   resolveImageUrl,
 } from '@org/client-core';
 import { AppButton, AppIcon, ProgressBar } from '@org/client-ui';
@@ -31,12 +31,17 @@ const percent = computed(() =>
     :class="[
       'flex items-start gap-3 rounded-[24px] border p-4 transition',
       achievement.isUnlocked && !achievement.isClaimed
-        ? 'border-moss/50 bg-[#eef2e6]'
+        ? 'border-moss/50 bg-success'
         : 'border-ink/15 bg-paper/85',
     ]"
   >
     <img
-      :src="resolveImageUrl(achievement.imageId, ACHIEVEMENT_FALLBACK_IMAGE)"
+      :src="
+        resolveImageUrl(
+          achievement.imageId,
+          getAchievementImage(achievement.title),
+        )
+      "
       :alt="achievement.title"
       class="size-11 shrink-0 rounded-2xl border border-ink/10 bg-cream object-contain"
     />

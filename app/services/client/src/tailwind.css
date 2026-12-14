@@ -15,10 +15,22 @@
   --color-clay: #c98b79;
   --color-butter: #f2cc63;
   --color-lilac: #cfc7e6;
+  --color-lilac-strong: #a99ed0;
+  --color-success: #eef2e6;
+  --color-success-ink: #405a32;
+  --color-danger: #f9e4df;
+  --color-danger-ink: #7a3d31;
+  --color-bronze: #e2c1a5;
 
   --font-sans:
     'Nunito', 'Avenir Next', ui-rounded, 'Segoe UI', system-ui, -apple-system,
     sans-serif;
+}
+
+:root {
+  --room-sky: linear-gradient(180deg, #f4e8d4 0%, #ecd9bd 62%, #e5cfae 100%);
+  --room-floor: #d8bd94;
+  --room-ink: #5b4d3c;
 }
 
 .dark {
@@ -32,6 +44,15 @@
   --color-clay: #d69b89;
   --color-butter: #e8bf5a;
   --color-lilac: #9f95c9;
+  --color-lilac-strong: #8f84c4;
+  --color-success: #24311f;
+  --color-success-ink: #c8e3ad;
+  --color-danger: #3a2320;
+  --color-danger-ink: #f3b6a8;
+  --color-bronze: #6d523c;
+  --room-sky: linear-gradient(180deg, #1d2233 0%, #262c40 62%, #30364b 100%);
+  --room-floor: #34394a;
+  --room-ink: #ece7f5;
   color-scheme: dark;
 }
 
@@ -74,7 +95,7 @@
   }
 
   ::selection {
-    background: #f2cc63;
+    background: var(--color-butter);
     color: #3d3a33;
   }
 

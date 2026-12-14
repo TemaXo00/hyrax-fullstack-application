@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Лесной фон">
+  <defs>
+    <linearGradient id="forestSky" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e8f0d7"/>
+      <stop offset=".55" stop-color="#cadfb0"/>
+      <stop offset="1" stop-color="#a9c58f"/>
+    </linearGradient>
+    <linearGradient id="treeFar" x1="0" y1="240" x2="0" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8fae76"/>
+      <stop offset="1" stop-color="#668a52"/>
+    </linearGradient>
+    <linearGradient id="treeNear" x1="0" y1="300" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5f8448"/>
+      <stop offset="1" stop-color="#3d5a32"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#forestSky)"/>
+  <circle cx="402" cy="116" r="54" fill="#f5e6a8" opacity=".8"/>
+  <circle cx="402" cy="116" r="78" fill="#f5e6a8" opacity=".18"/>
+  <g fill="url(#treeFar)">
+    <path d="m76 372 54-172 54 172H76Z"/>
+    <path d="m196 392 62-196 62 196H196Z"/>
+    <path d="m330 382 56-178 56 178H330Z"/>
+    <path d="m-14 402 50-160 50 160H-14Z"/>
+    <path d="m428 406 54-170 54 170H428Z"/>
+  </g>
+  <g fill="url(#treeNear)">
+    <path d="m18 452 66-224 66 224H18Z"/>
+    <path d="m150 470 74-252 74 252H150Z"/>
+    <path d="m298 458 70-234 70 234H298Z"/>
+  </g>
+  <g fill="none" stroke="#3d5a32" stroke-width="8" stroke-linecap="round" opacity=".55">
+    <path d="M84 452v42M224 452v42M368 452v42"/>
+  </g>
+  <path d="M0 468c96-26 172-18 256 6 88 24 166 16 256-12v50H0v-44Z" fill="#7f9c65"/>
+</svg>
