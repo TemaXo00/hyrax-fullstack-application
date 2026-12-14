@@ -42,3 +42,6 @@ export * from './lib/leaderboard/leaderboard-response.dto';
 
 export * from './lib/file/file-response.dto';
 export * from './lib/file/upload-file.dto';
+
+export * from './lib/feedback/feedback.dto';
+export * from './lib/feedback/feedback-response.dto';
