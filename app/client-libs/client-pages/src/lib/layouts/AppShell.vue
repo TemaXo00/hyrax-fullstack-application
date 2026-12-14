@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAuthStore } from '@org/api-client';
 import { usePetGame } from '@org/client-composables';
-import { AppIcon, CoinPill } from '@org/client-ui';
+import { AppIcon, CoinPill, ThemeToggle } from '@org/client-ui';
 import { storeToRefs } from 'pinia';
 import { onMounted } from 'vue';
 import { RouterLink, RouterView } from 'vue-router';
@@ -57,6 +57,15 @@ onMounted(() => {
         </nav>
 
         <div class="ml-auto flex items-center gap-2">
+          <RouterLink
+            to="/feedback"
+            aria-label="Обратная связь"
+            title="Обратная связь"
+            class="grid size-9 place-items-center rounded-full border border-ink/15 bg-paper/80 text-ink/70 transition hover:bg-paper hover:text-ink"
+          >
+            <AppIcon name="message" :size="17" />
+          </RouterLink>
+          <ThemeToggle />
           <RouterLink
             v-if="isAdmin"
             to="/admin"

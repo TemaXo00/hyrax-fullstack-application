@@ -7,6 +7,7 @@ import {
   useLeaderboardStore,
   usePetStore,
   useShopStore,
+  useThemeStore,
   useUiStore,
 } from '@org/api-client';
 import { createPinia } from 'pinia';
@@ -21,6 +22,7 @@ const app = createApp(App);
 app.use(pinia);
 app.use(router);
 
+useThemeStore(pinia);
 const auth = useAuthStore(pinia);
 
 setUnauthorizedHandler(() => {
