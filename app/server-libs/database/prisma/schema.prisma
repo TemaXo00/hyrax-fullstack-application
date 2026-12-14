@@ -32,6 +32,8 @@ model User {
   adminLogs        AdminLog[] @relation("AdminLogs")
   adminLogsTargets AdminLog[] @relation("AdminLogsTargets")
 
+  feedbacks Feedback[]
+
   lastLoginAt DateTime @default(now()) @map("last_login_at")
   createdAt   DateTime @default(now()) @map("created_at")
 
@@ -347,6 +349,28 @@ model AdminLog {
   @@map("admin_logs")
 }
 
+model Feedback {
+  id String @id @default(uuid(7))
+
+  userId String? @map("user_id")
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  category FeedbackCategories @default(OTHER)
+  message  String             @db.Text
+
+  status       FeedbackStatuses @default(NEW)
+  adminComment String?          @map("admin_comment") @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@index([status])
+  @@index([category])
+  @@index([createdAt])
+  @@map("feedback")
+}
+
 model File {
   id String @id @default(uuid(7))
 
@@ -403,4 +427,17 @@ enum AchievmentConditions {
   LEVEL
   TOTAL_COINS_EARNED
   STREAK
+}
+
+enum FeedbackCategories {
+  BUG
+  IDEA
+  OTHER
+}
+
+enum FeedbackStatuses {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  REJECTED
 }
