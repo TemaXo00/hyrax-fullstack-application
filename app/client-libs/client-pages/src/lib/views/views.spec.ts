@@ -1,5 +1,5 @@
 import { useAuthStore } from '@org/api-client';
-import { RouterLinkStub, mount } from '@vue/test-utils';
+import { RouterLinkStub, flushPromises, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -24,6 +24,16 @@ vi.mock('vue-router', async (importOriginal) => {
 const mountOptions = {
   global: { stubs: { RouterLink: RouterLinkStub } },
 };
+
+/**
+ * VeeValidate запускает валидацию схемы с небольшой задержкой (debounce),
+ * поэтому после submit нужно дождаться не только микрозадач.
+ */
+async function settleForm(): Promise<void> {
+  await flushPromises();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  await flushPromises();
+}
 
 beforeEach(() => {
   setActivePinia(createPinia());
@@ -50,12 +60,14 @@ describe('LoginView', () => {
     const wrapper = mount(LoginView, mountOptions);
 
     await wrapper.get('form').trigger('submit');
+    await settleForm();
     expect(wrapper.text()).toContain(
       'Никнейм должен быть не короче 3 символов.',
     );
 
     await fill(wrapper, 'player', '');
     await wrapper.get('form').trigger('submit');
+    await settleForm();
     expect(wrapper.text()).toContain('Введите пароль.');
 
     expect(login).not.toHaveBeenCalled();
@@ -68,6 +80,7 @@ describe('LoginView', () => {
 
     await fill(wrapper, '  player  ', 'Password1');
     await wrapper.get('form').trigger('submit');
+    await settleForm();
 
     expect(login).toHaveBeenCalledWith({
       nickname: 'player',
@@ -86,6 +99,7 @@ describe('LoginView', () => {
 
     await fill(wrapper, 'player', 'Password1');
     await wrapper.get('form').trigger('submit');
+    await settleForm();
 
     expect(routerMocks.push).toHaveBeenCalledWith('/shop');
   });
@@ -114,6 +128,7 @@ describe('LoginView', () => {
 
     await fill(wrapper, 'player', 'Password1');
     await wrapper.get('form').trigger('submit');
+    await settleForm();
     await wrapper.vm.$nextTick();
 
     expect(routerMocks.push).not.toHaveBeenCalled();
@@ -206,6 +221,7 @@ describe('RegisterView', () => {
 
     await fill(wrapper, values);
     await wrapper.get('form').trigger('submit');
+    await settleForm();
 
     expect(wrapper.text()).toContain(error);
     expect(register).not.toHaveBeenCalled();
@@ -222,6 +238,7 @@ describe('RegisterView', () => {
       confirmation: 'Password1',
     });
     await wrapper.get('form').trigger('submit');
+    await settleForm();
 
     expect(register).toHaveBeenCalledWith({
       nickname: 'player',
@@ -258,6 +275,7 @@ describe('RegisterView', () => {
       confirmation: 'Password1',
     });
     await wrapper.get('form').trigger('submit');
+    await settleForm();
     await wrapper.vm.$nextTick();
 
     expect(routerMocks.push).not.toHaveBeenCalled();
