@@ -26,6 +26,15 @@ const transport = ofetch.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
+/**
+ * Отдельный транспорт для multipart-запросов: браузер должен сам выставить
+ * Content-Type с boundary, поэтому здесь нет заголовка application/json.
+ */
+const multipartTransport = ofetch.create({
+  baseURL: API_BASE_URL,
+  credentials: 'include',
+});
+
 export function getAccessToken(): string | null {
   return accessToken;
 }
@@ -55,6 +64,10 @@ function serializeBody(
     return undefined;
   }
 
+  if (body instanceof FormData) {
+    return body;
+  }
+
   if (method === 'QUERY' && typeof body !== 'string') {
     return JSON.stringify(body);
   }
@@ -80,7 +93,9 @@ async function performRequest<T>(
     headers,
   };
 
-  const response = await transport<ApiEnvelope<T>>(path, fetchOptions);
+  const client =
+    options.body instanceof FormData ? multipartTransport : transport;
+  const response = await client<ApiEnvelope<T>>(path, fetchOptions);
 
   return response.data;
 }
