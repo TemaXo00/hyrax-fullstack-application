@@ -21,15 +21,8 @@ type RoleFilter = UserRole | 'ALL';
 type BlockedFilter = 'ALL' | 'BLOCKED' | 'ACTIVE';
 
 const store = useAdminUsersStore();
-const {
-  items,
-  pagination,
-  page,
-  loading,
-  saving,
-  sessions,
-  sessionsLoading,
-} = storeToRefs(store);
+const { items, pagination, page, loading, saving, sessions, sessionsLoading } =
+  storeToRefs(store);
 
 const auth = useAuthStore();
 const { user: currentUser } = storeToRefs(auth);
@@ -72,9 +65,7 @@ function applyRole(): void {
 
 function applyBlocked(): void {
   store.setIsBlocked(
-    blockedFilter.value === 'ALL'
-      ? null
-      : blockedFilter.value === 'BLOCKED',
+    blockedFilter.value === 'ALL' ? null : blockedFilter.value === 'BLOCKED',
   );
 }
 
@@ -288,11 +279,7 @@ onMounted(() => {
           </div>
 
           <div class="flex flex-wrap gap-1.5">
-            <AppButton
-              variant="soft"
-              size="sm"
-              @click="openSessions(user)"
-            >
+            <AppButton variant="soft" size="sm" @click="openSessions(user)">
               <AppIcon name="clock" :size="14" />
               Сессии
             </AppButton>
@@ -336,9 +323,7 @@ onMounted(() => {
       :open="blockTarget !== null"
       title="Блокировка пользователя"
       :description="
-        blockTarget
-          ? `Все сессии ${blockTarget.nickname} будут отозваны.`
-          : ''
+        blockTarget ? `Все сессии ${blockTarget.nickname} будут отозваны.` : ''
       "
       @close="blockTarget = null"
     >
@@ -436,9 +421,7 @@ onMounted(() => {
       :open="sessionsTarget !== null"
       title="Сессии пользователя"
       :description="
-        sessionsTarget
-          ? `Активные сессии ${sessionsTarget.nickname}.`
-          : ''
+        sessionsTarget ? `Активные сессии ${sessionsTarget.nickname}.` : ''
       "
       @close="sessionsTarget = null"
     >

@@ -41,9 +41,7 @@ export const useAdminAchievementsStore = defineStore(
         page: page.value,
         limit: PAGE_LIMIT,
         ...(normalized.length >= 3 ? { search: normalized } : {}),
-        ...(conditionType.value
-          ? { conditionType: conditionType.value }
-          : {}),
+        ...(conditionType.value ? { conditionType: conditionType.value } : {}),
       };
     }
 

@@ -42,13 +42,10 @@ export async function getAdminAchievement(
 export async function createAdminAchievement(
   input: CreateAchievementAdminInput,
 ): Promise<AdminAchievement> {
-  return await request<AdminAchievement>(
-    `/${ACHIEVEMENT_ADMIN_ROUTES.BASE}`,
-    {
-      method: 'POST',
-      body: input,
-    },
-  );
+  return await request<AdminAchievement>(`/${ACHIEVEMENT_ADMIN_ROUTES.BASE}`, {
+    method: 'POST',
+    body: input,
+  });
 }
 
 export async function updateAdminAchievement(
@@ -67,10 +64,7 @@ export async function updateAdminAchievement(
 export async function deleteAdminAchievement(
   achievementId: string,
 ): Promise<void> {
-  await request<void>(
-    `/${ACHIEVEMENT_ADMIN_ROUTES.BASE}/${achievementId}`,
-    {
-      method: 'DELETE',
-    },
-  );
+  await request<void>(`/${ACHIEVEMENT_ADMIN_ROUTES.BASE}/${achievementId}`, {
+    method: 'DELETE',
+  });
 }
