@@ -1,3 +1,4 @@
+import { getAdminUsers, useAuthStore } from '@org/api-client';
 import { RouterLinkStub, flushPromises, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -15,10 +16,13 @@ vi.mock('@org/api-client', async (importOriginal) => {
   return {
     ...actual,
     useAdminFeedbackStore: () => mocks.store,
+    getAdminUsers: vi.fn(),
   };
 });
 
-const feedback = {
+const mockedAdminUsers = vi.mocked(getAdminUsers);
+
+const baseFeedback = {
   id: 'feedback-1',
   user: { id: 'user-1', nickname: 'joe_doe' },
   category: 'IDEA',
@@ -27,11 +31,15 @@ const feedback = {
   status: 'NEW',
   statusLabel: 'Новое',
   adminComment: null,
+  contact: null,
+  assignedAdminId: null,
+  assignedAdmin: null,
+  adminId: null,
   createdAt: '2026-12-14T10:00:00.000Z',
   updatedAt: '2026-12-14T10:00:00.000Z',
 };
 
-function createStore() {
+function createStore(feedback: Record<string, unknown> = baseFeedback) {
   return {
     items: ref([feedback]),
     pagination: ref({
@@ -56,9 +64,31 @@ function createStore() {
 }
 
 beforeEach(() => {
-  setActivePinia(createPinia());
+  const pinia = createPinia();
+
+  setActivePinia(pinia);
+  useAuthStore().user = {
+    id: 'admin-1',
+    nickname: 'admin',
+    role: 'ADMIN',
+  } as never;
   mocks.store = createStore();
+  mockedAdminUsers.mockResolvedValue({
+    users: [
+      { id: 'admin-1', nickname: 'admin' },
+      { id: 'admin-2', nickname: 'second' },
+    ],
+    pagination: {
+      page: 1,
+      limit: 100,
+      total: 2,
+      totalPages: 1,
+      hasNext: false,
+      hasPrev: false,
+    },
+  } as never);
   document.body.innerHTML = '';
+  vi.clearAllMocks();
 });
 
 function mountPage() {
@@ -68,27 +98,45 @@ function mountPage() {
   });
 }
 
+function getStore() {
+  return mocks.store as {
+    load: ReturnType<typeof vi.fn>;
+    update: ReturnType<typeof vi.fn>;
+    setSearch: ReturnType<typeof vi.fn>;
+    setCategory: ReturnType<typeof vi.fn>;
+    setStatus: ReturnType<typeof vi.fn>;
+  };
+}
+
 describe('AdminFeedbackPage', () => {
-  it('loads feedback and renders the list', async () => {
+  it('loads feedback and renders the list with contact and assignee', async () => {
+    mocks.store = createStore({
+      ...baseFeedback,
+      contact: 'user@example.com',
+      assignedAdminId: 'admin-1',
+      assignedAdmin: { id: 'admin-1', nickname: 'admin' },
+    });
+
     const wrapper = mountPage();
     await flushPromises();
 
-    expect(
-      (mocks.store as { load: ReturnType<typeof vi.fn> }).load,
-    ).toHaveBeenCalledTimes(1);
+    expect(getStore().load).toHaveBeenCalledTimes(1);
+    expect(mockedAdminUsers).toHaveBeenCalledWith({
+      page: 1,
+      limit: 100,
+      role: 'ADMIN',
+    });
     expect(wrapper.text()).toContain('Хочется больше фонов');
     expect(wrapper.text()).toContain('joe_doe');
     expect(wrapper.text()).toContain('Идея');
     expect(wrapper.text()).toContain('Новое');
+    expect(wrapper.text()).toContain('user@example.com');
+    expect(wrapper.text()).toContain('Назначено: admin');
   });
 
   it('applies search and filters through the store', async () => {
     const wrapper = mountPage();
-    const store = mocks.store as {
-      setSearch: ReturnType<typeof vi.fn>;
-      setCategory: ReturnType<typeof vi.fn>;
-      setStatus: ReturnType<typeof vi.fn>;
-    };
+    const store = getStore();
 
     await wrapper.get('input[type="search"]').setValue('фон');
     await wrapper
@@ -110,11 +158,9 @@ describe('AdminFeedbackPage', () => {
     expect(store.setStatus).toHaveBeenCalledWith('RESOLVED');
   });
 
-  it('opens the processing dialog and updates the feedback', async () => {
+  it('opens the processing dialog and updates status and assignee', async () => {
     const wrapper = mountPage();
-    const store = mocks.store as {
-      update: ReturnType<typeof vi.fn>;
-    };
+    const store = getStore();
 
     await wrapper
       .findAll('button')
@@ -126,16 +172,18 @@ describe('AdminFeedbackPage', () => {
 
     const dialog = document.body.querySelector('[role="dialog"]');
     const comment = dialog?.querySelector('textarea');
-    const status = dialog?.querySelector('select');
+    const selects = dialog?.querySelectorAll('select');
 
-    if (!comment || !status) {
+    if (!comment || !selects || selects.length < 2) {
       throw new Error('dialog fields are not rendered');
     }
 
     (comment as HTMLTextAreaElement).value = 'Взяли в работу';
     comment.dispatchEvent(new Event('input'));
-    (status as HTMLSelectElement).value = 'IN_PROGRESS';
-    status.dispatchEvent(new Event('change'));
+    (selects[0] as HTMLSelectElement).value = 'IN_PROGRESS';
+    selects[0].dispatchEvent(new Event('change'));
+    (selects[1] as HTMLSelectElement).value = 'admin-1';
+    selects[1].dispatchEvent(new Event('change'));
 
     const submit = [...document.body.querySelectorAll('button')].find(
       (button) => button.textContent?.trim() === 'Сохранить',
@@ -147,6 +195,62 @@ describe('AdminFeedbackPage', () => {
     expect(store.update).toHaveBeenCalledWith('feedback-1', {
       status: 'IN_PROGRESS',
       adminComment: 'Взяли в работу',
+      assignedAdminId: 'admin-1',
     });
+  });
+
+  it('locks closed feedback', async () => {
+    mocks.store = createStore({
+      ...baseFeedback,
+      status: 'RESOLVED',
+      statusLabel: 'Решено',
+    });
+
+    const wrapper = mountPage();
+    await flushPromises();
+
+    expect(wrapper.text()).toContain('Обращение закрыто');
+
+    const process = wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Обработать');
+
+    expect(process?.attributes('disabled')).toBeDefined();
+  });
+
+  it('locks feedback assigned to another administrator', async () => {
+    mocks.store = createStore({
+      ...baseFeedback,
+      assignedAdminId: 'admin-2',
+      assignedAdmin: { id: 'admin-2', nickname: 'second' },
+    });
+
+    const wrapper = mountPage();
+    await flushPromises();
+
+    expect(wrapper.text()).toContain('Назначено на second');
+
+    const process = wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Обработать');
+
+    expect(process?.attributes('disabled')).toBeDefined();
+  });
+
+  it('allows processing feedback assigned to the current admin', async () => {
+    mocks.store = createStore({
+      ...baseFeedback,
+      assignedAdminId: 'admin-1',
+      assignedAdmin: { id: 'admin-1', nickname: 'admin' },
+    });
+
+    const wrapper = mountPage();
+    await flushPromises();
+
+    const process = wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Обработать');
+
+    expect(process?.attributes('disabled')).toBeUndefined();
   });
 });

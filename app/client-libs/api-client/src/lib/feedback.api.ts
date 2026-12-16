@@ -18,6 +18,8 @@ export type PaginatedFeedback = Serialized<PaginatedFeedbackOutput>;
 export interface AdminFeedbackQuery extends PaginationInput {
   category?: FeedbackCategory;
   status?: FeedbackStatus;
+  assignedAdminId?: string;
+  unassigned?: boolean;
 }
 
 export async function createFeedback(
@@ -27,6 +29,15 @@ export async function createFeedback(
     method: 'POST',
     body: input,
   });
+}
+
+export async function getMyFeedback(
+  query: AdminFeedbackQuery = {},
+): Promise<PaginatedFeedback> {
+  return await request<PaginatedFeedback>(
+    `/${FEEDBACK_ROUTES.BASE}/${FEEDBACK_ROUTES.MY}`,
+    { method: 'QUERY', body: query },
+  );
 }
 
 export async function getAdminFeedback(

@@ -1,15 +1,25 @@
 import { Body } from '@nestjs/common';
-import { CreateFeedbackDto, FeedbackResponseDto } from '@org/dto';
+import {
+  CreateFeedbackDto,
+  FeedbackQueryDto,
+  FeedbackResponseDto,
+  PaginatedFeedbackResponseDto,
+} from '@org/dto';
 import {
   CurrentUser,
   HTTPController,
   POSTProtectedMethod,
+  QUERYProtectedMethod,
 } from '@org/http-decorators';
 import { FEEDBACK_ROUTES } from '@org/types';
 
 import { FeedbackService } from './feedback.service';
 
-import type { AuthenticatedUser, FeedbackEntity } from '@org/types';
+import type {
+  AuthenticatedUser,
+  FeedbackEntity,
+  PaginatedFeedbackOutput,
+} from '@org/types';
 
 @HTTPController({
   path: FEEDBACK_ROUTES.BASE,
@@ -31,5 +41,20 @@ export class FeedbackController {
     @Body() dto: CreateFeedbackDto,
   ): Promise<FeedbackEntity> {
     return await this.service.create(user.id, dto);
+  }
+
+  @QUERYProtectedMethod({
+    path: FEEDBACK_ROUTES.MY,
+    summary: 'Мои обращения',
+    operationDesc:
+      'Возвращает постраничный список обращений текущего пользователя с фильтрами по категории и статусу. Возвращаемый тип данных - PaginatedFeedbackOutput.',
+    requestDto: FeedbackQueryDto,
+    responseDto: PaginatedFeedbackResponseDto,
+  })
+  async getMyFeedback(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: FeedbackQueryDto,
+  ): Promise<PaginatedFeedbackOutput> {
+    return await this.service.getMyFeedback(user.id, dto);
   }
 }
