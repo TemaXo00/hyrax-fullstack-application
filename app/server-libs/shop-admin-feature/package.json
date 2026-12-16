@@ -23,6 +23,7 @@
     "@org/pet-mappers": "0.0.1",
     "@org/pet-utils": "0.0.1",
     "@org/redis": "0.0.1",
+    "@org/shop-feature": "0.0.1",
     "@org/types": "0.0.1",
     "@org/validation-messages": "0.0.1",
     "tslib": "^2.3.0"

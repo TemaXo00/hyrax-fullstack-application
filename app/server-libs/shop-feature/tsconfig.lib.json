@@ -38,6 +38,9 @@
     },
     {
       "path": "../pet-mappers/tsconfig.lib.json"
+    },
+    {
+      "path": "../notification-feature/tsconfig.lib.json"
     }
   ]
 }

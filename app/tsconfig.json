@@ -98,6 +98,9 @@
     },
     {
       "path": "./server-libs/feedback-feature"
+    },
+    {
+      "path": "./server-libs/notification-feature"
     }
   ],
   "compilerOptions": {}

@@ -1,10 +1,15 @@
 <script setup lang="ts">
 import { usePetGame, useShopCatalog } from '@org/client-composables';
-import { CosmeticCatalog, FoodCatalog, UpgradeCatalog } from '@org/client-shop';
+import {
+  CosmeticCatalog,
+  FoodCatalog,
+  PaymentCatalog,
+  UpgradeCatalog,
+} from '@org/client-shop';
 import { AppCard, CoinPill, PageTitle, SegmentedControl } from '@org/client-ui';
 import { onMounted, ref } from 'vue';
 
-type ShopTab = 'food' | 'upgrades' | 'cosmetics';
+type ShopTab = 'food' | 'upgrades' | 'cosmetics' | 'payments';
 
 const { coins, loadState } = usePetGame();
 const { loadAll } = useShopCatalog();
@@ -14,6 +19,7 @@ const tabs: Array<{ value: ShopTab; label: string }> = [
   { value: 'food', label: 'Еда' },
   { value: 'upgrades', label: 'Улучшения' },
   { value: 'cosmetics', label: 'Косметика' },
+  { value: 'payments', label: 'Наборы' },
 ];
 
 onMounted(() => {
@@ -47,6 +53,7 @@ onMounted(() => {
 
     <FoodCatalog v-if="tab === 'food'" />
     <UpgradeCatalog v-else-if="tab === 'upgrades'" />
-    <CosmeticCatalog v-else />
+    <CosmeticCatalog v-else-if="tab === 'cosmetics'" />
+    <PaymentCatalog v-else />
   </div>
 </template>

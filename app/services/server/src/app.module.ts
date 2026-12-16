@@ -12,6 +12,7 @@ import { DatabaseModule } from '@org/database';
 import { FeedbackFeatureModule } from '@org/feedback-feature';
 import { FileFeatureModule } from '@org/file-feature';
 import { LeaderboardFeatureModule } from '@org/leaderboard-feature';
+import { NotificationFeatureModule } from '@org/notification-feature';
 import { PetFeatureModule } from '@org/pet-feature';
 import { RedisModule } from '@org/redis';
 import { ShopAdminFeatureModule } from '@org/shop-admin-feature';
@@ -70,6 +71,7 @@ import { THROTTLE_MESSAGES } from '@org/validation-messages';
     ShopFeatureModule,
     ShopAdminFeatureModule,
     FeedbackFeatureModule,
+    NotificationFeatureModule,
   ],
   providers: [
     {
