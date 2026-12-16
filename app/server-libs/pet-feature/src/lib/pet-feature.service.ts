@@ -19,7 +19,7 @@ import {
   clampPetStat,
 } from '@org/pet-utils';
 import { CACHE_KEYS, RedisService } from '@org/redis';
-import { getPetActionLabel } from '@org/types';
+import { getPetActionLabel, getPetCareBlockReason } from '@org/types';
 import { GAME_CONFIG } from '@org/validation-config';
 import { PET_MESSAGES } from '@org/validation-messages';
 
@@ -209,6 +209,7 @@ export class PetFeatureService implements PetServiceContract {
     const now = new Date();
     const result = await this.db.$transaction(async (tx) => {
       const profile = await this.syncProfile(tx, userId, now);
+      this.assertPetCanInteract(profile.pet);
       const reward = calculateClickReward(
         profile.stats.clickPower,
         profile.pet.mood,
@@ -258,6 +259,7 @@ export class PetFeatureService implements PetServiceContract {
     const now = new Date();
     const result = await this.db.$transaction(async (tx) => {
       const profile = await this.syncProfile(tx, userId, now);
+      this.assertPetCanInteract(profile.pet);
       const walkCooldownMs = GAME_CONFIG.WALK.COOLDOWN_SECONDS * 1000;
 
       if (profile.pet.lastWalkAt) {
@@ -325,6 +327,18 @@ export class PetFeatureService implements PetServiceContract {
     await this.invalidateMeCache(userId);
 
     return result;
+  }
+
+  private assertPetCanInteract(pet: Pet): void {
+    const reason = getPetCareBlockReason(pet.hunger, pet.mood);
+
+    if (reason === 'HUNGRY') {
+      throw new BadRequestException(PET_MESSAGES.PET_HUNGRY);
+    }
+
+    if (reason === 'SAD') {
+      throw new BadRequestException(PET_MESSAGES.PET_SAD);
+    }
   }
 
   private async syncProfile(

@@ -94,6 +94,33 @@ describe('PetActions', () => {
     expect(wrapper.emitted('pet')).toHaveLength(1);
     expect(buttons[2]?.text()).toContain('+2');
   });
+
+  it('blocks walking and petting when the pet is hungry', () => {
+    const wrapper = mountActions({
+      pendingClicks: 12,
+      careBlockReason: 'HUNGRY',
+    });
+    const buttons = wrapper.findAll('button');
+
+    expect(wrapper.text()).toContain(
+      'Питомец голоден — сначала покормите его.',
+    );
+    expect(buttons[0]?.attributes('disabled')).toBeDefined();
+    expect(buttons[2]?.attributes('disabled')).toBeDefined();
+    expect(buttons[1]?.attributes('disabled')).toBeUndefined();
+  });
+
+  it('blocks walking and petting when the pet is sad', () => {
+    const wrapper = mountActions({
+      pendingClicks: 12,
+      careBlockReason: 'SAD',
+    });
+    const buttons = wrapper.findAll('button');
+
+    expect(wrapper.text()).toContain('У питомца нет настроения');
+    expect(buttons[0]?.attributes('disabled')).toBeDefined();
+    expect(buttons[2]?.attributes('disabled')).toBeDefined();
+  });
 });
 
 describe('PetSprite', () => {

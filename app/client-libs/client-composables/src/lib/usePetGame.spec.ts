@@ -25,6 +25,7 @@ describe('usePetGame', () => {
 
     expect(isRef(game.pet)).toBe(true);
     expect(isRef(game.species)).toBe(true);
+    expect(isRef(game.careBlockReason)).toBe(true);
 
     await game.loadState();
     await game.click();

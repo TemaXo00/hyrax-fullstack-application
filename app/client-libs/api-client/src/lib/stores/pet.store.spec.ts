@@ -121,6 +121,18 @@ describe('initial state', () => {
     expect(store.moodPercent).toBe(90);
     expect(store.clickReward).toBe(1);
     expect(store.isBusy).toBe(false);
+    expect(store.careBlockReason).toBeNull();
+  });
+
+  it('derives the care block reason from hunger and mood', () => {
+    store.state = { ...state, pet: { ...pet, hunger: 20 } };
+    expect(store.careBlockReason).toBe('HUNGRY');
+
+    store.state = { ...state, pet: { ...pet, hunger: 80, mood: 30 } };
+    expect(store.careBlockReason).toBe('SAD');
+
+    store.state = null;
+    expect(store.careBlockReason).toBeNull();
   });
 });
 
@@ -204,6 +216,26 @@ describe('click', () => {
     expect(store.error).toBe('too fast');
     expect(fail).toHaveBeenCalled();
   });
+
+  it('blocks petting a hungry or sad pet', async () => {
+    const fail = vi.spyOn(useUiStore(), 'fail');
+
+    store.state = { ...state, pet: { ...pet, hunger: 10 } };
+    await store.click();
+
+    expect(mockedClick).not.toHaveBeenCalled();
+    expect(fail).toHaveBeenCalledWith(
+      'Питомец голоден. Сначала покормите его.',
+    );
+
+    store.state = { ...state, pet: { ...pet, hunger: 80, mood: 10 } };
+    await store.click();
+
+    expect(mockedClick).not.toHaveBeenCalled();
+    expect(fail).toHaveBeenCalledWith(
+      'У питомца нет настроения. Покормите его, чтобы приободрить.',
+    );
+  });
 });
 
 describe('walk', () => {
@@ -259,6 +291,27 @@ describe('walk', () => {
 
     expect(store.error).toBe('server');
     expect(store.busyAction).toBeNull();
+  });
+
+  it('blocks walking with a hungry or sad pet', async () => {
+    const fail = vi.spyOn(useUiStore(), 'fail');
+
+    store.setPendingClicks(5);
+    store.state = { ...state, pet: { ...pet, hunger: 10 } };
+    await store.walk();
+
+    expect(mockedWalk).not.toHaveBeenCalled();
+    expect(fail).toHaveBeenCalledWith(
+      'Питомец голоден. Сначала покормите его.',
+    );
+
+    store.state = { ...state, pet: { ...pet, hunger: 80, mood: 10 } };
+    await store.walk();
+
+    expect(mockedWalk).not.toHaveBeenCalled();
+    expect(fail).toHaveBeenCalledWith(
+      'У питомца нет настроения. Покормите его, чтобы приободрить.',
+    );
   });
 });
 

@@ -7,6 +7,7 @@ const props = defineProps<{
   cooldownSeconds: number;
   busy: boolean;
   clickReward: number;
+  careBlockReason?: 'HUNGRY' | 'SAD' | null;
 }>();
 
 defineEmits<{
@@ -14,6 +15,22 @@ defineEmits<{
   feed: [];
   pet: [];
 }>();
+
+const careBlocked = computed(
+  () => props.careBlockReason !== null && props.careBlockReason !== undefined,
+);
+
+const careHint = computed(() => {
+  if (props.careBlockReason === 'HUNGRY') {
+    return 'Питомец голоден — сначала покормите его.';
+  }
+
+  if (props.careBlockReason === 'SAD') {
+    return 'У питомца нет настроения — покормите его, чтобы приободрить.';
+  }
+
+  return '';
+});
 
 const walkLabel = computed(() => {
   if (props.cooldownSeconds > 0) {
@@ -30,11 +47,18 @@ const walkLabel = computed(() => {
 
 <template>
   <div class="grid gap-2.5">
+    <p
+      v-if="careBlocked"
+      class="rounded-2xl border border-amber-300/60 bg-amber-100/70 px-3 py-2 text-xs font-medium text-amber-900"
+    >
+      {{ careHint }}
+    </p>
+
     <AppButton
       size="lg"
       block
       :loading="busy"
-      :disabled="cooldownSeconds > 0 || pendingClicks < 1"
+      :disabled="careBlocked || cooldownSeconds > 0 || pendingClicks < 1"
       @click="$emit('walk')"
     >
       <AppIcon name="leaf" :size="18" />
@@ -51,7 +75,7 @@ const walkLabel = computed(() => {
         <AppIcon name="bowl" :size="17" />
         Покормить
       </AppButton>
-      <AppButton variant="lilac" @click="$emit('pet')">
+      <AppButton variant="lilac" :disabled="careBlocked" @click="$emit('pet')">
         <AppIcon name="heart" :size="17" />
         Погладить +{{ clickReward }}
       </AppButton>

@@ -307,7 +307,7 @@ describe('PetFeatureService', () => {
 
     it('reduces the reward for a sad pet and never drops below one coin', async () => {
       const { service, tx } = setup();
-      const pet = buildPet({ mood: 0 });
+      const pet = buildPet({ mood: 35 });
       const stats = buildStats({ clickPower: 1 });
 
       tx.user.findUnique.mockResolvedValue(buildUser(pet, stats));
@@ -371,6 +371,30 @@ describe('PetFeatureService', () => {
       });
       expect(result.coinsEarned).toBe('1');
     });
+
+    it('blocks petting a hungry pet', async () => {
+      const { service, tx } = setup();
+
+      tx.user.findUnique.mockResolvedValue(
+        buildUser(buildPet({ hunger: 10 }), buildStats()),
+      );
+
+      await expect(service.click(USER_ID)).rejects.toThrow(
+        new BadRequestException(PET_MESSAGES.PET_HUNGRY),
+      );
+    });
+
+    it('blocks petting a sad pet', async () => {
+      const { service, tx } = setup();
+
+      tx.user.findUnique.mockResolvedValue(
+        buildUser(buildPet({ hunger: 100, mood: 10 }), buildStats()),
+      );
+
+      await expect(service.click(USER_ID)).rejects.toThrow(
+        new BadRequestException(PET_MESSAGES.PET_SAD),
+      );
+    });
   });
 
   describe('walk', () => {
@@ -423,21 +447,28 @@ describe('PetFeatureService', () => {
       expect(tx.playerStatistic.update).not.toHaveBeenCalled();
     });
 
-    it('clamps hunger at zero', async () => {
+    it('blocks walking when the pet is hungry', async () => {
       const { service, tx } = setup();
       const pet = buildPet({ mood: 100, hunger: 3 });
       const stats = buildStats({ clickPower: 1 });
 
       tx.user.findUnique.mockResolvedValue(buildUser(pet, stats));
-      tx.pet.update.mockImplementation(async ({ data }: { data: object }) => ({
-        ...pet,
-        ...data,
-      }));
-      tx.playerStatistic.update.mockResolvedValue(stats);
 
-      const result = await service.walk(USER_ID, { clicks: 1 });
+      await expect(service.walk(USER_ID, { clicks: 1 })).rejects.toThrow(
+        new BadRequestException(PET_MESSAGES.PET_HUNGRY),
+      );
+    });
 
-      expect(result.pet.hunger).toBe(0);
+    it('blocks walking when the pet is sad', async () => {
+      const { service, tx } = setup();
+      const pet = buildPet({ mood: 10, hunger: 100 });
+      const stats = buildStats({ clickPower: 1 });
+
+      tx.user.findUnique.mockResolvedValue(buildUser(pet, stats));
+
+      await expect(service.walk(USER_ID, { clicks: 1 })).rejects.toThrow(
+        new BadRequestException(PET_MESSAGES.PET_SAD),
+      );
     });
   });
 

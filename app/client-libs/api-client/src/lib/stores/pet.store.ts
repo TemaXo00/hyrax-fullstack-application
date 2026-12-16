@@ -4,6 +4,7 @@ import {
   writeStoredNumber,
   writeStoredString,
 } from '@org/client-core';
+import { getPetCareBlockReason } from '@org/types';
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
@@ -92,6 +93,14 @@ export const usePetStore = defineStore('pet', () => {
   const hungerPercent = computed(() =>
     Math.min(100, Math.max(0, hunger.value)),
   );
+
+  const careBlockReason = computed(() => {
+    if (!pet.value) {
+      return null;
+    }
+
+    return getPetCareBlockReason(hunger.value, mood.value);
+  });
 
   const moodMultiplier = computed(() => 0.5 + 0.5 * (moodPercent.value / 100));
   const clickReward = computed(() =>
@@ -188,6 +197,20 @@ export const usePetStore = defineStore('pet', () => {
   }
 
   function click(): Promise<void> {
+    if (careBlockReason.value === 'HUNGRY') {
+      useUiStore().fail('Питомец голоден. Сначала покормите его.');
+
+      return Promise.resolve();
+    }
+
+    if (careBlockReason.value === 'SAD') {
+      useUiStore().fail(
+        'У питомца нет настроения. Покормите его, чтобы приободрить.',
+      );
+
+      return Promise.resolve();
+    }
+
     const now = Date.now();
     const recent = clickTimes.value.filter(
       (time) => now - time < CLICK_WINDOW_MS,
@@ -206,6 +229,20 @@ export const usePetStore = defineStore('pet', () => {
   }
 
   async function walk(): Promise<void> {
+    if (careBlockReason.value === 'HUNGRY') {
+      useUiStore().fail('Питомец голоден. Сначала покормите его.');
+
+      return;
+    }
+
+    if (careBlockReason.value === 'SAD') {
+      useUiStore().fail(
+        'У питомца нет настроения. Покормите его, чтобы приободрить.',
+      );
+
+      return;
+    }
+
     if (pendingClicks.value < 1) {
       useUiStore().fail('Сначала погладьте питомца, чтобы накопить клики.');
 
@@ -318,6 +355,7 @@ export const usePetStore = defineStore('pet', () => {
     xpPercent,
     moodPercent,
     hungerPercent,
+    careBlockReason,
     moodMultiplier,
     clickReward,
     equippedBackground,

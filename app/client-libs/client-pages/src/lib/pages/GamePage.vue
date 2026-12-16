@@ -21,6 +21,7 @@ const {
   species,
   speciesMeta,
   clickReward,
+  careBlockReason,
   autoIncome,
   level,
   xp,
@@ -103,6 +104,7 @@ async function submitRename(name: string): Promise<void> {
           :cooldown-seconds="cooldownSeconds"
           :busy="busyAction === 'walk'"
           :click-reward="clickReward"
+          :care-block-reason="careBlockReason"
           @walk="walk"
           @feed="feedOpen = true"
           @pet="click"
