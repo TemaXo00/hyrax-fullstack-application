@@ -6,6 +6,7 @@ import {
   UpdateFeedbackAdminDto,
 } from '@org/dto';
 import {
+  CurrentUser,
   DELETEProtectedMethod,
   GETProtectedMethod,
   HTTPController,
@@ -17,7 +18,11 @@ import { FEEDBACK_MESSAGES } from '@org/validation-messages';
 
 import { FeedbackService } from './feedback.service';
 
-import type { FeedbackEntity, PaginatedFeedbackOutput } from '@org/types';
+import type {
+  AuthenticatedUser,
+  FeedbackEntity,
+  PaginatedFeedbackOutput,
+} from '@org/types';
 
 @HTTPController({
   path: FEEDBACK_ADMIN_ROUTES.BASE,
@@ -64,23 +69,34 @@ export class FeedbackAdminController {
     path: FEEDBACK_ADMIN_ROUTES.ITEM,
     summary: 'Обновление обращения',
     operationDesc:
-      'Меняет статус обращения и комментарий администратора. Доступно только администраторам. Возвращаемый тип данных - FeedbackEntity.',
+      'Меняет статус, комментарий и назначенного администратора. Закрытые обращения и обращения, назначенные на другого администратора, изменять нельзя. Возвращаемый тип данных - FeedbackEntity.',
     requestDto: UpdateFeedbackAdminDto,
     responseDto: FeedbackResponseDto,
     errors: [
       {
+        status: 400,
+        description: 'Обращение закрыто',
+        message: FEEDBACK_MESSAGES.CLOSED,
+      },
+      {
+        status: 403,
+        description: 'Обращение назначено на другого администратора',
+        message: FEEDBACK_MESSAGES.ASSIGNED_TO_OTHER,
+      },
+      {
         status: 404,
-        description: 'Обращение не найдено',
+        description: 'Обращение или администратор не найдены',
         message: FEEDBACK_MESSAGES.NOT_FOUND,
       },
     ],
     roles: ['ADMIN'],
   })
   async updateFeedback(
+    @CurrentUser() user: AuthenticatedUser,
     @Param('id') id: string,
     @Body() dto: UpdateFeedbackAdminDto,
   ): Promise<FeedbackEntity> {
-    return await this.service.updateFeedback(id, dto);
+    return await this.service.updateFeedback(id, user.id, dto);
   }
 
   @DELETEProtectedMethod({

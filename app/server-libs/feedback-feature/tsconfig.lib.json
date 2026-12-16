@@ -34,6 +34,9 @@
       "path": "../database/tsconfig.lib.json"
     },
     {
+      "path": "../notification-feature/tsconfig.lib.json"
+    },
+    {
       "path": "../pet-utils/tsconfig.lib.json"
     }
   ]

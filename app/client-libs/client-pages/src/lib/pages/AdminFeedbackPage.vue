@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { useAdminFeedbackStore } from '@org/api-client';
+import {
+  getAdminUsers,
+  useAdminFeedbackStore,
+  useAuthStore,
+} from '@org/api-client';
 import { formatDateTime } from '@org/client-core';
 import {
   AppButton,
@@ -16,6 +20,7 @@ import {
   FEEDBACK_CATEGORY_LABELS,
   FEEDBACK_STATUSES,
   FEEDBACK_STATUS_LABELS,
+  isFeedbackClosed,
 } from '@org/types';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, reactive, ref } from 'vue';
@@ -23,13 +28,17 @@ import { z } from 'zod';
 
 import { useZodForm } from '../validation/useZodForm';
 
-import type { FeedbackView } from '@org/api-client';
+import type { AdminUser, FeedbackView } from '@org/api-client';
 import type { FeedbackCategory, FeedbackStatus } from '@org/types';
 
 type StatusFilter = FeedbackStatus | 'ALL';
 
 const store = useAdminFeedbackStore();
+const authStore = useAuthStore();
 const { items, pagination, page, loading, saving } = storeToRefs(store);
+
+const admins = ref<AdminUser[]>([]);
+const currentAdminId = computed(() => authStore.user?.id ?? null);
 
 const searchInput = ref('');
 const categoryFilter = ref<FeedbackCategory | 'ALL'>('ALL');
@@ -41,9 +50,11 @@ const deleteTarget = ref<FeedbackView | null>(null);
 const form = reactive<{
   status: FeedbackStatus;
   adminComment: string;
+  assignedAdminId: string;
 }>({
   status: 'NEW',
   adminComment: '',
+  assignedAdminId: '',
 });
 
 const schema = z.object({
@@ -52,6 +63,7 @@ const schema = z.object({
     .string()
     .trim()
     .max(1000, 'Комментарий не должен быть длиннее 1000 символов.'),
+  assignedAdminId: z.string().optional(),
 });
 
 const { visibleErrors, touch, validate, reset } = useZodForm(form, schema);
@@ -105,14 +117,39 @@ function applyStatus(value: StatusFilter): void {
 }
 
 function openEdit(feedback: FeedbackView): void {
+  if (isLocked(feedback)) {
+    return;
+  }
+
   target.value = feedback;
   form.status = feedback.status;
   form.adminComment = feedback.adminComment ?? '';
+  form.assignedAdminId = feedback.assignedAdminId ?? '';
   reset();
+}
+
+function isLocked(feedback: FeedbackView): boolean {
+  return (
+    isFeedbackClosed(feedback.status) ||
+    (feedback.assignedAdminId !== null &&
+      feedback.assignedAdminId !== currentAdminId.value)
+  );
+}
+
+function lockHint(feedback: FeedbackView): string {
+  if (isFeedbackClosed(feedback.status)) {
+    return 'Обращение закрыто';
+  }
+
+  return `Назначено на ${feedback.assignedAdmin?.nickname ?? 'другого администратора'}`;
 }
 
 function changeStatus(event: Event): void {
   form.status = (event.target as HTMLSelectElement).value as FeedbackStatus;
+}
+
+function changeAssignee(event: Event): void {
+  form.assignedAdminId = (event.target as HTMLSelectElement).value;
 }
 
 async function submit(): Promise<void> {
@@ -125,6 +162,7 @@ async function submit(): Promise<void> {
   const success = await store.update(current.id, {
     status: form.status,
     adminComment: form.adminComment.trim() || null,
+    assignedAdminId: form.assignedAdminId || null,
   });
 
   if (success) {
@@ -146,7 +184,18 @@ async function confirmDelete(): Promise<void> {
 
 onMounted(() => {
   void store.load();
+  void loadAdmins();
 });
+
+async function loadAdmins(): Promise<void> {
+  try {
+    const result = await getAdminUsers({ page: 1, limit: 100, role: 'ADMIN' });
+
+    admins.value = result.users;
+  } catch {
+    // Список администраторов нужен только для назначения.
+  }
+}
 </script>
 
 <template>
@@ -238,6 +287,15 @@ onMounted(() => {
               {{ feedback.categoryLabel }} ·
               {{ formatDateTime(feedback.createdAt) }}
             </p>
+            <p v-if="feedback.contact" class="mt-0.5 text-[11px] text-muted">
+              Контакт: {{ feedback.contact }}
+            </p>
+            <p
+              v-if="feedback.assignedAdmin"
+              class="mt-0.5 text-[11px] font-medium text-moss-dark"
+            >
+              Назначено: {{ feedback.assignedAdmin.nickname }}
+            </p>
           </div>
           <span
             class="shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold"
@@ -262,12 +320,24 @@ onMounted(() => {
         <div
           class="mt-auto flex flex-wrap items-center justify-end gap-1.5 border-t border-ink/10 pt-3"
         >
-          <AppButton variant="soft" size="sm" @click="openEdit(feedback)">
+          <span
+            v-if="isLocked(feedback)"
+            class="mr-auto text-[10px] font-semibold text-muted"
+          >
+            {{ lockHint(feedback) }}
+          </span>
+          <AppButton
+            variant="soft"
+            size="sm"
+            :disabled="isLocked(feedback)"
+            @click="openEdit(feedback)"
+          >
             Обработать
           </AppButton>
           <AppButton
             variant="danger"
             size="sm"
+            :disabled="isLocked(feedback)"
             @click="deleteTarget = feedback"
           >
             Удалить
@@ -295,6 +365,9 @@ onMounted(() => {
         >
           <p class="font-semibold">{{ target.user?.nickname ?? 'Гость' }}</p>
           <p class="mt-1 whitespace-pre-line">{{ target.message }}</p>
+          <p v-if="target.contact" class="mt-1 text-[11px] text-muted">
+            Контакт: {{ target.contact }}
+          </p>
         </div>
 
         <label class="block">
@@ -310,6 +383,20 @@ onMounted(() => {
               :value="option.value"
             >
               {{ option.label }}
+            </option>
+          </select>
+        </label>
+
+        <label class="block">
+          <span class="field-label">Назначенный администратор</span>
+          <select
+            :value="form.assignedAdminId"
+            class="field-input mt-1.5"
+            @change="changeAssignee"
+          >
+            <option value="">Не назначен</option>
+            <option v-for="admin in admins" :key="admin.id" :value="admin.id">
+              {{ admin.nickname }}
             </option>
           </select>
         </label>
