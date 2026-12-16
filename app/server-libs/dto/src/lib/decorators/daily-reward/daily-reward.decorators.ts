@@ -30,16 +30,24 @@ export function DailyRewardDayNumber(): PropertyDecorator {
   );
 }
 
-export function DailyRewardCoins(): PropertyDecorator {
+export function DailyRewardCoins(required = false): PropertyDecorator {
   return applyDecorators(
-    ApiPropertyOptional({
-      description: 'Награда в монетах',
-      example: 50,
-      type: 'integer',
-      minimum: DAILY_REWARD_CONFIG.REWARD_COINS_MIN,
-      maximum: DAILY_REWARD_CONFIG.REWARD_COINS_MAX,
-    }),
-    IsOptional(),
+    required
+      ? ApiProperty({
+          description: 'Награда в монетах',
+          example: 50,
+          type: 'integer',
+          minimum: DAILY_REWARD_CONFIG.REWARD_COINS_MIN,
+          maximum: DAILY_REWARD_CONFIG.REWARD_COINS_MAX,
+        })
+      : ApiPropertyOptional({
+          description: 'Награда в монетах',
+          example: 50,
+          type: 'integer',
+          minimum: DAILY_REWARD_CONFIG.REWARD_COINS_MIN,
+          maximum: DAILY_REWARD_CONFIG.REWARD_COINS_MAX,
+        }),
+    ...(required ? [] : [IsOptional()]),
     IsInt({ message: DAILY_REWARD_MESSAGES.REWARD_COINS_VALIDATION.TYPE }),
     Min(DAILY_REWARD_CONFIG.REWARD_COINS_MIN, {
       message: DAILY_REWARD_MESSAGES.REWARD_COINS_VALIDATION.MIN,

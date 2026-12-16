@@ -43,6 +43,14 @@ export const FEEDBACK_STATUS_OPTIONS = FEEDBACK_STATUSES.map(
 export const getFeedbackStatusLabel = (status: FeedbackStatus): string =>
   FEEDBACK_STATUS_LABELS[status];
 
+export const CLOSED_FEEDBACK_STATUSES: readonly FeedbackStatus[] = [
+  'RESOLVED',
+  'REJECTED',
+];
+
+export const isFeedbackClosed = (status: FeedbackStatus): boolean =>
+  CLOSED_FEEDBACK_STATUSES.includes(status);
+
 export interface FeedbackAuthorEntity {
   id: string;
   nickname: string;
@@ -52,11 +60,14 @@ export interface FeedbackEntity {
   id: string;
   userId: string | null;
   user: FeedbackAuthorEntity | null;
+  contact: string | null;
   category: FeedbackCategory;
   categoryLabel: string;
   message: string;
   status: FeedbackStatus;
   statusLabel: string;
+  assignedAdminId: string | null;
+  assignedAdmin: FeedbackAuthorEntity | null;
   adminComment: string | null;
   createdAt: Date;
   updatedAt: Date;
@@ -65,16 +76,20 @@ export interface FeedbackEntity {
 export interface CreateFeedbackInput {
   category: FeedbackCategory;
   message: string;
+  contact?: string | null;
 }
 
 export interface UpdateFeedbackAdminInput {
   status?: FeedbackStatus;
   adminComment?: string | null;
+  assignedAdminId?: string | null;
 }
 
 export interface FeedbackQueryInput extends PaginationInput {
   category?: FeedbackCategory;
   status?: FeedbackStatus;
+  assignedAdminId?: string;
+  unassigned?: boolean;
 }
 
 export interface PaginatedFeedbackOutput {
@@ -84,10 +99,15 @@ export interface PaginatedFeedbackOutput {
 
 export interface FeedbackServiceContract {
   create(userId: string, input: CreateFeedbackInput): Promise<FeedbackEntity>;
+  getMyFeedback(
+    userId: string,
+    query: FeedbackQueryInput,
+  ): Promise<PaginatedFeedbackOutput>;
   getFeedback(query: FeedbackQueryInput): Promise<PaginatedFeedbackOutput>;
   getFeedbackById(feedbackId: string): Promise<FeedbackEntity>;
   updateFeedback(
     feedbackId: string,
+    adminId: string,
     input: UpdateFeedbackAdminInput,
   ): Promise<FeedbackEntity>;
   deleteFeedback(feedbackId: string): Promise<void>;

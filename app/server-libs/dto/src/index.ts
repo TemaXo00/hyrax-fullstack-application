@@ -18,6 +18,7 @@ export * from './lib/player/login-streak-response.dto';
 export * from './lib/achievement/achievement.dto';
 export * from './lib/achievement/achievement-response.dto';
 export * from './lib/daily-reward/daily-reward-response.dto';
+export * from './lib/daily-reward/create-daily-reward-admin.dto';
 
 export * from './lib/pet/rename-pet.dto';
 export * from './lib/pet/feed-pet.dto';
@@ -45,3 +46,7 @@ export * from './lib/file/upload-file.dto';
 
 export * from './lib/feedback/feedback.dto';
 export * from './lib/feedback/feedback-response.dto';
+
+export * from './lib/notification/notification.dto';
+export * from './lib/payment/payment.dto';
+export * from './lib/payment/payment-response.dto';

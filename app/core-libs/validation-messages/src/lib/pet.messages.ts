@@ -6,6 +6,9 @@ export const PET_MESSAGES = {
   STATISTICS_NOT_FOUND: 'Статистика игрока не найдена',
   WALK_COOLDOWN: (seconds: number): string =>
     `Питомец ещё отдыхает после выгула. Попробуйте через ${seconds} сек.`,
+  PET_HUNGRY: 'Питомец голоден. Сначала покормите его.',
+  PET_SAD:
+    'У питомца нет настроения. Погладьте его или покормите, чтобы приободрить.',
   INVALID_PET_ID: 'Некорректный идентификатор питомца',
   STORED_FOOD_NOT_FOUND: 'В инвентаре нет выбранной еды',
   NAME_VALIDATION: {

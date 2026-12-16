@@ -32,7 +32,11 @@ model User {
   adminLogs        AdminLog[] @relation("AdminLogs")
   adminLogsTargets AdminLog[] @relation("AdminLogsTargets")
 
-  feedbacks Feedback[]
+  feedbacks         Feedback[] @relation("FeedbackAuthor")
+  assignedFeedbacks Feedback[] @relation("FeedbackAssignedAdmin")
+
+  notifications Notification[]
+  payments      PaymentPurchase[]
 
   lastLoginAt DateTime @default(now()) @map("last_login_at")
   createdAt   DateTime @default(now()) @map("created_at")
@@ -173,8 +177,10 @@ model Cosmetic {
   slot   CosmeticSlots
   rarity CosmeticRarity
 
-  inventories  CosmeticInventory[]
-  dailyRewards DailyRewardConfig[] @relation("DailyRewardItem")
+  inventories      CosmeticInventory[]
+  dailyRewards     DailyRewardConfig[] @relation("DailyRewardItem")
+  paymentOffers    PaymentOffer[]      @relation("PaymentOfferRewardItem")
+  paymentPurchases PaymentPurchase[]   @relation("PaymentPurchaseRewardItem")
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -353,13 +359,19 @@ model Feedback {
   id String @id @default(uuid(7))
 
   userId String? @map("user_id")
-  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  user   User?   @relation("FeedbackAuthor", fields: [userId], references: [id], onDelete: SetNull)
+
+  contact String? @db.VarChar(150)
 
   category FeedbackCategories @default(OTHER)
   message  String             @db.Text
 
-  status       FeedbackStatuses @default(NEW)
-  adminComment String?          @map("admin_comment") @db.Text
+  status FeedbackStatuses @default(NEW)
+
+  assignedAdminId String? @map("assigned_admin_id")
+  assignedAdmin   User?   @relation("FeedbackAssignedAdmin", fields: [assignedAdminId], references: [id], onDelete: SetNull)
+
+  adminComment String? @map("admin_comment") @db.Text
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -367,8 +379,88 @@ model Feedback {
   @@index([userId])
   @@index([status])
   @@index([category])
+  @@index([assignedAdminId])
   @@index([createdAt])
   @@map("feedback")
+}
+
+model Notification {
+  id String @id @default(uuid(7))
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type    NotificationTypes @default(SYSTEM)
+  title   String            @db.VarChar(150)
+  message String            @db.Text
+  link    String?           @db.VarChar(255)
+  isRead  Boolean           @default(false) @map("is_read")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId, isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model PaymentOffer {
+  id String @id @default(uuid(7))
+
+  type PaymentOfferTypes
+
+  name        String  @db.VarChar(70)
+  description String? @db.Text
+
+  imageId String? @map("image_id")
+  image   File?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+
+  priceCents Int? @map("price_cents")
+  priceCoins Int? @map("price_coins")
+
+  rewardCoins  Int       @default(0) @map("reward_coins")
+  rewardItemId String?   @map("reward_item_id")
+  rewardItem   Cosmetic? @relation("PaymentOfferRewardItem", fields: [rewardItemId], references: [id], onDelete: SetNull)
+
+  isActive  Boolean @default(true) @map("is_active")
+  sortOrder Int     @default(0) @map("sort_order")
+
+  purchases PaymentPurchase[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([imageId])
+  @@index([type])
+  @@index([isActive, sortOrder])
+  @@index([rewardItemId])
+  @@map("payment_offers")
+}
+
+model PaymentPurchase {
+  id String @id @default(uuid(7))
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  offerId String?       @map("offer_id")
+  offer   PaymentOffer? @relation(fields: [offerId], references: [id], onDelete: SetNull)
+
+  offerName String            @map("offer_name") @db.VarChar(70)
+  offerType PaymentOfferTypes @map("offer_type")
+
+  spentCents Int? @map("spent_cents")
+  spentCoins Int? @map("spent_coins")
+
+  rewardCoins  Int       @default(0) @map("reward_coins")
+  rewardItemId String?   @map("reward_item_id")
+  rewardItem   Cosmetic? @relation("PaymentPurchaseRewardItem", fields: [rewardItemId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([offerId])
+  @@index([createdAt])
+  @@map("payment_purchases")
 }
 
 model File {
@@ -381,10 +473,11 @@ model File {
   size         Int
   originalName String?       @map("original_name") @db.VarChar(255)
 
-  foods        Food[]
-  cosmetics    Cosmetic[]
-  upgrades     Upgrade[]
-  achievements Achievment[]
+  foods         Food[]
+  cosmetics     Cosmetic[]
+  upgrades      Upgrade[]
+  achievements  Achievment[]
+  paymentOffers PaymentOffer[]
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -440,4 +533,17 @@ enum FeedbackStatuses {
   IN_PROGRESS
   RESOLVED
   REJECTED
+}
+
+enum NotificationTypes {
+  SYSTEM
+  FEEDBACK
+  PAYMENT
+  REWARD
+}
+
+enum PaymentOfferTypes {
+  COIN_PACK
+  LOOT_BOX
+  COIN_PURCHASE
 }

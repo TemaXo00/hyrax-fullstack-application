@@ -35,6 +35,14 @@ export class FeedbackResponseDto implements FeedbackEntity {
   user: FeedbackAuthorResponseDto | null;
 
   @ApiProperty({
+    description: 'Контакт для связи',
+    example: 'player@example.com',
+    nullable: true,
+    required: false,
+  })
+  contact: string | null;
+
+  @ApiProperty({
     description: 'Категория обращения',
     enum: FEEDBACK_CATEGORIES,
     example: 'IDEA',
@@ -59,6 +67,21 @@ export class FeedbackResponseDto implements FeedbackEntity {
 
   @ApiProperty({ description: 'Русская подпись статуса', example: 'Новое' })
   statusLabel: string;
+
+  @ApiProperty({
+    description: 'Идентификатор назначенного администратора',
+    nullable: true,
+    required: false,
+  })
+  assignedAdminId: string | null;
+
+  @ApiProperty({
+    description: 'Назначенный администратор',
+    type: FeedbackAuthorResponseDto,
+    nullable: true,
+    required: false,
+  })
+  assignedAdmin: FeedbackAuthorResponseDto | null;
 
   @ApiProperty({
     description: 'Комментарий администратора',

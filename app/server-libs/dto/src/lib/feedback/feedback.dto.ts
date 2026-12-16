@@ -1,10 +1,14 @@
 import {
   FeedbackAdminCommentField,
+  FeedbackAssignedAdminField,
+  FeedbackAssignedAdminFilterField,
   FeedbackCategoryField,
   FeedbackCategoryFilterField,
+  FeedbackContactField,
   FeedbackMessageField,
   FeedbackStatusField,
   FeedbackStatusFilterField,
+  FeedbackUnassignedFilterField,
 } from '../decorators/feedback/feedback.decorators';
 import { PaginationDto } from '../shared/pagination.dto';
 
@@ -22,6 +26,9 @@ export class CreateFeedbackDto implements CreateFeedbackInput {
 
   @FeedbackMessageField()
   message: string;
+
+  @FeedbackContactField()
+  contact?: string | null;
 }
 
 export class UpdateFeedbackAdminDto implements UpdateFeedbackAdminInput {
@@ -30,6 +37,9 @@ export class UpdateFeedbackAdminDto implements UpdateFeedbackAdminInput {
 
   @FeedbackAdminCommentField()
   adminComment?: string | null;
+
+  @FeedbackAssignedAdminField()
+  assignedAdminId?: string | null;
 }
 
 export class FeedbackQueryDto
@@ -41,4 +51,10 @@ export class FeedbackQueryDto
 
   @FeedbackStatusFilterField()
   status?: FeedbackStatus;
+
+  @FeedbackAssignedAdminFilterField()
+  assignedAdminId?: string;
+
+  @FeedbackUnassignedFilterField()
+  unassigned?: boolean;
 }

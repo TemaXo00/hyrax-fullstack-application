@@ -5,6 +5,7 @@ export const DAILY_REWARD_MESSAGES = {
   CONFIG_NOT_FOUND: 'Конфигурация ежедневной награды не найдена',
   REWARD_ITEM_NOT_FOUND: 'Косметика для награды не найдена',
   PLAYER_NOT_FOUND: 'Игрок не найден',
+  ALREADY_CONFIGURED: 'Награда за этот день уже настроена',
   DAY_VALIDATION: {
     TYPE: 'Номер дня должен быть числом',
     MIN: `Минимальный номер дня — ${DAILY_REWARD_CONFIG.DAY_MIN}`,
