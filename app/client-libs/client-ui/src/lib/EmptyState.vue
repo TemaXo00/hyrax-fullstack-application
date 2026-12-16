@@ -5,7 +5,17 @@ withDefaults(
   defineProps<{
     title: string;
     description?: string;
-    icon?: 'paw' | 'bag' | 'trophy' | 'star' | 'bowl' | 'message';
+    icon?:
+      | 'coin'
+      | 'paw'
+      | 'bag'
+      | 'trophy'
+      | 'star'
+      | 'bowl'
+      | 'message'
+      | 'bell'
+      | 'clock'
+      | 'settings';
   }>(),
   { icon: 'paw' },
 );

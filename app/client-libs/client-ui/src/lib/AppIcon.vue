@@ -25,7 +25,8 @@ withDefaults(
       | 'plus'
       | 'sun'
       | 'moon'
-      | 'message';
+      | 'message'
+      | 'bell';
     size?: number;
     strokeWidth?: number;
   }>(),
@@ -171,6 +172,12 @@ withDefaults(
       <path d="M4.5 5.5h15v10h-8l-4 3v-3h-3v-10Z" />
       <path d="M8 9.5h8" />
       <path d="M8 12.5h5" />
+    </template>
+    <template v-else-if="name === 'bell'">
+      <path
+        d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5H5S6.5 14 6.5 10Z"
+      />
+      <path d="M10 18.5a2.2 2.2 0 0 0 4 0" />
     </template>
   </svg>
 </template>
