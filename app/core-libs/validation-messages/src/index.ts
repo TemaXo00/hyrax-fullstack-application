@@ -12,3 +12,4 @@ export * from './lib/throttle.messages.js';
 export * from './lib/upgrade.messages.js';
 export * from './lib/file.messages.js';
 export * from './lib/feedback.messages.js';
+export * from './lib/payment.messages.js';

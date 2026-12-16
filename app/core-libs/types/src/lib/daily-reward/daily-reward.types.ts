@@ -31,6 +31,12 @@ export interface DailyRewardClaimEntity {
   totalCoinsEarned: string;
 }
 
+export interface CreateDailyRewardAdminInput {
+  dayNumber: number;
+  rewardCoins: number;
+  rewardItemId?: string | null;
+}
+
 export interface UpdateDailyRewardAdminInput {
   rewardCoins?: number;
   rewardItemId?: string | null;

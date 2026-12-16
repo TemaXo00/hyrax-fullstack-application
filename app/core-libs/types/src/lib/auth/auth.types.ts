@@ -29,10 +29,30 @@ export const ADMIN_LOG_ACTIONS = {
   USER_UNBLOCKED: 'USER_UNBLOCKED',
   USER_SESSIONS_REVOKED: 'USER_SESSIONS_REVOKED',
   USER_ROLE_CHANGED: 'USER_ROLE_CHANGED',
+  FEEDBACK_UPDATED: 'FEEDBACK_UPDATED',
+  PAYMENT_OFFER_CREATED: 'PAYMENT_OFFER_CREATED',
+  PAYMENT_OFFER_UPDATED: 'PAYMENT_OFFER_UPDATED',
+  PAYMENT_OFFER_DELETED: 'PAYMENT_OFFER_DELETED',
+  DAILY_REWARD_UPDATED: 'DAILY_REWARD_UPDATED',
 } as const;
 
 export type AdminLogAction =
   (typeof ADMIN_LOG_ACTIONS)[keyof typeof ADMIN_LOG_ACTIONS];
+
+export const ADMIN_LOG_ACTION_LABELS: Record<AdminLogAction, string> = {
+  USER_BLOCKED: 'Блокировка пользователя',
+  USER_UNBLOCKED: 'Разблокировка пользователя',
+  USER_SESSIONS_REVOKED: 'Отзыв сессий',
+  USER_ROLE_CHANGED: 'Смена роли',
+  FEEDBACK_UPDATED: 'Обработка обращения',
+  PAYMENT_OFFER_CREATED: 'Создание платёжного предложения',
+  PAYMENT_OFFER_UPDATED: 'Изменение платёжного предложения',
+  PAYMENT_OFFER_DELETED: 'Удаление платёжного предложения',
+  DAILY_REWARD_UPDATED: 'Изменение ежедневной награды',
+};
+
+export const getAdminLogActionLabel = (action: string): string =>
+  ADMIN_LOG_ACTION_LABELS[action as AdminLogAction] ?? action;
 
 export interface AuthTokens {
   accessToken: string;

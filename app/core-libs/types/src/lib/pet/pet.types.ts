@@ -16,6 +16,28 @@ export const PET_MOOD_STATUS_LABELS: Record<PetMoodStatus, string> = {
 export const getPetMoodStatusLabel = (status: PetMoodStatus): string =>
   PET_MOOD_STATUS_LABELS[status];
 
+export const PET_CARE_LIMITS = {
+  HUNGER_MIN: 20,
+  MOOD_MIN: 30,
+} as const;
+
+export type PetCareBlockReason = 'HUNGRY' | 'SAD' | null;
+
+export const getPetCareBlockReason = (
+  hunger: number,
+  mood: number,
+): PetCareBlockReason => {
+  if (hunger <= PET_CARE_LIMITS.HUNGER_MIN) {
+    return 'HUNGRY';
+  }
+
+  if (mood <= PET_CARE_LIMITS.MOOD_MIN) {
+    return 'SAD';
+  }
+
+  return null;
+};
+
 export const getPetMoodStatus = (
   mood: number,
   happyThreshold: number,

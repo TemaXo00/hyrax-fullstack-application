@@ -19,4 +19,14 @@ export const FEEDBACK_MESSAGES = {
     TYPE: 'Комментарий администратора должен быть строкой',
     MAX: `Комментарий администратора должен содержать не более ${FEEDBACK_CONFIG.ADMIN_COMMENT_MAX_LENGTH} символов`,
   },
+  CONTACT_VALIDATION: {
+    TYPE: 'Контакт должен быть строкой',
+    MAX: `Контакт должен содержать не более ${FEEDBACK_CONFIG.CONTACT_MAX_LENGTH} символов`,
+  },
+  ASSIGNED_ADMIN_VALIDATION: {
+    TYPE: 'Идентификатор администратора должен быть строкой',
+  },
+  CLOSED: 'Закрытое обращение нельзя изменять',
+  ASSIGNED_TO_OTHER: 'Обращение назначено на другого администратора',
+  ASSIGNEE_NOT_FOUND: 'Администратор для назначения не найден',
 } as const;

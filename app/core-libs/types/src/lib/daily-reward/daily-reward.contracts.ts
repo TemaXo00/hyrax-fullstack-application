@@ -1,4 +1,5 @@
 import type {
+  CreateDailyRewardAdminInput,
   DailyRewardClaimEntity,
   DailyRewardEntity,
   DailyRewardStateEntity,
@@ -12,8 +13,14 @@ export interface DailyRewardServiceContract {
 
 export interface DailyRewardAdminServiceContract {
   getRewards(): Promise<DailyRewardEntity[]>;
+  createReward(
+    adminId: string,
+    input: CreateDailyRewardAdminInput,
+  ): Promise<DailyRewardEntity>;
   updateReward(
+    adminId: string,
     dayNumber: number,
     input: UpdateDailyRewardAdminInput,
   ): Promise<DailyRewardEntity>;
+  deleteReward(adminId: string, dayNumber: number): Promise<void>;
 }

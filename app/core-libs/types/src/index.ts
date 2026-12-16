@@ -30,3 +30,7 @@ export * from './lib/file/file.types.js';
 export * from './lib/file/file.routes.js';
 export * from './lib/feedback/feedback.types.js';
 export * from './lib/feedback/feedback.routes.js';
+export * from './lib/notification/notification.types.js';
+export * from './lib/notification/notification.routes.js';
+export * from './lib/payment/payment.types.js';
+export * from './lib/payment/payment.routes.js';
