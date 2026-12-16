@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useAuthStore } from '@org/api-client';
+import { useAuthStore, useNotificationStore } from '@org/api-client';
 import { usePetGame } from '@org/client-composables';
 import { AppIcon, CoinPill, ThemeToggle } from '@org/client-ui';
 import { storeToRefs } from 'pinia';
@@ -9,6 +9,9 @@ import { RouterLink, RouterView } from 'vue-router';
 const auth = useAuthStore();
 const { nickname, isAdmin } = storeToRefs(auth);
 const { pet, coins, speciesMeta, loadState } = usePetGame();
+
+const notificationStore = useNotificationStore();
+const { unreadCount, hasUnread } = storeToRefs(notificationStore);
 
 const navItems = [
   { to: '/', label: 'Главная', icon: 'home' as const },
@@ -22,6 +25,8 @@ onMounted(() => {
   if (!pet.value) {
     void loadState();
   }
+
+  void notificationStore.refreshCount();
 });
 </script>
 
@@ -57,6 +62,20 @@ onMounted(() => {
         </nav>
 
         <div class="ml-auto flex items-center gap-2">
+          <RouterLink
+            to="/notifications"
+            aria-label="Уведомления"
+            title="Уведомления"
+            class="relative grid size-9 place-items-center rounded-full border border-ink/15 bg-paper/80 text-ink/70 transition hover:bg-paper hover:text-ink"
+          >
+            <AppIcon name="bell" :size="17" />
+            <span
+              v-if="hasUnread"
+              class="absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-clay px-1 text-[9px] font-bold text-paper"
+            >
+              {{ unreadCount > 9 ? '9+' : unreadCount }}
+            </span>
+          </RouterLink>
           <RouterLink
             to="/feedback"
             aria-label="Обратная связь"
