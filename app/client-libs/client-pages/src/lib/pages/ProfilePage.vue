@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useAuthStore } from '@org/api-client';
+import { useAuthStore, useSessionStore } from '@org/api-client';
 import { usePetGame, useSession } from '@org/client-composables';
-import { formatNumber } from '@org/client-core';
+import { formatDateTime, formatNumber } from '@org/client-core';
 import { SpeciesSwitch } from '@org/client-pet';
 import {
   AppButton,
@@ -11,7 +11,7 @@ import {
   PageTitle,
 } from '@org/client-ui';
 import { storeToRefs } from 'pinia';
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 import { RouterLink } from 'vue-router';
 
 const auth = useAuthStore();
@@ -19,6 +19,29 @@ const { user } = storeToRefs(auth);
 const { logout } = useSession();
 const { pet, level, coins, species, speciesMeta, setSpecies, foodInventory } =
   usePetGame();
+
+const sessionStore = useSessionStore();
+const {
+  sessions,
+  loading: sessionsLoading,
+  saving: sessionsSaving,
+} = storeToRefs(sessionStore);
+
+const otherSessions = computed(() =>
+  sessions.value.filter((session) => !session.isCurrent),
+);
+
+onMounted(() => {
+  void sessionStore.load();
+});
+
+async function terminateSession(sessionId: string): Promise<void> {
+  await sessionStore.revoke(sessionId);
+}
+
+async function terminateOthers(): Promise<void> {
+  await sessionStore.revokeOthers();
+}
 
 const stats = computed(() => [
   {
@@ -174,6 +197,66 @@ const nickname = computed(() => user.value?.nickname ?? 'Игрок');
               </p>
             </div>
           </div>
+        </AppCard>
+
+        <AppCard>
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">
+              Активные сессии
+            </p>
+            <AppButton
+              v-if="otherSessions.length > 0"
+              variant="soft"
+              size="sm"
+              :loading="sessionsSaving"
+              @click="terminateOthers"
+            >
+              Завершить остальные
+            </AppButton>
+          </div>
+
+          <p v-if="sessionsLoading" class="mt-3 text-xs text-muted">
+            Загружаем сессии…
+          </p>
+          <p v-else-if="sessions.length === 0" class="mt-3 text-xs text-muted">
+            Активных сессий нет.
+          </p>
+          <ul v-else class="mt-3 space-y-2">
+            <li
+              v-for="session in sessions"
+              :key="session.id"
+              class="rounded-2xl border border-ink/10 bg-cream/60 px-3 py-2.5"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="truncate text-xs font-bold text-ink">
+                    {{ session.localName || 'Устройство' }}
+                    <span
+                      v-if="session.isCurrent"
+                      class="ml-1 rounded-full bg-moss/20 px-1.5 py-0.5 text-[9px] font-bold uppercase text-moss-dark"
+                    >
+                      текущая
+                    </span>
+                  </p>
+                  <p class="mt-0.5 truncate text-[10px] text-muted">
+                    {{ session.ip }} · {{ session.userAgent }}
+                  </p>
+                  <p class="mt-0.5 text-[10px] text-muted">
+                    Вход: {{ formatDateTime(session.createdAt) }}
+                  </p>
+                </div>
+                <AppButton
+                  v-if="!session.isCurrent"
+                  variant="danger"
+                  size="sm"
+                  :loading="sessionsSaving"
+                  @click="terminateSession(session.id)"
+                >
+                  Завершить
+                </AppButton>
+              </div>
+            </li>
+          </ul>
         </AppCard>
 
         <RouterLink to="/feedback" class="block">

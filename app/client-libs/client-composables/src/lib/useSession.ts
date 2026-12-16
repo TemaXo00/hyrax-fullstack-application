@@ -3,7 +3,10 @@ import {
   useAuthStore,
   useDailyRewardStore,
   useLeaderboardStore,
+  useNotificationStore,
+  usePaymentStore,
   usePetStore,
+  useSessionStore,
   useShopStore,
   useUiStore,
 } from '@org/api-client';
@@ -27,6 +30,9 @@ export function useSession(): UseSession {
     useAchievementsStore().reset();
     useDailyRewardStore().reset();
     useLeaderboardStore().reset();
+    useNotificationStore().reset();
+    useSessionStore().reset();
+    usePaymentStore().reset();
     useUiStore().clear();
   }
 
