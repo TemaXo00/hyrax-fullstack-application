@@ -1,4 +1,8 @@
-import { useAuthStore, useUiStore } from '@org/api-client';
+import {
+  useAuthStore,
+  useNotificationStore,
+  useUiStore,
+} from '@org/api-client';
 import { RouterLinkStub, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -126,6 +130,18 @@ describe('AppShell', () => {
 
     expect(game().loadState).toHaveBeenCalledTimes(1);
   });
+
+  it('links to notifications and shows the unread badge', () => {
+    useNotificationStore().unreadCount = 3;
+
+    const wrapper = mountShell();
+    const targets = wrapper
+      .findAllComponents(RouterLinkStub)
+      .map((link) => link.props('to'));
+
+    expect(targets).toContain('/notifications');
+    expect(wrapper.get('a[aria-label="Уведомления"]').text()).toContain('3');
+  });
 });
 
 describe('AdminLayout', () => {
@@ -148,9 +164,12 @@ describe('AdminLayout', () => {
         '/admin',
         '/admin/achievements',
         '/admin/shop',
+        '/admin/payments',
         '/admin/daily-rewards',
         '/admin/pets',
         '/admin/users',
+        '/admin/feedback',
+        '/admin/logs',
       ]),
     );
 
@@ -158,9 +177,12 @@ describe('AdminLayout', () => {
       'Статистика',
       'Достижения',
       'Магазин',
+      'Платежи',
       'Награды',
       'Питомцы',
       'Пользователи',
+      'Обращения',
+      'Журнал',
     ]) {
       expect(wrapper.text()).toContain(label);
     }

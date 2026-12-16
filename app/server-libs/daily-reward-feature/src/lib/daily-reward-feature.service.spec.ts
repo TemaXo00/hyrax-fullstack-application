@@ -50,12 +50,15 @@ interface DailyRewardSetup {
     dailyRewardConfig: {
       findMany: jest.Mock;
       findUnique: jest.Mock;
+      create: jest.Mock;
       update: jest.Mock;
+      delete: jest.Mock;
     };
     user: { findUnique: jest.Mock };
     cosmeticInventory: { findUnique: jest.Mock; create: jest.Mock };
     cosmetic: { findUnique: jest.Mock };
     playerStatistic: { update: jest.Mock };
+    adminLog: { create: jest.Mock };
     $transaction: jest.Mock;
   };
   tx: {
@@ -96,7 +99,9 @@ function setup(): DailyRewardSetup {
     dailyRewardConfig: {
       findMany: jest.fn(),
       findUnique: jest.fn(),
+      create: jest.fn(),
       update: jest.fn(),
+      delete: jest.fn(),
     },
     user: {
       findUnique: jest.fn(),
@@ -110,6 +115,9 @@ function setup(): DailyRewardSetup {
     },
     playerStatistic: {
       update: jest.fn(),
+    },
+    adminLog: {
+      create: jest.fn(),
     },
     $transaction: jest.fn(async (callback: (client: typeof tx) => unknown) =>
       callback(tx),
@@ -308,7 +316,7 @@ describe('DailyRewardAdminService', () => {
       }),
     );
 
-    const result = await adminService.updateReward(1, {
+    const result = await adminService.updateReward('admin-1', 1, {
       rewardCoins: 500,
       rewardItemId: 'cosmetic-1',
     });
@@ -331,9 +339,61 @@ describe('DailyRewardAdminService', () => {
     db.dailyRewardConfig.findUnique.mockResolvedValue(null);
 
     await expect(
-      adminService.updateReward(1, { rewardCoins: 100 }),
+      adminService.updateReward('admin-1', 1, { rewardCoins: 100 }),
     ).rejects.toThrow(
       new NotFoundException(DAILY_REWARD_MESSAGES.CONFIG_NOT_FOUND),
     );
+  });
+
+  it('creates a reward day and logs the administrator', async () => {
+    const { adminService, db } = setup();
+
+    db.dailyRewardConfig.findUnique.mockResolvedValue(null);
+    db.dailyRewardConfig.create.mockResolvedValue(
+      buildReward({ dayNumber: 2 }),
+    );
+
+    const result = await adminService.createReward('admin-1', {
+      dayNumber: 2,
+      rewardCoins: 50,
+    });
+
+    expect(db.dailyRewardConfig.create).toHaveBeenCalledWith({
+      data: { dayNumber: 2, rewardCoins: 50, rewardItemId: null },
+      include: { rewardItem: true },
+    });
+    expect(db.adminLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        adminId: 'admin-1',
+        details: { dayNumber: 2 },
+      }),
+    });
+    expect(result.dayNumber).toBe(2);
+  });
+
+  it('rejects a duplicate reward day', async () => {
+    const { adminService, db } = setup();
+
+    db.dailyRewardConfig.findUnique.mockResolvedValue({ id: 'reward-1' });
+
+    await expect(
+      adminService.createReward('admin-1', { dayNumber: 1, rewardCoins: 50 }),
+    ).rejects.toThrow(
+      new ConflictException(DAILY_REWARD_MESSAGES.ALREADY_CONFIGURED),
+    );
+  });
+
+  it('deletes a reward day and logs the administrator', async () => {
+    const { adminService, db } = setup();
+
+    db.dailyRewardConfig.findUnique.mockResolvedValue({ id: 'reward-1' });
+    db.dailyRewardConfig.delete.mockResolvedValue(buildReward());
+
+    await adminService.deleteReward('admin-1', 1);
+
+    expect(db.dailyRewardConfig.delete).toHaveBeenCalledWith({
+      where: { dayNumber: 1 },
+    });
+    expect(db.adminLog.create).toHaveBeenCalledTimes(1);
   });
 });

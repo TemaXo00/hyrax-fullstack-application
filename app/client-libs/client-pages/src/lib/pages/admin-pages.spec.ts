@@ -44,7 +44,9 @@ vi.mock('@org/api-client', async () => {
     saving: ref(false),
     load: vi.fn(),
     loadCosmetics: vi.fn(),
+    create: vi.fn(),
     update: vi.fn(),
+    remove: vi.fn(),
     reset: vi.fn(),
   };
 
@@ -119,7 +121,9 @@ interface DailyMock {
   saving: { value: boolean };
   load: ReturnType<typeof vi.fn>;
   loadCosmetics: ReturnType<typeof vi.fn>;
+  create: ReturnType<typeof vi.fn>;
   update: ReturnType<typeof vi.fn>;
+  remove: ReturnType<typeof vi.fn>;
 }
 
 interface PetsMock {
@@ -432,6 +436,72 @@ describe('AdminDailyRewardsPage', () => {
 
     expect(dailyStore().update).not.toHaveBeenCalled();
     expect(wrapper.text()).toContain('неотрицательным');
+  });
+
+  it('creates a new reward day from the dialog', async () => {
+    const wrapper = mountPage();
+    const store = dailyStore();
+
+    store.create.mockResolvedValue(true);
+
+    await wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Создать')
+      ?.trigger('click');
+
+    const form = wrapper.get('form');
+    const numbers = form.findAll('input[type="number"]');
+
+    await numbers[0]?.setValue('2');
+    await numbers[1]?.setValue('50');
+    await form.trigger('submit');
+
+    expect(store.create).toHaveBeenCalledWith({
+      dayNumber: 2,
+      rewardCoins: 50,
+      rewardItemId: null,
+    });
+  });
+
+  it('deletes a reward day after confirmation', async () => {
+    dailyStore().rewards.value = [rewardItem];
+
+    const wrapper = mountPage();
+    const store = dailyStore();
+
+    store.remove.mockResolvedValue(true);
+
+    await wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Удалить')
+      ?.trigger('click');
+
+    const confirm = wrapper
+      .findAll('button')
+      .filter((button) => button.text() === 'Удалить')
+      .at(-1);
+
+    await confirm?.trigger('click');
+
+    expect(store.remove).toHaveBeenCalledWith(3);
+  });
+
+  it('validates the day number when creating', async () => {
+    const wrapper = mountPage();
+
+    await wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Создать')
+      ?.trigger('click');
+
+    const form = wrapper.get('form');
+    const numbers = form.findAll('input[type="number"]');
+
+    await numbers[0]?.setValue('9');
+    await form.trigger('submit');
+
+    expect(dailyStore().create).not.toHaveBeenCalled();
+    expect(wrapper.text()).toContain('от 1 до 7');
   });
 });
 

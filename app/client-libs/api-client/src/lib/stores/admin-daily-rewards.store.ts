@@ -2,6 +2,8 @@ import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
 import {
+  createAdminDailyReward,
+  deleteAdminDailyReward,
   getAdminDailyRewards,
   updateAdminDailyReward,
 } from '../admin-daily-rewards.api';
@@ -11,7 +13,10 @@ import { useUiStore } from './ui.store';
 
 import type { AdminDailyReward } from '../admin-daily-rewards.api';
 import type { AdminCosmetic } from '../admin-shop.api';
-import type { UpdateDailyRewardAdminInput } from '@org/types';
+import type {
+  CreateDailyRewardAdminInput,
+  UpdateDailyRewardAdminInput,
+} from '@org/types';
 
 const OPTIONS_LIMIT = 100;
 
@@ -48,6 +53,26 @@ export const useAdminDailyRewardsStore = defineStore(
       }
     }
 
+    async function create(
+      input: CreateDailyRewardAdminInput,
+    ): Promise<boolean> {
+      saving.value = true;
+
+      try {
+        await createAdminDailyReward(input);
+        useUiStore().notify('Награда за день создана.');
+        await load();
+
+        return true;
+      } catch (error) {
+        useUiStore().fail(getApiErrorMessage(error));
+
+        return false;
+      } finally {
+        saving.value = false;
+      }
+    }
+
     async function update(
       dayNumber: number,
       input: UpdateDailyRewardAdminInput,
@@ -74,6 +99,24 @@ export const useAdminDailyRewardsStore = defineStore(
       cosmetics.value = [];
     }
 
+    async function remove(dayNumber: number): Promise<boolean> {
+      saving.value = true;
+
+      try {
+        await deleteAdminDailyReward(dayNumber);
+        useUiStore().notify(`Награда за день ${dayNumber} удалена.`);
+        await load();
+
+        return true;
+      } catch (error) {
+        useUiStore().fail(getApiErrorMessage(error));
+
+        return false;
+      } finally {
+        saving.value = false;
+      }
+    }
+
     return {
       rewards,
       cosmetics,
@@ -81,7 +124,9 @@ export const useAdminDailyRewardsStore = defineStore(
       saving,
       load,
       loadCosmetics,
+      create,
       update,
+      remove,
       reset,
     };
   },
