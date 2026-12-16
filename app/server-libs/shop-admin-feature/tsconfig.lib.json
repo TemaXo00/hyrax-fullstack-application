@@ -41,6 +41,9 @@
     },
     {
       "path": "../pet-mappers/tsconfig.lib.json"
+    },
+    {
+      "path": "../shop-feature/tsconfig.lib.json"
     }
   ]
 }
