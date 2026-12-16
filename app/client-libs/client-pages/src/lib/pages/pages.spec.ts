@@ -2,7 +2,7 @@ import { useAuthStore, LEADERBOARD_METRICS } from '@org/api-client';
 import { RouterLinkStub, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { defineComponent, h } from 'vue';
+import { defineComponent, h, ref } from 'vue';
 
 import AchievementsPage from './AchievementsPage.vue';
 import GamePage from './GamePage.vue';
@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
   shop: null as null | Record<string, unknown>,
   leaderboard: null as null | Record<string, unknown>,
   session: null as null | Record<string, unknown>,
+  sessionStore: null as null | Record<string, unknown>,
   now: null as null | { value: number },
 }));
 
@@ -38,6 +39,7 @@ vi.mock('@org/client-composables', async () => {
     }),
     clickReward: createRef(2),
     autoIncome: createRef(0),
+    careBlockReason: createRef(null),
     level: createRef(4),
     xp: createRef(60),
     xpToNextLevel: createRef(250),
@@ -109,6 +111,15 @@ vi.mock('@org/client-composables', async () => {
   };
 });
 
+vi.mock('@org/api-client', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@org/api-client')>();
+
+  return {
+    ...actual,
+    useSessionStore: () => mocks.sessionStore,
+  };
+});
+
 function game() {
   return mocks.game as {
     pet: { value: { name: string } | null };
@@ -164,6 +175,15 @@ function leaderboard() {
 
 function session() {
   return mocks.session as { logout: ReturnType<typeof vi.fn> };
+}
+
+function sessionStore() {
+  return mocks.sessionStore as {
+    sessions: { value: unknown[] };
+    load: ReturnType<typeof vi.fn>;
+    revoke: ReturnType<typeof vi.fn>;
+    revokeOthers: ReturnType<typeof vi.fn>;
+  };
 }
 
 const PetStageStub = defineComponent({
@@ -343,6 +363,11 @@ const CosmeticCatalogStub = defineComponent({
   setup: () => () => h('div', { class: 'cosmetic-catalog' }, 'cosmetics'),
 });
 
+const PaymentCatalogStub = defineComponent({
+  name: 'PaymentCatalog',
+  setup: () => () => h('div', { class: 'payment-catalog' }, 'payments'),
+});
+
 const gameStubs = {
   PetStage: PetStageStub,
   PetActions: PetActionsStub,
@@ -361,6 +386,7 @@ const shopStubs = {
   FoodCatalog: FoodCatalogStub,
   UpgradeCatalog: UpgradeCatalogStub,
   CosmeticCatalog: CosmeticCatalogStub,
+  PaymentCatalog: PaymentCatalogStub,
 };
 
 const leaderboardStubs = {
@@ -392,6 +418,38 @@ beforeEach(() => {
   leaderboard().board.value = null;
   leaderboard().metric.value = 'TOTAL_COINS_EARNED';
   leaderboard().loading.value = false;
+
+  mocks.sessionStore = {
+    sessions: ref([
+      {
+        id: 'session-1',
+        localName: 'Ноутбук',
+        ip: '127.0.0.1',
+        userAgent: 'Chrome',
+        isCurrent: true,
+        createdAt: '2026-12-14T10:00:00.000Z',
+        updatedAt: '2026-12-14T10:00:00.000Z',
+        expiresAt: '2026-12-21T10:00:00.000Z',
+      },
+      {
+        id: 'session-2',
+        localName: null,
+        ip: '10.0.0.5',
+        userAgent: 'Safari',
+        isCurrent: false,
+        createdAt: '2026-12-13T10:00:00.000Z',
+        updatedAt: '2026-12-13T10:00:00.000Z',
+        expiresAt: '2026-12-20T10:00:00.000Z',
+      },
+    ]),
+    loading: ref(false),
+    saving: ref(false),
+    load: vi.fn(),
+    revoke: vi.fn().mockResolvedValue(true),
+    revokeOthers: vi.fn().mockResolvedValue(true),
+    rename: vi.fn(),
+    reset: vi.fn(),
+  };
 
   (mocks.now as { value: number }).value = Date.now();
 });
@@ -498,6 +556,19 @@ describe('ShopPage', () => {
     await cosmetics?.trigger('click');
 
     expect(wrapper.find('.cosmetic-catalog').exists()).toBe(true);
+  });
+
+  it('opens the payment offers tab', async () => {
+    const wrapper = mount(ShopPage, { global: { stubs: shopStubs } });
+
+    const payments = wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Наборы');
+
+    await payments?.trigger('click');
+
+    expect(wrapper.find('.payment-catalog').exists()).toBe(true);
+    expect(wrapper.find('.food-catalog').exists()).toBe(false);
   });
 
   it('reloads the pet balance only when it is empty', async () => {
@@ -715,5 +786,35 @@ describe('ProfilePage', () => {
     await logout?.trigger('click');
 
     expect(session().logout).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows active sessions and lets the user terminate them', async () => {
+    const wrapper = mount(ProfilePage, {
+      global: {
+        plugins: [pinia],
+        stubs: { SpeciesSwitch: SpeciesSwitchStub, RouterLink: RouterLinkStub },
+      },
+    });
+
+    expect(sessionStore().load).toHaveBeenCalledTimes(1);
+    expect(wrapper.text()).toContain('Ноутбук');
+    expect(wrapper.text()).toContain('текущая');
+    expect(wrapper.text()).toContain('Safari');
+
+    const terminate = wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Завершить');
+
+    await terminate?.trigger('click');
+
+    expect(sessionStore().revoke).toHaveBeenCalledWith('session-2');
+
+    const terminateOthers = wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Завершить остальные');
+
+    await terminateOthers?.trigger('click');
+
+    expect(sessionStore().revokeOthers).toHaveBeenCalledTimes(1);
   });
 });

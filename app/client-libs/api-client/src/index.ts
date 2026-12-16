@@ -10,6 +10,9 @@ export * from './lib/achievements.api';
 export * from './lib/daily-reward.api';
 export * from './lib/leaderboard.api';
 export * from './lib/feedback.api';
+export * from './lib/session.api';
+export * from './lib/notification.api';
+export * from './lib/payment.api';
 
 export * from './lib/admin-achievements.api';
 export * from './lib/admin-users.api';
@@ -26,6 +29,10 @@ export * from './lib/stores/daily-reward.store';
 export * from './lib/stores/leaderboard.store';
 export * from './lib/stores/ui.store';
 export * from './lib/stores/theme.store';
+export * from './lib/stores/session.store';
+export * from './lib/stores/notification.store';
+export * from './lib/stores/payment.store';
+export * from './lib/stores/admin-payment.store';
 
 export * from './lib/stores/admin-achievements.store';
 export * from './lib/stores/admin-users.store';

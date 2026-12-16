@@ -3,7 +3,10 @@ import {
   useAuthStore,
   useDailyRewardStore,
   useLeaderboardStore,
+  useNotificationStore,
+  usePaymentStore,
   usePetStore,
+  useSessionStore,
   useShopStore,
   useUiStore,
 } from '@org/api-client';
@@ -31,6 +34,9 @@ describe('useSession', () => {
     const achievements = useAchievementsStore();
     const reward = useDailyRewardStore();
     const leaderboard = useLeaderboardStore();
+    const notification = useNotificationStore();
+    const session = useSessionStore();
+    const payment = usePaymentStore();
     const ui = useUiStore();
 
     const resets = [
@@ -39,6 +45,9 @@ describe('useSession', () => {
       vi.spyOn(achievements, 'reset'),
       vi.spyOn(reward, 'reset'),
       vi.spyOn(leaderboard, 'reset'),
+      vi.spyOn(notification, 'reset'),
+      vi.spyOn(session, 'reset'),
+      vi.spyOn(payment, 'reset'),
       vi.spyOn(ui, 'clear'),
     ];
 
