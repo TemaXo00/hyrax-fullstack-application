@@ -8,20 +8,23 @@ import {
   EmptyState,
   PageTitle,
 } from '@org/client-ui';
+import { getAdminLogActionLabel } from '@org/types';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted } from 'vue';
-
-import type { AdminLogAction } from '@org/types';
 
 const statsStore = useAdminStatsStore();
 const { stats, loading } = storeToRefs(statsStore);
 
-const LOG_ACTION_LABELS: Record<AdminLogAction, string> = {
-  USER_BLOCKED: 'Блокировка пользователя',
-  USER_UNBLOCKED: 'Разблокировка пользователя',
-  USER_SESSIONS_REVOKED: 'Отзыв сессий',
-  USER_ROLE_CHANGED: 'Смена роли',
-};
+function formatDetails(details: unknown): string {
+  if (!details || typeof details !== 'object') {
+    return '';
+  }
+
+  return Object.entries(details as Record<string, unknown>)
+    .filter(([, value]) => value !== null && value !== undefined)
+    .map(([key, value]) => `${key}: ${String(value)}`)
+    .join(' · ');
+}
 
 const cards = computed(() => [
   {
@@ -134,7 +137,7 @@ onMounted(reload);
             class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-lilac/50 px-2.5 py-1 text-[10px] font-bold text-ink/75"
           >
             <AppIcon name="settings" :size="12" />
-            {{ LOG_ACTION_LABELS[log.action] }}
+            {{ getAdminLogActionLabel(log.action) }}
           </span>
           <p class="min-w-0 flex-1 text-xs text-ink/80">
             <span class="font-bold text-ink">{{ log.admin.nickname }}</span>
@@ -142,6 +145,12 @@ onMounted(reload);
               →
               <span class="font-semibold">{{ log.targetUser.nickname }}</span>
             </template>
+            <span
+              v-if="formatDetails(log.details)"
+              class="block text-[10px] text-muted"
+            >
+              {{ formatDetails(log.details) }}
+            </span>
           </p>
           <span class="shrink-0 text-[11px] text-muted">
             {{ formatDateTime(log.createdAt) }}
