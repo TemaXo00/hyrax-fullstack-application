@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "customConditions": null,
+    "ignoreDeprecations": "6.0",
+    "target": "es2021",
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "emitDeclarationOnly": false,
+    "noEmitOnError": false,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strictPropertyInitialization": false,
+    "types": ["jest", "node"]
+  },
+  "include": [
+    "**/*.spec.ts",
+    "**/*.e2e-spec.ts",
+    "services/server/e2e/**/*.ts",
+    "services/server/e2e/**/*.mjs"
+  ],
+  "exclude": ["client-libs/**", "services/client/**", "vitest.setup.ts"]
+}

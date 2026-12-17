@@ -1,0 +1,549 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id String @id @default(uuid(7))
+
+  nickname     String @unique @db.VarChar(70)
+  passwordHash String @map("password_hash")
+
+  isBlocked    Boolean   @default(false) @map("is_blocked")
+  blockedUntil DateTime? @map("blocked_until")
+  blockReason  String?   @map("block_reason")
+
+  role Roles @default(PLAYER)
+
+  pet      Pet?
+  stats    PlayerStatistic?
+  streak   LoginStreak?
+  sessions Session[]
+
+  foodInventories     FoodInventory[]
+  cosmeticInventories CosmeticInventory[]
+  userUpgrades        UserUpgrade[]
+  userAchievments     UserAchievment[]
+
+  adminLogs        AdminLog[] @relation("AdminLogs")
+  adminLogsTargets AdminLog[] @relation("AdminLogsTargets")
+
+  feedbacks         Feedback[] @relation("FeedbackAuthor")
+  assignedFeedbacks Feedback[] @relation("FeedbackAssignedAdmin")
+
+  notifications Notification[]
+  payments      PaymentPurchase[]
+
+  lastLoginAt DateTime @default(now()) @map("last_login_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([lastLoginAt])
+  @@index([isBlocked])
+  @@map("users")
+}
+
+model Session {
+  id String @id @default(uuid(7))
+
+  refreshTokenHash String @map("refresh_token_hash") @db.Text
+
+  localName String? @map("local_name") @db.VarChar(90)
+  ip        String  @db.VarChar(90)
+  userAgent String  @map("user_agent") @db.Text
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Pet {
+  id String @id @default(uuid(7))
+
+  name String @db.VarChar(70)
+
+  level  Int @default(1)
+  xp     Int @default(0)
+  hunger Int @default(100) @db.SmallInt
+  mood   Int @default(100) @db.SmallInt
+
+  lastMoodAt   DateTime  @default(now()) @map("last_mood_at")
+  lastHungerAt DateTime  @default(now()) @map("last_hunger_at")
+  lastWalkAt   DateTime? @map("last_walk_at")
+
+  userId String @unique @map("user_id")
+  user   User   @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @map("updated_at")
+
+  @@index([xp])
+  @@index([level])
+  @@map("pets")
+}
+
+model PlayerStatistic {
+  id String @id @default(uuid(7))
+
+  coins BigInt @default(0)
+
+  totalCoinsEarned BigInt @default(0) @map("total_coins_earned")
+  totalClicks      BigInt @default(0) @map("total_clicks")
+  totalFeeds       BigInt @default(0) @map("total_feeds")
+  streak           Int    @default(0)
+  clickPower       Int    @default(1) @map("click_power")
+  autoIncome       Int    @default(0) @map("auto_income")
+
+  playerId String @unique @map("player_id")
+  player   User   @relation(fields: [playerId], references: [id])
+
+  lastSyncAt DateTime @default(now()) @map("last_sync_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([totalCoinsEarned])
+  @@index([totalClicks])
+  @@map("players_statistics")
+}
+
+model Food {
+  id String @id @default(uuid(7))
+
+  name        String  @db.VarChar(70)
+  description String? @db.Text
+
+  price   Int
+  imageId String? @map("image_id")
+  image   File?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+
+  isActive Boolean @default(false) @map("is_active")
+
+  hungerRestore Int @map("hunger_restore")
+  moodBonus     Int @map("mood_bonus")
+
+  inventories FoodInventory[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([imageId])
+  @@index([moodBonus])
+  @@index([hungerRestore])
+  @@index([isActive])
+  @@index([price])
+  @@map("food")
+}
+
+model FoodInventory {
+  id String @id @default(uuid(7))
+
+  quantity Int @default(0)
+
+  foodId String @map("food_id")
+  food   Food   @relation(fields: [foodId], references: [id])
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([foodId, userId])
+  @@index([quantity])
+  @@index([userId])
+  @@map("food_in_inventory")
+}
+
+model Cosmetic {
+  id String @id @default(uuid(7))
+
+  name        String  @db.VarChar(70)
+  description String? @db.Text
+
+  price   Int
+  imageId String? @map("image_id")
+  image   File?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+
+  isActive Boolean @default(false) @map("is_active")
+
+  slot   CosmeticSlots
+  rarity CosmeticRarity
+
+  inventories      CosmeticInventory[]
+  dailyRewards     DailyRewardConfig[] @relation("DailyRewardItem")
+  paymentOffers    PaymentOffer[]      @relation("PaymentOfferRewardItem")
+  paymentPurchases PaymentPurchase[]   @relation("PaymentPurchaseRewardItem")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([imageId])
+  @@index([price])
+  @@index([isActive])
+  @@index([slot])
+  @@index([rarity])
+  @@map("cosmetics")
+}
+
+model CosmeticInventory {
+  id String @id @default(uuid(7))
+
+  isEquipped Boolean @default(false) @map("is_equipped")
+
+  cosmeticId String   @map("cosmetic_id")
+  cosmetic   Cosmetic @relation(fields: [cosmeticId], references: [id])
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([cosmeticId, userId])
+  @@index([userId])
+  @@map("cosmetic_in_inventory")
+}
+
+model Upgrade {
+  id String @id @default(uuid(7))
+
+  name        String  @db.VarChar(70)
+  description String?
+  imageId     String? @map("image_id")
+  image       File?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+
+  effectType  EffectTypes @map("effect_type")
+  effectValue Int         @map("effect_value")
+
+  basePrice       Int     @map("base_price")
+  priceMultiplier Decimal @default(1.0) @map("price_multiplier") @db.Decimal(10, 4)
+
+  maxLevel Int @default(10) @map("max_level")
+
+  userUpgrades UserUpgrade[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([imageId])
+  @@index([name])
+  @@index([effectType])
+  @@index([basePrice])
+  @@map("upgrades")
+}
+
+model UserUpgrade {
+  id String @id @default(uuid(7))
+
+  level Int @default(1)
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id])
+
+  upgradeId String  @map("upgrade_id")
+  upgrade   Upgrade @relation(fields: [upgradeId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([userId, upgradeId])
+  @@index([upgradeId])
+  @@map("user_upgrades")
+}
+
+model Achievment {
+  id String @id @default(uuid(7))
+
+  code String @unique @db.VarChar(70)
+
+  title       String  @db.VarChar(70)
+  description String?
+  imageId     String? @map("image_id")
+  image       File?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+
+  conditionType  AchievmentConditions @map("condition_type")
+  conditionValue Int                  @map("condition_value")
+
+  rewardCoins Int @default(0) @map("reward_coins")
+
+  userAchievments UserAchievment[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([imageId])
+  @@index([title])
+  @@index([conditionType, conditionValue])
+  @@map("achievments")
+}
+
+model UserAchievment {
+  id String @id @default(uuid(7))
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id])
+
+  achievmentId String     @map("achievment_id")
+  achievment   Achievment @relation(fields: [achievmentId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([userId, achievmentId])
+  @@index([userId])
+  @@index([achievmentId])
+  @@map("user_achievments")
+}
+
+model DailyRewardConfig {
+  id String @id @default(uuid(7))
+
+  dayNumber    Int     @unique @map("day_number")
+  rewardCoins  Int     @map("reward_coins")
+  rewardItemId String? @map("reward_item_id")
+
+  rewardItem Cosmetic? @relation("DailyRewardItem", fields: [rewardItemId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("daily_reward_config")
+}
+
+model LoginStreak {
+  id String @id @default(uuid(7))
+
+  userId String @unique @map("user_id")
+  user   User   @relation(fields: [userId], references: [id])
+
+  currentStreak Int      @default(0) @map("current_streak")
+  bestStreak    Int      @default(0) @map("best_streak")
+  lastClaimDate DateTime @map("last_claim_date") @db.Date
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("login_streaks")
+}
+
+model AdminLog {
+  id String @id @default(uuid(7))
+
+  adminId String @map("admin_id")
+  admin   User   @relation("AdminLogs", fields: [adminId], references: [id])
+
+  action String @db.VarChar(70)
+
+  targetUserId String? @map("target_user_id")
+  targetUser   User?   @relation("AdminLogsTargets", fields: [targetUserId], references: [id])
+
+  details Json?
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([adminId])
+  @@index([targetUserId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("admin_logs")
+}
+
+model Feedback {
+  id String @id @default(uuid(7))
+
+  userId String? @map("user_id")
+  user   User?   @relation("FeedbackAuthor", fields: [userId], references: [id], onDelete: SetNull)
+
+  contact String? @db.VarChar(150)
+
+  category FeedbackCategories @default(OTHER)
+  message  String             @db.Text
+
+  status FeedbackStatuses @default(NEW)
+
+  assignedAdminId String? @map("assigned_admin_id")
+  assignedAdmin   User?   @relation("FeedbackAssignedAdmin", fields: [assignedAdminId], references: [id], onDelete: SetNull)
+
+  adminComment String? @map("admin_comment") @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@index([status])
+  @@index([category])
+  @@index([assignedAdminId])
+  @@index([createdAt])
+  @@map("feedback")
+}
+
+model Notification {
+  id String @id @default(uuid(7))
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type    NotificationTypes @default(SYSTEM)
+  title   String            @db.VarChar(150)
+  message String            @db.Text
+  link    String?           @db.VarChar(255)
+  isRead  Boolean           @default(false) @map("is_read")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId, isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model PaymentOffer {
+  id String @id @default(uuid(7))
+
+  type PaymentOfferTypes
+
+  name        String  @db.VarChar(70)
+  description String? @db.Text
+
+  imageId String? @map("image_id")
+  image   File?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+
+  priceCents Int? @map("price_cents")
+  priceCoins Int? @map("price_coins")
+
+  rewardCoins  Int       @default(0) @map("reward_coins")
+  rewardItemId String?   @map("reward_item_id")
+  rewardItem   Cosmetic? @relation("PaymentOfferRewardItem", fields: [rewardItemId], references: [id], onDelete: SetNull)
+
+  isActive  Boolean @default(true) @map("is_active")
+  sortOrder Int     @default(0) @map("sort_order")
+
+  purchases PaymentPurchase[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([imageId])
+  @@index([type])
+  @@index([isActive, sortOrder])
+  @@index([rewardItemId])
+  @@map("payment_offers")
+}
+
+model PaymentPurchase {
+  id String @id @default(uuid(7))
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  offerId String?       @map("offer_id")
+  offer   PaymentOffer? @relation(fields: [offerId], references: [id], onDelete: SetNull)
+
+  offerName String            @map("offer_name") @db.VarChar(70)
+  offerType PaymentOfferTypes @map("offer_type")
+
+  spentCents Int? @map("spent_cents")
+  spentCoins Int? @map("spent_coins")
+
+  rewardCoins  Int       @default(0) @map("reward_coins")
+  rewardItemId String?   @map("reward_item_id")
+  rewardItem   Cosmetic? @relation("PaymentPurchaseRewardItem", fields: [rewardItemId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([offerId])
+  @@index([createdAt])
+  @@map("payment_purchases")
+}
+
+model File {
+  id String @id @default(uuid(7))
+
+  storageKey   String        @unique @map("storage_key") @db.VarChar(512)
+  url          String?       @db.Text
+  provider     FileProviders @default(LOCAL)
+  mimeType     String        @map("mime_type") @db.VarChar(150)
+  size         Int
+  originalName String?       @map("original_name") @db.VarChar(255)
+
+  foods         Food[]
+  cosmetics     Cosmetic[]
+  upgrades      Upgrade[]
+  achievements  Achievment[]
+  paymentOffers PaymentOffer[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([provider])
+  @@index([mimeType])
+  @@map("files")
+}
+
+enum FileProviders {
+  LOCAL
+  CLOUDINARY
+}
+
+enum Roles {
+  PLAYER
+  ADMIN
+}
+
+enum CosmeticSlots {
+  HAT
+  BACKGROUND
+  ACCESSORY
+}
+
+enum CosmeticRarity {
+  COMMON
+  RARE
+  EPIC
+}
+
+enum EffectTypes {
+  CLICK_POWER
+  AUTO_INCOME
+}
+
+enum AchievmentConditions {
+  TOTAL_CLICKS
+  TOTAL_FEEDS
+  LEVEL
+  TOTAL_COINS_EARNED
+  STREAK
+}
+
+enum FeedbackCategories {
+  BUG
+  IDEA
+  OTHER
+}
+
+enum FeedbackStatuses {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  REJECTED
+}
+
+enum NotificationTypes {
+  SYSTEM
+  FEEDBACK
+  PAYMENT
+  REWARD
+}
+
+enum PaymentOfferTypes {
+  COIN_PACK
+  LOOT_BOX
+  COIN_PURCHASE
+}

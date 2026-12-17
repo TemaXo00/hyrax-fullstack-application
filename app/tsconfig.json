@@ -16,16 +16,91 @@
       "path": "./core-libs/validation-config"
     },
     {
+      "path": "./core-libs/validation-messages"
+    },
+    {
       "path": "./server-libs/database"
+    },
+    {
+      "path": "./server-libs/auth-core"
+    },
+    {
+      "path": "./server-libs/auth-feature"
+    },
+    {
+      "path": "./server-libs/auth-session-feature"
+    },
+    {
+      "path": "./server-libs/auth-admin-feature"
+    },
+    {
+      "path": "./server-libs/http-decorators"
     },
     {
       "path": "./server-libs/dto"
     },
     {
-      "path": "./client-libs/home-page"
+      "path": "./client-libs/api-client"
     },
     {
-      "path": "./client-libs/about-page"
+      "path": "./client-libs/client-core"
+    },
+    {
+      "path": "./client-libs/client-ui"
+    },
+    {
+      "path": "./client-libs/client-pet"
+    },
+    {
+      "path": "./client-libs/client-shop"
+    },
+    {
+      "path": "./client-libs/client-progress"
+    },
+    {
+      "path": "./client-libs/client-composables"
+    },
+    {
+      "path": "./client-libs/client-pages"
+    },
+    {
+      "path": "./server-libs/nest-launcher"
+    },
+    {
+      "path": "./server-libs/redis"
+    },
+    {
+      "path": "./server-libs/pet-utils"
+    },
+    {
+      "path": "./server-libs/pet-mappers"
+    },
+    {
+      "path": "./server-libs/pet-feature"
+    },
+    {
+      "path": "./server-libs/leaderboard-feature"
+    },
+    {
+      "path": "./server-libs/achievement-feature"
+    },
+    {
+      "path": "./server-libs/daily-reward-feature"
+    },
+    {
+      "path": "./server-libs/shop-feature"
+    },
+    {
+      "path": "./server-libs/shop-admin-feature"
+    },
+    {
+      "path": "./server-libs/file-feature"
+    },
+    {
+      "path": "./server-libs/feedback-feature"
+    },
+    {
+      "path": "./server-libs/notification-feature"
     }
   ],
   "compilerOptions": {}

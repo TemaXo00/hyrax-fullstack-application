@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Постоянный игрок">
+  <defs>
+    <linearGradient id="flame" x1="92" y1="96" x2="168" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f7c65a"/>
+      <stop offset=".55" stop-color="#ec8a45"/>
+      <stop offset="1" stop-color="#c45236"/>
+    </linearGradient>
+    <linearGradient id="flameInner" x1="112" y1="138" x2="148" y2="208" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff0ad"/>
+      <stop offset="1" stop-color="#f2b74e"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="94" fill="#c98b79" opacity=".12"/>
+  <path d="M132 44c4 30 28 42 34 68 4 18-4 30-4 30s16-2 22-16c14 24 14 54-4 74-16 18-40 20-56 8-22-16-30-44-18-70 8-18 22-26 22-44 0-18 4-36 4-50Z" fill="url(#flame)" stroke="#9c422b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M130 116c2 18 16 24 18 40 2 14-8 24-18 24-14 0-22-12-18-26 4-14 14-18 18-38Z" fill="url(#flameInner)" opacity=".9"/>
+  <circle cx="120" cy="174" r="3.5" fill="#7a3f2a"/>
+  <circle cx="142" cy="174" r="3.5" fill="#7a3f2a"/>
+  <path d="M124 184c4 4 9 4 13 0" fill="none" stroke="#7a3f2a" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#f4c95d">
+    <path d="m56 76 4 10 11 1-8 7 3 11-10-5-9 5 2-11-8-7 11-1 4-10Z"/>
+    <path d="m204 106 4 9 10 1-8 6 3 10-9-4-8 4 2-10-8-6 10-1 4-9Z"/>
+    <circle cx="196" cy="58" r="5"/>
+    <circle cx="60" cy="158" r="4"/>
+  </g>
+</svg>

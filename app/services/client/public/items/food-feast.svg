@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Праздничный корм">
+  <defs>
+    <linearGradient id="bowl" x1="62" y1="152" x2="190" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f1d9b5"/>
+      <stop offset="1" stop-color="#cdaa7d"/>
+    </linearGradient>
+    <linearGradient id="kibble" x1="90" y1="112" x2="166" y2="154" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a87d4c"/>
+      <stop offset="1" stop-color="#7c5732"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="228" rx="70" ry="12" fill="#3d3a33" opacity=".1"/>
+  <path d="M58 146c20 12 120 12 140 0l-14 58c-20 14-92 14-112 0l-14-58Z" fill="url(#bowl)" stroke="#9a7751" stroke-width="3"/>
+  <path d="M58 146c20 12 120 12 140 0l-2 11c-22 14-114 14-136 0l-2-11Z" fill="#b78f63"/>
+  <path d="M126 152c-3 20-3 44 2 64M58 146c20 12 120 12 140 0-22 16-118 16-140 0Z" fill="#fff" opacity=".18"/>
+  <path d="M70 146c10-32 32-48 58-48 27 0 50 16 60 48-32 14-86 14-118 0Z" fill="url(#kibble)" stroke="#664626" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#a87d4c" stroke="#664626" stroke-width="2">
+    <circle cx="102" cy="126" r="9"/>
+    <circle cx="128" cy="117" r="10"/>
+    <circle cx="154" cy="128" r="8"/>
+    <circle cx="116" cy="142" r="8"/>
+    <circle cx="143" cy="143" r="9"/>
+  </g>
+  <path d="m169 92 6 13 14 2-10 10 2 14-13-7-13 7 3-14-10-10 14-2 7-13Z" fill="#f4c95d" stroke="#b88424" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M72 160c30 10 82 10 112 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+</svg>

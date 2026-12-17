@@ -3,7 +3,7 @@
 .gitignore
 
 # Node
-node_modules/
+**/node_modules/
 npm-debug.log*
 
 # Logs
@@ -14,9 +14,9 @@ logs/
 .cache/
 .npm/
 .turbo/
-.nx/
+**/.nx/
 .eslintcache
-*.tsbuildinfo
+**/*.tsbuildinfo
 
 # OS
 .DS_Store
@@ -30,11 +30,12 @@ logs/
 .vs/
 
 # Build
-dist/
+**/dist/
 build/
 lib/
 out/
 coverage/
+**/src/generated/
 
 # Docker
 .docker/

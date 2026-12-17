@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Автокормушка">
+  <defs>
+    <linearGradient id="feeder" x1="66" y1="62" x2="190" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d8e4c7"/>
+      <stop offset="1" stop-color="#9ab27e"/>
+    </linearGradient>
+    <linearGradient id="feed" x1="92" y1="178" x2="166" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b98a54"/>
+      <stop offset="1" stop-color="#845d35"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="228" rx="68" ry="11" fill="#3d3a33" opacity=".1"/>
+  <rect x="76" y="66" width="104" height="98" rx="24" fill="url(#feeder)" stroke="#526d42" stroke-width="3"/>
+  <path d="M94 66h68L150 112H106L94 66Z" fill="#eef4e5" stroke="#526d42" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M106 112h44l8 44c-18 10-42 10-60 0l8-44Z" fill="#b5caa0" stroke="#526d42" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="128" cy="84" r="8" fill="#8fa876"/>
+  <path d="M128 78v8l6 4" fill="none" stroke="#f7f4e8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M88 156h80l-10 42c-18 12-42 12-60 0l-10-42Z" fill="url(#feed)" stroke="#664626" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#a87d4c" stroke="#664626" stroke-width="2">
+    <circle cx="108" cy="160" r="8"/>
+    <circle cx="130" cy="154" r="9"/>
+    <circle cx="150" cy="162" r="7"/>
+  </g>
+  <path d="M182 118c10-2 18 4 20 14" fill="none" stroke="#e8bf5a" stroke-width="5" stroke-linecap="round"/>
+  <path d="m198 70 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1 4-9Z" fill="#f4c95d"/>
+</svg>

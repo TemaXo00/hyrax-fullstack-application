@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Цилиндр">
+  <defs>
+    <linearGradient id="hat" x1="88" y1="42" x2="186" y2="194" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4d4440"/>
+      <stop offset="1" stop-color="#241f1e"/>
+    </linearGradient>
+    <linearGradient id="band" x1="82" y1="128" x2="182" y2="152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f1cf72"/>
+      <stop offset="1" stop-color="#c79a3c"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="216" rx="86" ry="13" fill="#3d3a33" opacity=".12"/>
+  <ellipse cx="128" cy="190" rx="82" ry="22" fill="url(#hat)" stroke="#171313" stroke-width="3"/>
+  <path d="M88 182 82 70c0-10 20-18 46-18s46 8 46 18l-6 112c-8 8-70 8-80 0Z" fill="url(#hat)" stroke="#171313" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M84 132c26 8 62 8 88 0l-1 24c-26 8-60 8-86 0l-1-24Z" fill="url(#band)" stroke="#9b7326" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M97 80c14-8 40-10 58-4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".18"/>
+  <path d="M100 140c16 4 34 4 50 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+</svg>

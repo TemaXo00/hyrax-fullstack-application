@@ -10,5 +10,69 @@
     "target": "es2021"
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["eslint.config.js", "eslint.config.cjs", "eslint.config.mjs"]
+  "exclude": [
+    "eslint.config.js",
+    "eslint.config.cjs",
+    "eslint.config.mjs",
+    "src/**/*.spec.ts"
+  ],
+  "references": [
+    {
+      "path": "../../server-libs/redis/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/auth-session-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/auth-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/auth-core/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/auth-admin-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../core-libs/validation-config/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/shop-admin-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/shop-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/pet-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/leaderboard-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/achievement-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/daily-reward-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/nest-launcher/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/file-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/feedback-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/notification-feature/tsconfig.lib.json"
+    },
+    {
+      "path": "../../server-libs/database/tsconfig.lib.json"
+    },
+    {
+      "path": "../../core-libs/validation-messages/tsconfig.lib.json"
+    },
+    {
+      "path": "../../core-libs/types/tsconfig.lib.json"
+    }
+  ]
 }

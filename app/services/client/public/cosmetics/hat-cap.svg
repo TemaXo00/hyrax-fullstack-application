@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Кепка">
+  <defs>
+    <linearGradient id="cap" x1="70" y1="86" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9fbd84"/>
+      <stop offset="1" stop-color="#668a4e"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="212" rx="74" ry="12" fill="#3d3a33" opacity=".1"/>
+  <path d="M64 142c0-38 28-66 66-66 36 0 62 24 66 60-28 12-86 16-132 6Z" fill="url(#cap)" stroke="#4c6b3a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M66 142c28 12 84 14 130 4-2 28-26 44-66 44-40 0-62-18-64-48Z" fill="#76975a" stroke="#4c6b3a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M74 152c-20 2-34 10-36 20 2 12 20 16 42 12 26-5 40-16 38-26-12-4-28-6-44-6Z" fill="#8eac72" stroke="#4c6b3a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M128 80c0-8 6-14 14-14 8 0 14 6 14 14" fill="none" stroke="#4c6b3a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="142" cy="70" r="6" fill="#d7b76a"/>
+  <path d="M96 112c12-14 34-20 52-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".25"/>
+</svg>

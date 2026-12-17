@@ -1,0 +1,30 @@
+{
+  "name": "@org/nest-launcher",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@org/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "tslib": "^2.3.0",
+    "@nestjs/common": "^11.0.0",
+    "express": "5.2.1",
+    "rxjs": "^7.8.0",
+    "helmet": "^8.3.0",
+    "@nestjs/swagger": "^11.4.7",
+    "@nestjs/config": "^12.0.1",
+    "@nestjs/core": "^11.0.0",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7"
+  }
+}

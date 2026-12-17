@@ -1,0 +1,40 @@
+{
+  "name": "@org/client-pages",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    "./toast": {
+      "@org/source": "./src/lib/components/ToastHost.vue",
+      "types": "./dist/lib/components/ToastHost.vue.d.ts",
+      "import": "./dist/lib/components/ToastHost.vue.js",
+      "default": "./dist/lib/components/ToastHost.vue.js"
+    },
+    ".": {
+      "@org/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@org/api-client": "0.0.1",
+    "@org/client-composables": "0.0.1",
+    "@org/client-core": "0.0.1",
+    "@org/client-pet": "0.0.1",
+    "@org/client-progress": "0.0.1",
+    "@org/client-shop": "0.0.1",
+    "@org/client-ui": "0.0.1",
+    "@org/types": "0.0.1",
+    "@vee-validate/zod": "^4.15.1",
+    "pinia": "^4.1.0",
+    "vee-validate": "^4.15.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0",
+    "zod": "^3.24.0"
+  }
+}

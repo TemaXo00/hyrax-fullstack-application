@@ -66,7 +66,19 @@
     "@nestjs/platform-express": "^11.0.0",
     "reflect-metadata": "^0.2.0",
     "rxjs": "^7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "@nestjs/throttler": "^6.7.1",
+    "@org/achievement-feature": "0.0.1",
+    "@org/daily-reward-feature": "0.0.1",
+    "@org/leaderboard-feature": "0.0.1",
+    "@org/pet-feature": "0.0.1",
+    "@org/shop-feature": "0.0.1",
+    "@org/shop-admin-feature": "0.0.1",
+    "@org/file-feature": "0.0.1",
+    "@org/feedback-feature": "0.0.1",
+    "@org/notification-feature": "0.0.1",
+    "@org/validation-config": "0.0.1",
+    "@org/validation-messages": "0.0.1"
   },
   "devDependencies": {
     "@nestjs/testing": "^11.0.0"
