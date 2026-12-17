@@ -1,0 +1,14 @@
+{
+  "name": "@org/database",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "cwd": "server-libs/database",
+        "command": "npx prisma generate --config prisma7.config.ts && tsc --build tsconfig.lib.json --force"
+      },
+      "outputs": ["{projectRoot}/dist"]
+    }
+  }
+}
